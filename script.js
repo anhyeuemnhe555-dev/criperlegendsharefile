@@ -1,5 +1,5 @@
 const html=document.documentElement;
-const saved=localStorage.getItem('cl-theme')||'dark';
+const saved=localStorage.getItem('cl-theme')||'light';
 html.setAttribute('data-theme',saved);
 const themeToggle=document.getElementById('themeToggle');
 if(themeToggle){
