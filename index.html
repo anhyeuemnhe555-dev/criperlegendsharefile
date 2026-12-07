@@ -1209,11 +1209,6 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 .cl-top-actions #themeToggle.theme-toggle { display:grid;place-items:center;width:56px;height:34px;padding:0;border-radius:999px;align-self:center; }
 .cl-top-actions #themeToggle .knob { top:50%;inset-inline-start:3px;left:3px;right:auto;transform:translateY(-50%);width:26px;height:26px; }
 [data-theme="light"] .cl-top-actions #themeToggle .knob { left:calc(100% - 29px);inset-inline-start:calc(100% - 29px); }
-.cl-reader-note { display:grid;grid-template-columns:auto 1fr;gap:10px 13px;align-items:start;margin:0 0 clamp(14px,3vw,28px);padding:13px 15px;border:1px solid var(--studio-edge);border-inline-start:3px solid var(--studio-blue);background:var(--studio-chip);border-radius:12px;color:var(--studio-ink);font-size:.9rem;line-height:1.55; }
-.cl-reader-note svg { color:var(--studio-blue);margin-top:3px; }
-.cl-reader-note h2 { font-size:1rem;line-height:1.35;margin:0 0 3px; }
-.cl-reader-note p { margin:0;color:var(--studio-sub); }
-.cl-reader-note strong { color:var(--studio-ink); }
 .cl-story-copy h2 { font-size:clamp(1.65rem,4.3vw,4rem);letter-spacing:-.045em;line-height:1.05;overflow-wrap:anywhere; }
 .cl-story-copy h2 > span { display:block;color:#a8e8ff;font-size:.78em;margin-top:.16em; }
 .cl-story-art .cl-story-orb { position:relative;width:min(59%,190px);border:0;border-radius:25%;background:none;box-shadow:0 10px 45px #00172d70;z-index:1; }
@@ -1288,6 +1283,74 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
     box-shadow:0 12px 25px #06112055;
   }
 }
+
+/* Compact navigation and mobile editorial layout. */
+.cl-top { border:0;background:transparent;padding:8px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));pointer-events:none;transition:transform .25s ease,opacity .2s ease; }
+.cl-top.cl-top-away:not(:has(:focus-visible)) { transform:translateY(-115%);opacity:0;transition:transform .25s ease,opacity .2s ease; }
+.cl-top.cl-top-away:not(:has(:focus-visible)) .cl-top-inner { pointer-events:none; }
+.cl-top-inner { min-height:46px;pointer-events:auto; }
+.cl-top-brand { color:var(--studio-ink);gap:7px;font-size:.93rem;flex-shrink:0; }
+.cl-top-brand img { width:32px;height:32px; }
+.cl-top-actions { gap:6px; }
+.cl-top-actions #themeToggle.theme-toggle,.cl-top-actions .cl-language,.cl-top-menu summary {
+ display:grid;place-items:center;min-width:42px;width:42px;height:42px;min-height:42px;
+ padding:0;border:1px solid var(--studio-edge);border-radius:50%;color:var(--studio-ink);
+ background:var(--studio-bg);box-shadow:0 3px 10px #00142a14;cursor:pointer;font-size:.77rem;font-weight:800;
+ backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.cl-top-actions #themeToggle.theme-toggle:hover { transform:none; }
+.cl-top-actions #themeToggle .knob,[data-theme="light"] .cl-top-actions #themeToggle .knob { width:13px;height:13px; }
+.cl-top-actions #themeToggle .knob::before { box-shadow:none; }
+.cl-top-actions #themeToggle .knob::after { width:10px;height:10px;right:-1px; }
+.cl-top-actions #themeToggle .rays { box-shadow:0 -10px #ffb629,0 10px #ffb629,10px 0 #ffb629,-10px 0 #ffb629,7px 7px #ffb629,-7px -7px #ffb629,7px -7px #ffb629,-7px 7px #ffb629;width:2px;height:2px;margin:-1px 0 0 -1px; }
+.cl-top-actions #themeToggle :is(.star1,.star2) { display:none; }
+.cl-top-menu summary > span { display:none; }
+.cl-top .cl-top-contact { min-height:42px;padding:0 11px;gap:5px;border-radius:999px;font-size:.79rem;box-shadow:0 4px 12px #01436b38; }
+.cl-top-menu nav .cl-motion-control:not([hidden]) { display:flex;align-items:center;margin-top:4px;text-align:start;width:100%;min-height:40px;border:0;background:transparent;border-radius:8px;padding:0 11px;font-size:.87rem; }
+.cl-top-menu nav .cl-motion-control:hover,.cl-top-menu nav .cl-motion-control:focus-visible { background:var(--studio-chip); }
+.cl-zalo-glyph { display:grid;place-items:center;width:19px;height:17px;border-radius:5px 5px 5px 2px;background:#fff;color:#0866a6;font-size:.49rem;line-height:1; }
+.scroll-progress { display:none !important; }
+#clHome > .hero { padding-top:clamp(35px,7vw,78px); }
+#clHome .hero-title { line-height:.99;letter-spacing:-.065em;text-wrap:balance; }
+#clHome .hero-sub { text-wrap:balance;line-height:1.4; }
+.cl-feedback-viewport { overflow:clip; }
+#feedback.cl-vertical #cl-feedback-track { overflow:visible;translate:var(--feedback-shift,0px) 0; }
+#feedback { --rail-card:min(56%,252px,calc((100svh - 150px) * .542725)); }
+#feedback .cl-showcase-head { margin-bottom:8px; }
+#feedback.cl-vertical { min-height:calc(var(--cl-pin-size) + var(--cl-travel) + 8px); }
+@media(max-width:640px) {
+  .cl-top { padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right)); }
+  .cl-top-actions { gap:5px; }
+  .cl-top-brand span { display:inline; }
+  #clHome > .hero { display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:7px;grid-auto-rows:min-content;text-align:left;align-items:center;padding:24px 0 22px; }
+  #clHome > .hero > :is(.cl-eyebrow,.hero-title,.hero-sub,.tag) { grid-column:1;margin:0 !important;justify-self:start; }
+  #clHome > .hero > .cl-eyebrow { font-size:.61rem;letter-spacing:.105em;line-height:1.35;grid-row:1; }
+  #clHome > .hero > .hero-title { grid-row:2;font-size:clamp(1.92rem,8vw,3.8rem);text-wrap:initial; }
+  #clHome > .hero > .hero-title .cl-title-accent { font-size:.72em; }
+  #clHome > .hero > .hero-sub { grid-row:3;font-size:.8rem;text-wrap:initial; }
+  #clHome > .hero > .tag { grid-row:4;font-size:.65rem; }
+  #clHome > .hero > .avatar-wrap { grid-column:2;grid-row:1 / span 4;align-self:center;width:clamp(72px,26vw,144px);max-width:none;margin:0; }
+  #clHome > .hero > .avatar-wrap > .avatar { width:100%; }
+  .cl-quick-jump { gap:13px;margin-block:12px 17px; }
+  .cl-hero-loop { margin-bottom:24px; }
+  .cl-story { margin-bottom:26px; }
+  .cl-story-panel { grid-template-columns:minmax(0,1fr) minmax(72px,31%);min-height:0;padding:clamp(14px,4vw,24px);gap:10px; }
+  .cl-story-copy p { font-size:.52rem;line-height:1.35;letter-spacing:.095em; }
+  .cl-story-copy h2 { font-size:clamp(1rem,5vw,2rem);margin-top:6px; }
+  .cl-story-copy h2 > span { font-size:.76em;line-height:1.21;margin-top:4px; }
+  .cl-story-art { min-height:0;--sphere-radius:42px; }
+  .cl-story-art .cl-story-orb { width:min(100%,105px); }
+  .cl-story-chip { display:none; }
+  #feedback { --rail-gap:13px;--rail-card:min(39%,152px,calc((100svh - 130px) * .54));padding-bottom:13px; }
+  #feedback.cl-vertical #cl-feedback-track { padding-block:5px 14px; }
+  #feedback.cl-vertical .cl-scroll-pin { top:64px; }
+  #feedback:not(.cl-vertical) #cl-feedback-track { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #clIconShowcase .cl-slide-face { height:clamp(144px,42vw,205px); }
+  #clIconShowcase .cl-corner-picture { height:clamp(82px,26vw,142px); }
+}
+@media(max-width:360px) { .cl-top-brand span { display:none; } }
+@media(prefers-reduced-motion:reduce) { .cl-top { transition:none !important; } }
+
 </style>
   </head>
   <body>
@@ -1303,7 +1366,8 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       <span class="star1"> </span>
       <span class="star2"> </span>
     </button>
-          <a class="cl-top-contact" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer">Liên hệ <span aria-hidden="true">↗</span></a>
+          <button type="button" class="cl-language" aria-label="Switch to English">EN</button>
+          <a class="cl-top-contact" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer" aria-label="Zalo"><span class="cl-zalo-glyph" aria-hidden="true">Z</span>Zalo</a>
           <details class="cl-top-menu">
             <summary aria-label="Menu"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M9 17h11"/></svg><span>Menu</span></summary>
             <nav aria-label="Các mục chính">
@@ -1312,20 +1376,13 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
               <a href="#page-file">File miễn phí <span aria-hidden="true">↘</span></a>
               <a href="#page-zalo">Box Zalo <span aria-hidden="true">↘</span></a>
               <a href="#page-contact">Liên hệ Admin <span aria-hidden="true">↘</span></a>
+              <button class="cl-motion-control" id="cl-feedback-motion" type="button" aria-pressed="false" hidden>Dừng chuyển động feedback</button>
             </nav>
           </details>
         </div>
       </div>
     </header>
     <div class="wrap" id="clHome">
-      <aside class="cl-reader-note" aria-labelledby="cl-reader-title">
-        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5m0-8h.01"/></svg>
-        <div>
-          <h2 id="cl-reader-title">Mở trang từ TikTok?</h2>
-          <p><strong>1.</strong> Bấm <strong>⋯</strong> ở góc trên bên phải. <strong>2.</strong> Chọn <strong>Mở trong trình duyệt</strong>.</p>
-          <p>Không thấy tùy chọn đó? Chọn <strong>Sao chép liên kết</strong> rồi dán vào Safari hoặc Chrome.</p>
-        </div>
-      </aside>
       <div class="hero">
         <div class="avatar-wrap">
           <div class="avatar-glow"></div>
@@ -1526,7 +1583,8 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       </section>
       <section id="feedback" class="cl-showcase cl-feedback" aria-labelledby="cl-feedback-title">
         <div class="cl-scroll-pin">
-          <div class="cl-showcase-head"><h2 id="cl-feedback-title">Feedback</h2><button class="cl-motion-control" type="button" aria-pressed="false" hidden>Dừng chuyển động</button></div>
+          <div class="cl-showcase-head"><h2 id="cl-feedback-title">Feedback</h2></div>
+          <div class="cl-feedback-viewport">
           <ul class="cl-showcase-track" id="cl-feedback-track" aria-label="Ảnh feedback">
               <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-01.jpg" width="470" height="866" alt="Ảnh phản hồi 1, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>01 / 27</figcaption></figure></li>
               <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-02.jpg" width="470" height="866" alt="Ảnh phản hồi 2, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>02 / 27</figcaption></figure></li>
@@ -1556,6 +1614,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
               <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-27.jpg" width="470" height="866" alt="Ảnh phản hồi 26, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>26 / 27</figcaption></figure></li>
               <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-28.jpg" width="470" height="866" alt="Ảnh phản hồi 27, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>27 / 27</figcaption></figure></li>
           </ul>
+          </div>
         </div>
       </section>
       <div class="page active" id="page-file">
@@ -2389,6 +2448,6 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       </div>
     </div>
     <div class="copy-toast" id="copyToast">✅ Đã sao chép!</div>
-    <script charset="UTF-8" defer src="script.js?v=20261207-depth2"></script>
+    <script charset="UTF-8" defer src="script.js?v=20261207-compact"></script>
   </body>
 </html>

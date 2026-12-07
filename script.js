@@ -833,20 +833,6 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
 /* ===== V4: thanh tiến trình cuộn + hạt sáng nổi ===== */
 (function(){
   const root=document.documentElement;
-  const bar=document.createElement('div');
-  bar.className='scroll-progress';
-  document.body.appendChild(bar);
-  let tick=false;
-  function upd(){
-    const h=root.scrollHeight-innerHeight;
-    bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,scrollY/h)):0).toFixed(4)+')';
-    root.classList.toggle('scrolled',scrollY>6);
-    tick=false;
-  }
-  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
-  addEventListener('resize',upd,{passive:true});
-  upd();
-
   const calm=root.classList.contains('perf-lite')||matchMedia('(prefers-reduced-motion:reduce)').matches;
   const layer=document.querySelector('.bg-layer');
   if(calm||!layer)return;
@@ -907,12 +893,15 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
     for(const r of rails){
       if(!r.active||!r.metrics?.length)continue;
       const p=clamp((y-r.start+r.top)/r.travel), target=p*r.maxLeft;
-      const delta=target-r.left;
-      r.left=!ease||p===0||p===1||Math.abs(delta)<1?target:r.left+delta*(1-Math.exp(-dt/36));
+      const delta=target-r.left, feedback=r.kind==="feedback";
+      const settle=feedback?22:36;
+      r.left=(!ease&&!feedback)||jumped||p===0||p===1||Math.abs(delta)<.6?target:r.left+delta*(1-Math.exp(-dt/settle));
       if(Math.abs(target-r.left)>1)moving=true;
-      const left=Math.round(r.left);
+      const left=feedback?Math.round(r.left*10)/10:Math.round(r.left);
       if(left===r.painted)continue;
-      r.painted=left; r.track.scrollLeft=left;
+      r.painted=left;
+      if(feedback)r.track.style.setProperty("--feedback-shift",-left+"px");
+      else r.track.scrollLeft=left;
       // Select only nearby cards from cached positions; no DOM measurements during scroll.
       const middle=left+r.width/2, all=r.metrics;
       let low=0,high=all.length;
@@ -946,7 +935,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
       story.classList.toggle('cl-story-live',storyOn);
       if(storyOn){
         storyTop=parseFloat(getComputedStyle(scene).top)||58;
-        storyRun=Math.max(300,Math.round(innerHeight*.72));
+        storyRun=innerWidth<=640?Math.round(Math.min(210,innerHeight*.25)):Math.max(300,Math.round(innerHeight*.72));
         story.style.setProperty('--cl-story-height',scene.offsetHeight+'px');
         story.style.setProperty('--cl-story-run',storyRun+'px');
       }
@@ -964,7 +953,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
         r.maxLeft=Math.max(0,r.track.scrollWidth-r.track.clientWidth);
         r.top=parseFloat(getComputedStyle(r.pin).top)||58;
         const max=r.kind==='feedback'?3700:r.kind==='clFileShowcase'?2800:1420;
-        r.travel=clamp(Math.max(innerHeight*1.08,r.maxLeft*.38),650,max);
+        r.travel=r.kind==="feedback"&&innerWidth<=640?clamp(r.maxLeft*.80,550,3150):clamp(Math.max(innerHeight*1.08,r.maxLeft*.38),650,max);
         r.stage.style.setProperty('--cl-travel',r.travel+'px');
         r.stage.style.setProperty('--cl-pin-size',r.pin.offsetHeight+'px');
       }else{r.track.scrollLeft=0;}
@@ -974,9 +963,9 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
     if(storyOn)storyStart=y+story.getBoundingClientRect().top;
     for(const r of rails){
       if(!r.active)continue;
-      const b=r.track.getBoundingClientRect(), left=r.track.scrollLeft;
+      const b=r.track.getBoundingClientRect(), left=r.kind==="feedback"?0:r.track.scrollLeft;
       r.start=y+r.stage.getBoundingClientRect().top;
-      r.width=b.width;r.left=left;r.painted=NaN;
+      r.width=b.width;r.left=r.kind==="feedback"?(r.left||0):left;r.painted=NaN;
       r.metrics=r.slides.map(slide=>{const rect=slide.getBoundingClientRect();return {c:rect.left-b.left+left+rect.width/2,w:rect.width};});
     }
     previousY=null;
@@ -1062,13 +1051,15 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
   document.addEventListener('visibilitychange',idle);
   const sections=[document.querySelector('#feedback'),deck].filter(Boolean);
   for(const section of sections){
-    const button=section.querySelector('.cl-motion-control');
+    const feedback=section.id==='feedback';
+    const button=feedback?document.querySelector('#cl-feedback-motion'):section.querySelector('.cl-motion-control');
+    if(!button)continue;
     const update=()=>{button.hidden=reduced.matches;};
     reduced.addEventListener?.('change',update);
     button.addEventListener('click',()=>{
       const paused=section.classList.toggle('cl-motion-paused');
       button.setAttribute('aria-pressed',String(paused));
-      button.textContent=paused?'Bật chuyển động':'Dừng chuyển động';
+      button.textContent=feedback?(root.lang==='en'?(paused?'Resume feedback motion':'Pause feedback motion'):(paused?'Bật chuyển động feedback':'Dừng chuyển động feedback')):(paused?'Bật chuyển động':'Dừng chuyển động');
     });
     update();
   }
@@ -1112,4 +1103,63 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
   });
   rail.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation();}},true);
   rail.addEventListener('dragstart',e=>e.preventDefault());
+})();
+
+/* Minimal header: tuck it away on a swipe toward the content, restore on return. */
+(() => {
+  const header=document.querySelector('#clTop');
+  if(!header)return;
+  const menu=header.querySelector('details'), root=document.documentElement;
+  let anchor=scrollY, ticket=0;
+  const update=()=>{
+    ticket=0;
+    const y=Math.max(0,scrollY), d=y-anchor;
+    if(y<32||menu.open){header.classList.remove('cl-top-away');anchor=y;return;}
+    if(Math.abs(d)<18)return;
+    header.classList.toggle('cl-top-away',d>0);
+    anchor=y;
+  };
+  addEventListener('scroll',()=>{if(!ticket)ticket=requestAnimationFrame(update);},{passive:true});
+  addEventListener('pageshow',event=>{if(event.persisted){anchor=scrollY;header.classList.remove('cl-top-away');}});
+  menu.addEventListener('toggle',()=>{if(menu.open)header.classList.remove('cl-top-away');});
+  const button=header.querySelector('.cl-language');
+  const pairs=[
+    ['.cl-eyebrow','CriperLegend / iOS library'],
+    ['.hero-sub','Config · DPI · iOS aim settings'],
+    ['.cl-story-copy p','CriperLegend / iOS library'],
+    ['#cl-story-title span','iOS aim settings and files'],
+    ['#cl-showcase-title','Aim settings'],
+    ['#cl-file-title','Free files'],
+    ['.cl-file-note','Scroll to browse 17 files.'],
+    ['.cl-top-menu nav a[href="#clIconShowcase"]','Aim settings'],
+    ['.cl-top-menu nav a[href="#page-file"]','Free files'],
+    ['.cl-top-menu nav a[href="#page-zalo"]','Zalo group'],
+    ['.cl-top-menu nav a[href="#page-contact"]','Contact admin'],
+    ['.cl-quick-jump a[href="#page-file"]','Free files'],
+    ['.cl-quick-jump a[href="#page-contact"]','Contact'],
+    ['.cl-loop-footer a','See aim settings'],
+    ['#page-zalo .sec-head','CriperLegend Zalo group'],
+    ['#page-contact .sec-head','Contact admin'],
+    ['#page-contact .sec-divider','Social media']
+  ].map(([selector,en])=>{
+    const n=document.querySelector(selector);
+    return [n&&[...n.childNodes].find(c=>c.nodeType===3&&c.textContent.trim()),en];
+  }).filter(([node])=>node).map(([node,en])=>({node,en,vi:node.textContent}));
+  const downloadLabels=[...document.querySelectorAll('#cl-file-track :is(a,button)')].flatMap(el=>
+    [...el.childNodes].filter(n=>n.nodeType===3&&/^(?:⬇️?\s*)?Tải file\s*$/i.test(n.textContent.trim()))
+      .map(node=>({node,en:'Download',vi:node.textContent}))
+  );
+  const apply=(en)=>{
+    root.lang=en?'en':'vi';
+    button.textContent=en?'VI':'EN';
+    button.setAttribute('aria-label',en?'Chuyển sang Tiếng Việt':'Switch to English');
+    for(const {node,en:eng,vi} of [...pairs,...downloadLabels])node.textContent=en?eng+' ':vi;
+    const feedback=header.querySelector('#cl-feedback-motion');
+    feedback.textContent=en?(feedback.getAttribute('aria-pressed')==='true'?'Resume feedback motion':'Pause feedback motion'):(feedback.getAttribute('aria-pressed')==='true'?'Bật chuyển động feedback':'Dừng chuyển động feedback');
+    window.dispatchEvent(new Event('resize'));
+  };
+  let en=false;
+  try{en=localStorage.getItem('cl-language')==='en';}catch{}
+  button.addEventListener('click',()=>{en=!en;try{localStorage.setItem('cl-language',en?'en':'vi');}catch{}apply(en);});
+  apply(en);
 })();
