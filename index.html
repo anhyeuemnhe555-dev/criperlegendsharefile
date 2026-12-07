@@ -1351,6 +1351,51 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 @media(max-width:360px) { .cl-top-brand span { display:none; } }
 @media(prefers-reduced-motion:reduce) { .cl-top { transition:none !important; } }
 
+
+/* Scroll-driven rift: a short diagonal cut, then the portrait and three beats. */
+.cl-story-art { min-height:clamp(170px,25vw,300px); }
+.cl-story-live .cl-story-panel,.cl-story-live .cl-story-art { transform:none;opacity:1; }
+.cl-story-art .cl-story-orb { width:min(65%,202px); }
+.cl-story .cl-story-rift { display:none; }
+.cl-story-live .cl-story-rift { display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2;opacity:var(--rift-alpha,0); }
+.cl-rift-depth { opacity:var(--rift-depth,0);transform-box:fill-box;transform-origin:center;transform:rotate(-24deg) scaleY(var(--rift-tear,.03)) rotate(24deg); }
+.cl-rift-line { stroke-dasharray:1;stroke-dashoffset:var(--rift-stroke,1); }
+.cl-story-live .cl-story-orb {
+ opacity:var(--rift-avatar,0);clip-path:polygon(0 calc(77% - var(--rift-open-width,0%)),100% calc(18% - var(--rift-open-width,0%)),100% calc(18% + var(--rift-open-width,0%)),0 calc(77% + var(--rift-open-width,0%)));
+ transform:translate3d(0,var(--rift-rise,10px),0) scale(var(--rift-scale,.91));
+}
+.cl-story-live .cl-story-chip { opacity:var(--beat,0);transform:translate3d(0,calc((1 - var(--beat,0))*11px),0);transition:none;z-index:3; }
+.cl-story-live .cl-story-chip[data-step="01"] { --beat:var(--rift-beat1,0); }
+.cl-story-live .cl-story-chip[data-step="02"] { --beat:var(--rift-beat2,0); }
+.cl-story-live .cl-story-chip[data-step="03"] { --beat:var(--rift-beat3,0); }
+.cl-rail-window { overflow:clip; }
+#clIconShowcase.cl-vertical #cl-showcase-track,
+#feedback.cl-vertical #cl-feedback-track,
+#clContactRail.cl-vertical .cl-social-portraits { overflow:visible;translate:none;transform:translate3d(var(--rail-shift,0px),0,0); }
+#clIconShowcase.cl-vertical .cl-slide-face { transition:none; }
+#feedback .cl-portrait { transform:none;opacity:1;border:none;border-radius:6px;background:transparent; }
+#feedback .cl-portrait img { width:100%;height:100%;object-fit:contain; }
+#feedback .cl-portrait figcaption { display:none; }
+#feedback.cl-vertical .cl-slide:not(.cl-idle-near) .cl-portrait { animation:none; }
+#clContactRail.cl-vertical { min-height:calc(var(--cl-pin-size) + var(--cl-travel)); }
+#clContactRail.cl-vertical .cl-scroll-pin { position:sticky;top:var(--contact-pin-top,64px); }
+.cl-contact-window { width:min(100%,390px);margin-inline:auto;border-radius:12px; }
+.cl-contact-window .cl-social-portraits { width:100%;scrollbar-width:none; }
+.cl-contact-window .cl-social-portraits::-webkit-scrollbar { display:none; }
+#clContactRail.cl-vertical .cl-social-portraits { touch-action:pan-y;scroll-snap-type:none; }
+@media(hover:hover) and (pointer:fine) { #clContactRail .cl-social-portraits { cursor:grab; } #clContactRail .cl-social-portraits.is-dragging {cursor:grabbing;} }
+/* On phones the three checkpoints fit under the smaller portrait. */
+@media(max-width:640px) {
+ .cl-story-art { min-height:0;padding-bottom:22px; }
+ .cl-story-art .cl-story-orb { width:min(97%,103px); }
+ .cl-story-art .cl-story-chip[data-step] { display:grid;place-items:center;top:auto;bottom:0;margin:0;width:27px;height:17px;padding:0;font-size:0;border-radius:8px; }
+ .cl-story-art .cl-story-chip[data-step]::after { content:attr(data-step);font-size:.58rem; }
+ .cl-story-art .cl-story-chip[data-step="01"] { left:50%;right:auto;translate:-44px 0; }
+ .cl-story-art .cl-story-chip[data-step="02"] { left:50%;right:auto;translate:-13.5px 0; }
+ .cl-story-art .cl-story-chip[data-step="03"] { left:50%;right:auto;translate:17px 0; }
+ .cl-story-live .cl-story-rift { height:calc(100% - 16px); }
+}
+
 </style>
   </head>
   <body>
@@ -1367,7 +1412,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       <span class="star2"> </span>
     </button>
           <button type="button" class="cl-language" aria-label="Switch to English">EN</button>
-          <a class="cl-top-contact" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer" aria-label="Zalo"><span class="cl-zalo-glyph" aria-hidden="true">Z</span>Zalo</a>
+          <a class="cl-top-contact" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer" aria-label="Zalo">Zalo</a>
           <details class="cl-top-menu">
             <summary aria-label="Menu"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M9 17h11"/></svg><span>Menu</span></summary>
             <nav aria-label="Các mục chính">
@@ -1413,36 +1458,6 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
         <a href="#feedback">Feedback <span aria-hidden="true">↓</span></a>
         <a href="#page-contact">Liên hệ <span aria-hidden="true">↓</span></a>
       </nav>
-      <section class="cl-hero-loop" aria-label="Xem trước Hỗ Trợ Kéo Tâm">
-        <div class="cl-loop-window" aria-hidden="true">
-          <div class="cl-loop-track">
-            <div class="cl-loop-group">
-              <span class="cl-loop-card" style="--preview-card-y:-8deg"><img src="corner-art/corner-01.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:6deg"><img src="corner-art/corner-02.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:-7deg"><img src="corner-art/corner-03.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:9deg"><img src="corner-art/corner-04.jpg" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:-6deg"><img src="corner-art/corner-06.jpg" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:7deg"><img src="corner-art/corner-09.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:-9deg"><img src="corner-art/corner-10.jpg" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:6deg"><img src="corner-art/corner-11.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
-            </div>
-            <div class="cl-loop-group">
-              <span class="cl-loop-card" style="--preview-card-y:-8deg"><img src="corner-art/corner-01.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:6deg"><img src="corner-art/corner-02.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:-7deg"><img src="corner-art/corner-03.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:9deg"><img src="corner-art/corner-04.jpg" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:-6deg"><img src="corner-art/corner-06.jpg" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:7deg"><img src="corner-art/corner-09.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:-9deg"><img src="corner-art/corner-10.jpg" decoding="async" loading="lazy" draggable="false" alt=""></span>
-              <span class="cl-loop-card" style="--preview-card-y:6deg"><img src="corner-art/corner-11.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
-            </div>
-          </div>
-        </div>
-        <div class="cl-loop-actions">
-          <a href="#clIconShowcase">Xem Hỗ Trợ Kéo Tâm <span aria-hidden="true">↓</span></a>
-          <button type="button" class="cl-loop-toggle" aria-pressed="false" hidden>Dừng hiệu ứng</button>
-        </div>
-      </section>
       <section class="cl-story" aria-labelledby="cl-story-title">
         <div class="cl-story-panel">
           <div class="cl-story-copy">
@@ -1450,58 +1465,17 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
             <h2 id="cl-story-title">CRIPERLEGEND<span>Chuyên Cung Cấp Hỗ Trợ Kéo Tâm</span></h2>
           </div>
           <div class="cl-story-art" aria-hidden="true">
-            <div class="cl-assembly" aria-hidden="true"><div class="cl-assembly-points">
-              <i style="--ax:1.340;--ay:0.000;--az:-0.480;--sx:0.207;--sy:0.000;--sz:0.978;--sh:188;--size:3px"></i>
-              <i style="--ax:-0.312;--ay:1.205;--az:-0.240;--sx:-0.262;--sy:0.240;--sz:0.935;--sh:196;--size:4px"></i>
-              <i style="--ax:-1.385;--ay:-0.559;--az:0.000;--sx:0.040;--sy:-0.452;--sz:0.891;--sh:205;--size:5px"></i>
-              <i style="--ax:0.993;--ay:-1.106;--az:0.240;--sx:0.323;--sy:0.421;--sz:0.848;--sh:213;--size:6px"></i>
-              <i style="--ax:1.100;--ay:1.137;--az:0.480;--sx:-0.585;--sy:-0.103;--sz:0.804;--sh:177;--size:3px"></i>
-              <i style="--ax:-1.614;--ay:0.714;--az:-0.480;--sx:0.548;--sy:-0.348;--sz:0.761;--sh:218;--size:4px"></i>
-              <i style="--ax:-0.483;--ay:-1.589;--az:-0.240;--sx:-0.181;--sy:0.673;--sz:0.717;--sh:188;--size:5px"></i>
-              <i style="--ax:1.339;--ay:-0.042;--az:0.000;--sx:-0.341;--sy:-0.656;--sz:0.674;--sh:196;--size:6px"></i>
-              <i style="--ax:-0.261;--ay:1.214;--az:0.240;--sx:0.729;--sy:0.266;--sz:0.630;--sh:205;--size:3px"></i>
-              <i style="--ax:-1.408;--ay:-0.515;--az:0.480;--sx:-0.748;--sy:0.309;--sz:0.587;--sh:213;--size:4px"></i>
-              <i style="--ax:0.946;--ay:-1.136;--az:-0.480;--sx:0.356;--sy:-0.760;--sz:0.543;--sh:177;--size:5px"></i>
-              <i style="--ax:1.147;--ay:1.102;--az:-0.240;--sx:0.259;--sy:0.826;--sz:0.500;--sh:218;--size:6px"></i>
-              <i style="--ax:-1.583;--ay:0.764;--az:0.000;--sx:-0.770;--sy:-0.446;--sz:0.457;--sh:188;--size:3px"></i>
-              <i style="--ax:-0.550;--ay:-1.573;--az:0.240;--sx:0.889;--sy:-0.196;--sz:0.413;--sh:196;--size:4px"></i>
-              <i style="--ax:1.336;--ay:-0.084;--az:0.480;--sx:-0.534;--sy:0.760;--sz:0.370;--sh:205;--size:5px"></i>
-              <i style="--ax:-0.209;--ay:1.221;--az:-0.480;--sx:-0.121;--sy:-0.938;--sz:0.326;--sh:213;--size:6px"></i>
-              <i style="--ax:-1.429;--ay:-0.470;--az:-0.240;--sx:0.733;--sy:0.618;--sz:0.283;--sh:177;--size:3px"></i>
-              <i style="--ax:0.897;--ay:-1.165;--az:0.000;--sx:-0.970;--sy:0.040;--sz:0.239;--sh:218;--size:4px"></i>
-              <i style="--ax:1.193;--ay:1.065;--az:0.240;--sx:0.695;--sy:-0.692;--sz:0.196;--sh:188;--size:5px"></i>
-              <i style="--ax:-1.550;--ay:0.813;--az:0.480;--sx:-0.046;--sy:0.987;--sz:0.152;--sh:196;--size:6px"></i>
-              <i style="--ax:-0.616;--ay:-1.555;--az:-0.480;--sx:-0.637;--sy:-0.763;--sz:0.109;--sh:205;--size:3px"></i>
-              <i style="--ax:1.332;--ay:-0.125;--az:-0.240;--sx:0.989;--sy:0.133;--sz:0.065;--sh:213;--size:4px"></i>
-              <i style="--ax:-0.158;--ay:1.227;--az:0.000;--sx:-0.821;--sy:0.571;--sz:0.022;--sh:177;--size:5px"></i>
-              <i style="--ax:-1.448;--ay:-0.425;--az:0.240;--sx:0.219;--sy:-0.975;--sz:-0.022;--sh:218;--size:6px"></i>
-              <i style="--ax:0.847;--ay:-1.192;--az:0.480;--sx:0.496;--sy:0.866;--sz:-0.065;--sh:188;--size:3px"></i>
-              <i style="--ax:1.238;--ay:1.027;--az:-0.480;--sx:-0.947;--sy:-0.302;--sz:-0.109;--sh:196;--size:4px"></i>
-              <i style="--ax:-1.514;--ay:0.860;--az:-0.240;--sx:0.897;--sy:-0.415;--sz:-0.152;--sh:205;--size:5px"></i>
-              <i style="--ax:-0.681;--ay:-1.535;--az:0.000;--sx:-0.379;--sy:0.905;--sz:-0.196;--sh:213;--size:6px"></i>
-              <i style="--ax:1.326;--ay:-0.167;--az:0.240;--sx:-0.329;--sy:-0.914;--sz:-0.239;--sh:177;--size:3px"></i>
-              <i style="--ax:-0.106;--ay:1.231;--az:0.480;--sx:0.849;--sy:0.446;--sz:-0.283;--sh:218;--size:4px"></i>
-              <i style="--ax:-1.465;--ay:-0.380;--az:-0.480;--sx:-0.914;--sy:0.241;--sz:-0.326;--sh:188;--size:5px"></i>
-              <i style="--ax:0.796;--ay:-1.218;--az:-0.240;--sx:0.503;--sy:-0.782;--sz:-0.370;--sh:196;--size:6px"></i>
-              <i style="--ax:1.280;--ay:0.988;--az:0.000;--sx:0.154;--sy:0.898;--sz:-0.413;--sh:205;--size:3px"></i>
-              <i style="--ax:-1.477;--ay:0.907;--az:0.240;--sx:-0.703;--sy:-0.545;--sz:-0.457;--sh:213;--size:4px"></i>
-              <i style="--ax:-0.746;--ay:-1.512;--az:0.480;--sx:0.863;--sy:-0.072;--sz:-0.500;--sh:177;--size:5px"></i>
-              <i style="--ax:1.318;--ay:-0.208;--az:-0.480;--sx:-0.570;--sy:0.616;--sz:-0.543;--sh:218;--size:6px"></i>
-              <i style="--ax:-0.054;--ay:1.233;--az:-0.240;--sx:0.004;--sy:-0.810;--sz:-0.587;--sh:188;--size:3px"></i>
-              <i style="--ax:-1.480;--ay:-0.334;--az:0.000;--sx:0.522;--sy:0.575;--sz:-0.630;--sh:196;--size:4px"></i>
-              <i style="--ax:0.744;--ay:-1.242;--az:0.240;--sx:-0.736;--sy:-0.068;--sz:-0.674;--sh:205;--size:5px"></i>
-              <i style="--ax:1.321;--ay:0.947;--az:0.480;--sx:0.555;--sy:-0.421;--sz:-0.717;--sh:213;--size:6px"></i>
-              <i style="--ax:-1.438;--ay:0.953;--az:-0.480;--sx:-0.116;--sy:0.638;--sz:-0.761;--sh:177;--size:3px"></i>
-              <i style="--ax:-0.809;--ay:-1.488;--az:-0.240;--sx:-0.316;--sy:-0.503;--sz:-0.804;--sh:218;--size:4px"></i>
-              <i style="--ax:1.308;--ay:-0.249;--az:0.000;--sx:0.511;--sy:0.140;--sz:-0.848;--sh:188;--size:5px"></i>
-              <i style="--ax:-0.001;--ay:1.234;--az:0.240;--sx:-0.403;--sy:0.207;--sz:-0.891;--sh:196;--size:6px"></i>
-              <i style="--ax:-1.493;--ay:-0.287;--az:0.480;--sx:0.123;--sy:-0.333;--sz:-0.935;--sh:205;--size:3px"></i>
-              <i style="--ax:0.691;--ay:-1.265;--az:-0.480;--sx:0.078;--sy:0.192;--sz:-0.978;--sh:213;--size:4px"></i>
-            </div></div>
+            <svg class="cl-story-rift" viewBox="0 0 240 220" aria-hidden="true">
+  <path class="cl-rift-depth" d="M227 54l-67 53-23 5-23 28-37 9-70 44 76-66 21-3 28-28 35-6Z" fill="#001020" stroke="#46bfff" stroke-width="1.2"/>
+  <path class="cl-rift-line" pathLength="1" d="M227 54l-64 42-28 7-24 25-31 8-73 57" fill="none" stroke="#15bfff" stroke-width="12" stroke-opacity=".22" stroke-linecap="round"/>
+  <path class="cl-rift-line" pathLength="1" d="M227 54l-64 42-28 7-24 25-31 8-73 57" fill="none" stroke="#49d9ff" stroke-width="5" stroke-opacity=".85" stroke-linecap="round"/>
+  <path class="cl-rift-line" pathLength="1" d="M227 54l-64 42-28 7-24 25-31 8-73 57" fill="none" stroke="#f1fbff" stroke-width="1.75" stroke-linecap="round"/>
+  <path class="cl-rift-line" pathLength="1" d="M162 97l31 1 18-9M112 127l-16-5-24 4m12 10-8 18-21 13m80-64 2-15 18-14" fill="none" stroke="#86eaff" stroke-width="1.25" stroke-linecap="round"/>
+</svg>
             <div class="cl-story-orb"><img src="criperlegend-avatar.jpg" alt="" width="1254" height="1254" decoding="async"><svg class="cl-profile-check" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 1 4.5 3 5.3.6 1.6 5 3.6 4-1.7 5 .2 5.4-4.8 2.5-3.1 4.3-5.2-1.1-5.2 1.1-3.1-4.3-4.8-2.5.2-5.4L1 13.6l3.6-4 1.6-5 5.3-.6z" fill="#20d0ef" stroke="#08263f" stroke-width="1.6"/><path d="m10.3 15.7 3.9 3.9 7.6-7.7" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <span class="cl-story-chip">01 · Hỗ Trợ Kéo Tâm</span>
-            <span class="cl-story-chip">02 · Feedback</span>
-            <span class="cl-story-chip">03 · File Free</span>
+            <span class="cl-story-chip" data-step="01">01 · Hỗ Trợ Kéo Tâm</span>
+            <span class="cl-story-chip" data-step="02">02 · Feedback</span>
+            <span class="cl-story-chip" data-step="03">03 · File Free</span>
           </div>
         </div>
       </section>
@@ -1510,6 +1484,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
         <div class="cl-showcase-head">
           <h2 id="cl-showcase-title">Hỗ Trợ Kéo Tâm</h2>
         </div>
+        <div class="cl-rail-window">
         <ul class="cl-showcase-track" id="cl-showcase-track" tabindex="0" aria-label="Các mục trong thư viện">
             <li class="cl-slide">
               <div class="cl-slide-face">
@@ -1578,6 +1553,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
               </div>
             </li>
         </ul>
+        </div>
 
         </div>
       </section>
@@ -1586,33 +1562,33 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
           <div class="cl-showcase-head"><h2 id="cl-feedback-title">Feedback</h2></div>
           <div class="cl-feedback-viewport">
           <ul class="cl-showcase-track" id="cl-feedback-track" aria-label="Ảnh feedback">
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-01.jpg" width="470" height="866" alt="Ảnh phản hồi 1, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>01 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-02.jpg" width="470" height="866" alt="Ảnh phản hồi 2, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>02 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-03.jpg" width="470" height="866" alt="Ảnh phản hồi 3, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>03 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-04.jpg" width="470" height="866" alt="Ảnh phản hồi 4, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>04 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-05.jpg" width="470" height="866" alt="Ảnh phản hồi 5, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>05 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-06.jpg" width="470" height="866" alt="Ảnh phản hồi 6, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>06 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-07.jpg" width="470" height="866" alt="Ảnh phản hồi 7, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>07 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-08.jpg" width="470" height="866" alt="Ảnh phản hồi 8, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>08 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-09.jpg" width="470" height="866" alt="Ảnh phản hồi 9, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>09 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-10.jpg" width="470" height="866" alt="Ảnh phản hồi 10, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>10 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-11.jpg" width="470" height="866" alt="Ảnh phản hồi 11, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>11 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-12.jpg" width="470" height="866" alt="Ảnh phản hồi 12, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>12 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-13.jpg" width="470" height="866" alt="Ảnh phản hồi 13, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>13 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-14.jpg" width="470" height="866" alt="Ảnh phản hồi 14, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>14 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-16.jpg" width="470" height="866" alt="Ảnh phản hồi 15, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>15 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-17.jpg" width="470" height="866" alt="Ảnh phản hồi 16, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>16 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-18.jpg" width="470" height="866" alt="Ảnh phản hồi 17, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>17 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-19.jpg" width="470" height="866" alt="Ảnh phản hồi 18, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>18 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-20.jpg" width="470" height="866" alt="Ảnh phản hồi 19, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>19 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-21.jpg" width="470" height="866" alt="Ảnh phản hồi 20, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>20 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-22.jpg" width="470" height="866" alt="Ảnh phản hồi 21, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>21 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-23.jpg" width="470" height="866" alt="Ảnh phản hồi 22, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>22 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-24.jpg" width="470" height="866" alt="Ảnh phản hồi 23, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>23 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-25.jpg" width="470" height="866" alt="Ảnh phản hồi 24, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>24 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-26.jpg" width="470" height="866" alt="Ảnh phản hồi 25, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>25 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-27.jpg" width="470" height="866" alt="Ảnh phản hồi 26, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>26 / 27</figcaption></figure></li>
-              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-28.jpg" width="470" height="866" alt="Ảnh phản hồi 27, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>27 / 27</figcaption></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-01.jpg" width="470" height="866" alt="Ảnh phản hồi 1, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-02.jpg" width="470" height="866" alt="Ảnh phản hồi 2, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-03.jpg" width="470" height="866" alt="Ảnh phản hồi 3, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-04.jpg" width="470" height="866" alt="Ảnh phản hồi 4, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-05.jpg" width="470" height="866" alt="Ảnh phản hồi 5, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-06.jpg" width="470" height="866" alt="Ảnh phản hồi 6, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-07.jpg" width="470" height="866" alt="Ảnh phản hồi 7, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-08.jpg" width="470" height="866" alt="Ảnh phản hồi 8, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-09.jpg" width="470" height="866" alt="Ảnh phản hồi 9, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-10.jpg" width="470" height="866" alt="Ảnh phản hồi 10, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-11.jpg" width="470" height="866" alt="Ảnh phản hồi 11, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-12.jpg" width="470" height="866" alt="Ảnh phản hồi 12, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-13.jpg" width="470" height="866" alt="Ảnh phản hồi 13, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-14.jpg" width="470" height="866" alt="Ảnh phản hồi 14, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-16.jpg" width="470" height="866" alt="Ảnh phản hồi 15, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-17.jpg" width="470" height="866" alt="Ảnh phản hồi 16, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-18.jpg" width="470" height="866" alt="Ảnh phản hồi 17, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-19.jpg" width="470" height="866" alt="Ảnh phản hồi 18, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-20.jpg" width="470" height="866" alt="Ảnh phản hồi 19, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-21.jpg" width="470" height="866" alt="Ảnh phản hồi 20, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-22.jpg" width="470" height="866" alt="Ảnh phản hồi 21, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-23.jpg" width="470" height="866" alt="Ảnh phản hồi 22, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-24.jpg" width="470" height="866" alt="Ảnh phản hồi 23, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-25.jpg" width="470" height="866" alt="Ảnh phản hồi 24, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-26.jpg" width="470" height="866" alt="Ảnh phản hồi 25, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-27.jpg" width="470" height="866" alt="Ảnh phản hồi 26, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
+              <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-28.jpg" width="470" height="866" alt="Ảnh phản hồi 27, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
           </ul>
           </div>
         </div>
@@ -2237,12 +2213,13 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
         </div>
       </div>
       <div class="page active" id="page-contact">
-        <section class="cl-contact-deck" aria-label="Liên hệ Admin">
+        <section class="cl-contact-deck" id="clContactRail" aria-label="Liên hệ Admin">
+          <div class="cl-scroll-pin">
           <div class="cl-contact-head">
             <div class="sec-head" style="margin-top: 8px">Liên Hệ Admin 👤</div>
-            <button class="cl-motion-control" type="button" aria-pressed="false" hidden>Dừng chuyển động</button>
           </div>
-          <div class="cl-social-portraits" aria-label="Zalo và Facebook của Admin">
+          <div class="cl-rail-window cl-contact-window">
+           <div class="cl-social-portraits" aria-label="Zalo và Facebook của Admin">
             <a class="cl-contact-portrait" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer">
               <span class="cl-contact-surface"><img src="zalo-admin-profile.png" alt="Hồ sơ Zalo Tự Quang" width="812" height="1473" loading="lazy" draggable="false"></span>
               <strong>Zalo · Tự Quang</strong><small>Chạm vào ảnh để mở Zalo</small>
@@ -2255,6 +2232,8 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
               </span>
               <strong>Facebook · TuQuang</strong><small>Chạm vào ảnh để mở Facebook</small>
             </a>
+          </div>
+          </div>
           </div>
         </section>
         <div class="sec-divider reveal">Mạng Xã Hội</div>
@@ -2448,6 +2427,6 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       </div>
     </div>
     <div class="copy-toast" id="copyToast">✅ Đã sao chép!</div>
-    <script charset="UTF-8" defer src="script.js?v=20261207-compact"></script>
+    <script charset="UTF-8" defer src="script.js?v=20261207-rift"></script>
   </body>
 </html>
