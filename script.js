@@ -35,6 +35,7 @@ document.addEventListener('pointerdown',function(e){
 });
 
 function initReveal(){
+  document.querySelectorAll('.cl-story-copy > p,.cl-story-copy > h2,.cl-showcase-head > h2,#page-contact .sec-head,#page-zalo .sec-head,.cl-signoff > *').forEach(el=>el.classList.add('reveal','cl-text-in'));
   if('IntersectionObserver' in window){
     obs=new IntersectionObserver(entries=>{
       entries.forEach(e=>{
@@ -771,14 +772,10 @@ document.addEventListener('keydown',e=>{
   const cards=[...document.querySelectorAll('.recent-file-card,.zalo-row,.admin-row,.social-card')];
   cards.forEach((el,i)=>el.style.transitionDelay=Math.min(i%6,5)*45+'ms');
 
-  // Press feedback via pointer coordinates without heavy listeners per element.
-  document.addEventListener('pointermove',e=>{
-    const card=e.target.closest?.('.card');
-    if(!card||window.matchMedia('(hover:none)').matches)return;
-    const r=card.getBoundingClientRect();
-    card.style.setProperty('--px',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
-    card.style.setProperty('--py',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
-  },{passive:true});
+  document.querySelector('.cl-signoff strong')?.addEventListener('pointerup',e=>{
+    if(e.pointerType==='mouse'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    e.target.closest('span')?.firstElementChild.animate([{transform:'translateY(-.17em) rotate(-9deg)'},{transform:'none'}],{duration:330,easing:'ease-out'});
+  });
 })();
 
 /* Upgrade the existing recent-files button with animated unhide. */
@@ -860,7 +857,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
   const trackQuery='.cl-showcase-track, #clContactRail .cl-social-portraits';
   const rails=[...document.querySelectorAll(trackQuery)].map(track=>{
     const stage=track.closest('.cl-showcase,#clContactRail'),pin=stage.querySelector('.cl-scroll-pin');
-    return {track,stage,pin,slides:[...track.querySelectorAll('.cl-slide,.cl-contact-portrait')],kind:stage.id,active:false,left:0,near:new Set()};
+    return {track,stage,pin,slides:[...track.querySelectorAll('.cl-slide,.cl-contact-portrait')],kind:stage.id,active:false,left:0,first:0,end:0};
   });
   let frame=0,layoutFrame=0,storyRun=0,storyTop=0,storyOn=false,storyStart=0,storyProgress=-1,lastY=null,lastTime=0;
   const clamp=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n));
@@ -943,16 +940,17 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
       const mid=center(r,left),all=r.metrics;
       let lo=0,hi=all.length;
       while(lo<hi){const m=(lo+hi)>>1;if(all[m].c+all[m].w/2<left-16)lo=m+1;else hi=m;}
-      const near=r.kind==='feedback'?new Set():null;
-      for(let i=lo;i<all.length&&all[i].c-all[i].w/2<left+r.width+16;i++){
+      const feedback=r.kind==='feedback';
+      let i=lo;
+      for(;i<all.length&&all[i].c-all[i].w/2<left+r.width+16;i++){
         const m=all[i], slide=r.slides[i];
-        if(near){
-          near.add(slide);
+        if(feedback){
+          if(i<r.first||i>=r.end)slide.classList.add('cl-idle-near');
           const edge=Math.min(m.c-m.w/2-left,left+r.width-m.c-m.w/2);
           const show=Math.round(clamp((edge-1)/4)*8)/8;
           if(m.show!==show){m.show=show;slide.style.setProperty('--cl-feedback-visible',String(show));}
-          const distance=clamp((mid-m.c)/(r.width*.51),-1,1);
-          const tilt=touch.matches?Math.round(distance*5)*4:Math.round(distance*11)*2;
+          const distance=clamp((m.c-mid)/(r.width*.51),-1,1);
+          const tilt=Math.round(distance*11)*2;
           if(m.angle!==tilt){
             m.angle=tilt;
             slide.style.setProperty('--cl-feedback-yaw',tilt+'deg');
@@ -973,10 +971,14 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
           slide.style.setProperty('--cl-arc-drop',(bend*(touch.matches?5:12)).toFixed(1)+'px');
         }
       }
-      if(near){
-        for(const slide of r.near)if(!near.has(slide)){slide.classList.remove('cl-idle-near');slide.style.setProperty('--cl-feedback-visible','0');const m=r.metrics[r.slides.indexOf(slide)];if(m)m.show=0;}
-        for(const slide of near)if(!r.near.has(slide))slide.classList.add('cl-idle-near');
-        r.near=near;
+      if(feedback){
+        for(let j=r.first;j<r.end;j++){
+          if(j>=lo&&j<i)continue;
+          r.slides[j].classList.remove('cl-idle-near');
+          r.slides[j].style.setProperty('--cl-feedback-visible','0');
+          all[j].show=0;
+        }
+        r.first=lo;r.end=i;
       }
     }
     if(moving)schedule();
@@ -1015,7 +1017,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
           r.top=Math.max(64,Math.round(Math.min(innerHeight*.40,innerHeight-r.pin.offsetHeight-64)));
           r.stage.style.setProperty('--contact-pin-top',r.top+'px');
         }else r.top=parseFloat(getComputedStyle(r.pin).top)||58;
-        r.travel=isContact(r)?155:r.kind==='feedback'?clamp(r.maxLeft*.70,500,2760):r.kind==='clIconShowcase'?clamp(r.maxLeft*.68,450,1280):clamp(r.maxLeft*.42,650,2800);
+        r.travel=isContact(r)?155:r.kind==='feedback'?clamp(r.maxLeft*.44,460,1540):r.kind==='clIconShowcase'?clamp(r.maxLeft*.68,450,1280):clamp(r.maxLeft*.42,650,2800);
         r.pinHeight=r.pin.offsetHeight;
         r.stage.style.setProperty('--cl-travel',r.travel+'px');
         r.stage.style.setProperty('--cl-pin-size',r.pinHeight+'px');

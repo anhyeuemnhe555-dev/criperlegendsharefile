@@ -1517,6 +1517,25 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 #feedback.cl-vertical #cl-feedback-track .cl-portrait {
  transform:perspective(850px) translate3d(0,var(--cl-arc-drop,0px),0) rotateY(var(--cl-feedback-yaw,0deg)) scale(var(--cl-feedback-scale,1));
 }
+
+/* Section arrivals reuse the site's observer; the footer needs no scroll handler. */
+.cl-text-in { opacity:0;translate:0 9px;transition:opacity .38s ease-out,translate .42s ease-out; }
+.cl-text-in.visible { opacity:1;translate:none; }
+.cl-text-in:nth-child(2) { transition-delay:60ms; }
+.cl-signoff { position:relative;z-index:1;margin:clamp(40px,9vw,112px) auto 0;width:min(89%,1160px);padding:clamp(30px,7vw,82px) 0;display:grid;justify-items:center;gap:15px;border:1px solid #6ecbff42;border-radius:clamp(20px,4vw,44px);background:radial-gradient(ellipse at 50% 100%,#155784,transparent 76%),#071a32;text-align:center; }
+.cl-signoff strong { display:flex;font-size:clamp(2rem,9vw,7rem);line-height:1.25;font-weight:900;letter-spacing:-.075em;color:#ebf7ff; }
+.cl-signoff strong > span { display:block; }
+.cl-signoff b { display:block;transition:transform .32s cubic-bezier(.2,.7,.25,1),color .2s ease; }
+.cl-signoff a { color:#a2def8;font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .cl-signoff strong > span:hover b { color:#69d9ff;transform:translateY(-.17em) rotate(-9deg) scale(1.16); }
+}
+@media(prefers-reduced-motion:no-preference){
+  .cl-at-rest #feedback.cl-motion-visible:not(.cl-motion-paused):not(:focus-within) #cl-feedback-track { animation:cl-feedback-drift 8s ease-in-out infinite; }
+}
+@keyframes cl-feedback-drift { 0%,100% {translate:0} 50% {translate:-9px} }
+@media(pointer:coarse){.bg-layer::after { animation:none;will-change:auto; }}
+@media(prefers-reduced-motion:reduce){.cl-text-in { opacity:1;translate:none;transition:none; }}
 </style>
   </head>
   <body>
@@ -2468,6 +2487,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
         </div>
       </div>
     </div>
+    <footer class="cl-signoff"><strong aria-label="CriperLegend"><span aria-hidden="true"><b>C</b></span><span aria-hidden="true"><b>r</b></span><span aria-hidden="true"><b>i</b></span><span aria-hidden="true"><b>p</b></span><span aria-hidden="true"><b>e</b></span><span aria-hidden="true"><b>r</b></span><span aria-hidden="true"><b>L</b></span><span aria-hidden="true"><b>e</b></span><span aria-hidden="true"><b>g</b></span><span aria-hidden="true"><b>e</b></span><span aria-hidden="true"><b>n</b></span><span aria-hidden="true"><b>d</b></span></strong><a href="#clHome" aria-label="Back to top">Top ↑</a></footer>
     <div class="mission-overlay" id="missionOverlay">
       <div class="mission-sheet" id="missionSheet">
         <div class="mission-handle"></div>
@@ -2576,6 +2596,6 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       </div>
     </div>
     <div class="copy-toast" id="copyToast">✅ Đã sao chép!</div>
-    <script charset="UTF-8" defer src="script.js?v=20261207-gallery"></script>
+    <script charset="UTF-8" defer src="script.js?v=20261207-flow"></script>
   </body>
 </html>
