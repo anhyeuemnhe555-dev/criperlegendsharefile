@@ -22,18 +22,8 @@ if(themeToggle){
 
 let obs;
 
-function switchPage(id,btn){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
-  const page=document.getElementById('page-'+id);
-  if(page)page.classList.add('active');
-  if(btn)btn.classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-  document.querySelectorAll('#page-'+id+' .reveal:not(.visible)').forEach(el=>obs&&obs.observe(el));
-}
-
 document.addEventListener('pointerdown',function(e){
-  const el=e.target.closest('.dl-btn,.tool-btn,.zalo-row,.card,.nav-item,.social-card,.admin-row,.copy-btn');
+  const el=e.target.closest('.dl-btn,.tool-btn,.zalo-row,.card,.social-card,.admin-row,.copy-btn');
   if(!el)return;
   const rect=el.getBoundingClientRect();
   const r=document.createElement('span');
@@ -59,24 +49,6 @@ function initReveal(){
     document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
   }
 }
-
-(function(){
-  const today=new Date().toLocaleDateString('vi-VN');
-  let d;
-  try{d=JSON.parse(localStorage.getItem('cl-v'))||{date:'',count:0};}
-  catch{d={date:'',count:0};}
-  if(d.date!==today)d={date:today,count:0};
-  d.count++;
-  try{localStorage.setItem('cl-v',JSON.stringify(d));}catch{}
-  const el=document.getElementById('visitorNum');
-  if(!el)return;
-  let s=0,target=d.count,step=Math.max(target/55,.05);
-  const t=setInterval(()=>{
-    s=Math.min(s+step,target);
-    el.textContent=Math.round(s).toLocaleString('vi-VN');
-    if(s>=target)clearInterval(t);
-  },16);
-})();
 
 function showToast(msg,type){
   const t=document.getElementById('copyToast');
@@ -824,64 +796,9 @@ document.addEventListener('keydown',e=>{
 
 
 /* =========================================================
-   UI MOTION UPGRADE · page swipe, smooth reveals, micro UX
+   Smooth reveals and pointer feedback
    ========================================================= */
 (function(){
-  const pageOrder=['file','zalo','contact'];
-  let currentIndex=Math.max(0,pageOrder.findIndex(id=>document.getElementById('page-'+id)?.classList.contains('active')));
-  let touchX=0,touchY=0,touchTime=0;
-
-  function navButtonFor(id){return document.querySelector('.nav-item[data-page="'+id+'"]');}
-  function animatePage(id,dir){
-    const page=document.getElementById('page-'+id);
-    if(!page)return;
-    page.classList.remove('page-enter-left','page-enter-right','page-enter-fade');
-    void page.offsetWidth;
-    page.classList.add(dir>0?'page-enter-right':dir<0?'page-enter-left':'page-enter-fade');
-    setTimeout(()=>page.classList.remove('page-enter-left','page-enter-right','page-enter-fade'),520);
-  }
-
-  const originalSwitch=window.switchPage;
-  window.switchPage=function(id,btn){
-    const nextIndex=pageOrder.indexOf(id);
-    const dir=nextIndex<0?0:Math.sign(nextIndex-currentIndex);
-    if(typeof originalSwitch==='function')originalSwitch(id,btn||navButtonFor(id));
-    animatePage(id,dir);
-    if(nextIndex>=0)currentIndex=nextIndex;
-  };
-
-  const wrap=document.querySelector('.wrap');
-  if(wrap){
-    wrap.addEventListener('touchstart',e=>{
-      if(e.touches.length!==1)return;
-      touchX=e.touches[0].clientX; touchY=e.touches[0].clientY; touchTime=Date.now();
-    },{passive:true});
-    wrap.addEventListener('touchend',e=>{
-      const t=e.changedTouches&&e.changedTouches[0];
-      if(!t)return;
-      const dx=t.clientX-touchX,dy=t.clientY-touchY,dt=Date.now()-touchTime;
-      if(dt>650||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.25)return;
-      const target=e.target;
-      if(target&&target.closest&&target.closest('input,textarea,select,.mission-sheet'))return;
-      const next=dx<0?Math.min(pageOrder.length-1,currentIndex+1):Math.max(0,currentIndex-1);
-      if(next===currentIndex)return;
-      const id=pageOrder[next];
-      window.switchPage(id,navButtonFor(id));
-    },{passive:true});
-  }
-
-  // Show a subtle one-time swipe hint on touch devices.
-  if('ontouchstart' in window && !sessionStorage.getItem('cl-swipe-hint')){
-    const hint=document.createElement('div');
-    hint.className='swipe-hint';
-    hint.textContent='↔ Vuốt ngang để đổi mục';
-    document.body.appendChild(hint);
-    setTimeout(()=>hint.classList.add('show'),1200);
-    setTimeout(()=>hint.classList.remove('show'),3900);
-    setTimeout(()=>hint.remove(),4300);
-    sessionStorage.setItem('cl-swipe-hint','1');
-  }
-
   // Stagger reveal for cards currently in view.
   const cards=[...document.querySelectorAll('.recent-file-card,.zalo-row,.admin-row,.social-card')];
   cards.forEach((el,i)=>el.style.transitionDelay=Math.min(i%6,5)*45+'ms');

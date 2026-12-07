@@ -926,6 +926,27 @@
         .wrap > .hero > * { animation:none !important; }
         #recentFilesWrap .recent-file-card { transition:none !important; }
       }
+
+      /* One scrollable page; keep the theme switch without a second title bar. */
+      :root { --nav-h: 0px; }
+      body { padding-top: var(--topbar-h); }
+      html { scroll-padding-top: calc(var(--topbar-h) + 12px); }
+      .topbar { justify-content: flex-end; pointer-events: none; }
+      .topbar .theme-toggle-wrap { pointer-events: auto; margin-inline-start: auto; }
+      #page-zalo, #page-contact { margin-top: clamp(32px, 6vw, 64px); }
+      .zalo-admin-profile {
+        display: flex; align-items: center; gap: clamp(14px, 3vw, 24px);
+        margin-block: 14px 20px; padding-block: 10px 20px;
+        border-bottom: 1px solid var(--studio-edge);
+      }
+      .zalo-admin-photo {
+        display: block; flex: 0 0 auto; border-radius: 50%; overflow: hidden;
+        border: 2px solid var(--studio-blue); line-height: 0;
+      }
+      .zalo-admin-photo img {
+        width: clamp(64px, 15vw, 120px); height: auto; display: block; aspect-ratio: 1; object-fit: cover;
+      }
+      .zalo-admin-photo:focus-visible { outline: 2px solid var(--studio-blue); outline-offset: 4px; }
     </style>
   </head>
   <body>
@@ -957,7 +978,6 @@
       </div>
     </div>
     <header class="topbar">
-      <div class="brand">CriperLegend 🧩</div>
       <div class="theme-toggle-wrap">
         <button aria-label="Đổi theme" class="theme-toggle" id="themeToggle">
           <div class="knob">
@@ -968,59 +988,6 @@
         </button>
       </div>
     </header>
-    <nav class="bottom-nav">
-      <button
-        class="nav-item active"
-        data-page="file"
-        onclick="switchPage('file', this)"
-      >
-        <svg
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          viewbox="0 0 24 24"
-        >
-          <path
-            d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"
-          ></path>
-          <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"></path>
-        </svg>
-        File
-      </button>
-      <button
-        class="nav-item"
-        data-page="zalo"
-        onclick="switchPage('zalo', this)"
-      >
-        <svg
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          viewbox="0 0 24 24"
-        >
-          <path
-            d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"
-          ></path>
-        </svg>
-        Box Zalo
-      </button>
-      <button
-        class="nav-item"
-        data-page="contact"
-        onclick="switchPage('contact', this)"
-      >
-        <svg
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          viewbox="0 0 24 24"
-        >
-          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-        Admin
-      </button>
-    </nav>
     <div class="wrap">
       <div class="hero">
         <div class="avatar-wrap">
@@ -1657,7 +1624,7 @@
           </button>
         </div>
       </div>
-      <div class="page" id="page-zalo">
+      <div class="page active" id="page-zalo">
         <div class="sec-head" style="margin-top: 8px">
           Box Chat 𝐂𝐫𝐢𝐩𝐞𝐫𝐋𝐞𝐠𝐞𝐧𝐝🧩 💬
         </div>
@@ -1699,40 +1666,18 @@
           </a>
         </div>
       </div>
-      <div class="page" id="page-contact">
+      <div class="page active" id="page-contact">
         <div class="sec-head" style="margin-top: 8px">Liên Hệ Admin 👤</div>
-        <a
-          class="admin-row reveal"
-          href="https://zalo.me/84349164225"
-          target="_blank"
-        >
-          <div class="admin-avt">
-            <img
-              alt="Admin"
-              onerror="
-                this.src =
-                  'https://ui-avatars.com/api/?name=CL&amp;background=5b8fff&amp;color=fff&amp;size=100&amp;bold=true'
-              "
-              src="https://i.ibb.co/9z0xwGY/31-EF5887-FC2-E-469-C-8-E9-E-C3-EB9-A8-BCF26.png"
-            />
+        <div class="zalo-admin-profile reveal">
+          <a class="zalo-admin-photo" href="https://zalo.me/84349164225" target="_blank"
+            rel="noopener noreferrer" aria-label="Mở Zalo của Tự Quang">
+            <img src="criperlegend-avatar.jpg" alt="Ảnh đại diện Tự Quang" width="120" height="120" loading="lazy" />
+          </a>
+          <div>
+            <div class="admin-name">Tự Quang シ · CriperLegend 🧩</div>
+            <div class="admin-desc">Chạm vào ảnh để mở Zalo</div>
           </div>
-          <div class="admin-info">
-            <div class="admin-name">TuQuang · CriperLegend 🧩</div>
-            <div class="admin-desc">Admin Zalo · Phản hồi 24/7</div>
-            <div class="admin-badge">Zalo Admin 🧩</div>
-          </div>
-          <svg
-            class="arrow-ico"
-            fill="none"
-            height="16"
-            stroke="currentColor"
-            stroke-width="2.5"
-            viewbox="0 0 24 24"
-            width="16"
-          >
-            <path d="M9 18l6-6-6-6"></path>
-          </svg>
-        </a>
+        </div>
         <a
           class="admin-row reveal"
           href="https://www.facebook.com/share/1FvJkn9qDA/?mibextid=wwXIfr"
@@ -1849,11 +1794,6 @@
           </a>
         </div>
       </div>
-    </div>
-    <div class="visitor-badge">
-      <div class="visitor-dot"></div>
-      <span> Hôm nay: </span>
-      <span class="visitor-num" id="visitorNum"> — </span>
     </div>
     <div class="mission-overlay" id="missionOverlay">
       <div class="mission-sheet" id="missionSheet">
