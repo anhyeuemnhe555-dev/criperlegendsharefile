@@ -896,3 +896,92 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
   layer.appendChild(box);
 })();
 
+
+/* Scroll-linked artwork and native horizontal showcase. */
+(() => {
+  const hero = document.querySelector('.wrap > .hero');
+  const art = hero?.querySelector('.avatar');
+  const track = document.getElementById('cl-showcase-track');
+  if (!track) return;
+  const slides = Array.from(track.querySelectorAll('.cl-slide'));
+  const controls = document.querySelector('.cl-slide-controls');
+  const buttons = Array.from(controls.querySelectorAll('[data-slide-step]'));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const calm = () => reduce.matches || document.documentElement.classList.contains('perf-lite');
+  const clamp = (value, max = 1) => Math.max(0, Math.min(max, value));
+  let frame = 0, selected = 0, drag = null, desired = null;
+  function draw() {
+    frame = 0;
+    if (art) {
+      const rect = hero.getBoundingClientRect();
+      const progress = clamp(-rect.top / Math.max(1, rect.height * .82));
+      art.style.setProperty('--cl-art-zoom', (1 + progress * (innerWidth < 640 ? .12 : .19)).toFixed(3));
+    }
+    const box = track.getBoundingClientRect();
+    const middle = box.left + box.width / 2;
+    let nearest = Infinity;
+    slides.forEach((slide, index) => {
+      const rect = slide.getBoundingClientRect();
+      const distance = Math.abs(rect.left + rect.width / 2 - middle);
+      if (distance < nearest) { nearest = distance; selected = index; }
+      const focus = clamp(1 - distance / Math.max(rect.width, 1));
+      slide.style.setProperty('--cl-item-scale', (.87 + .13 * focus).toFixed(3));
+      slide.style.setProperty('--cl-item-opacity', (.64 + .36 * focus).toFixed(3));
+    });
+    buttons[0].disabled = selected === 0;
+    buttons[1].disabled = selected === slides.length - 1;
+    if (desired === selected) desired = null;
+  }
+  function schedule() { if (!frame) frame = requestAnimationFrame(draw); }
+  function center(index) {
+    index = Math.round(clamp(index, slides.length - 1));
+    const box = track.getBoundingClientRect();
+    const rect = slides[index].getBoundingClientRect();
+    desired = index;
+    track.scrollTo({left:track.scrollLeft + rect.left - box.left + (rect.width - box.width)/2, behavior:calm() ? 'instant' : 'smooth'});
+    schedule();
+  }
+  controls.hidden = false;
+  buttons.forEach(button => button.addEventListener('click', () => center((desired ?? selected) + Number(button.dataset.slideStep))));
+  track.addEventListener('keydown', event => {
+    const step = {ArrowLeft:-1, ArrowRight:1, Home:0, End:slides.length - 1};
+    if (!Object.prototype.hasOwnProperty.call(step,event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    center(event.key === 'Home' || event.key === 'End' ? step[event.key] : (desired ?? selected) + step[event.key]);
+  });
+  track.addEventListener('pointerdown', event => {
+    desired = null;
+    if (event.pointerType === 'mouse' && event.button === 0) drag = {id:event.pointerId, x:event.clientX, left:track.scrollLeft, active:false};
+  });
+  track.addEventListener('pointermove', event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    if (!event.buttons) { endDrag(); return; }
+    const delta = event.clientX - drag.x;
+    if (!drag.active && Math.abs(delta) < 5) return;
+    if (!drag.active) {
+      drag.active = true;
+      track.classList.add('is-dragging');
+      track.setPointerCapture(event.pointerId);
+    }
+    track.scrollLeft = drag.left - delta;
+  });
+  function endDrag() {
+    if (!drag) return;
+    const {id, active} = drag;
+    drag = null;
+    if (!active) return;
+    if (frame) cancelAnimationFrame(frame);
+    draw();
+    track.classList.remove('is-dragging');
+    if (track.hasPointerCapture(id)) track.releasePointerCapture(id);
+    center(selected);
+  }
+  window.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('lostpointercapture', endDrag);
+  track.addEventListener('wheel', () => { desired = null; }, {passive:true});
+  track.addEventListener('scroll', schedule, {passive:true});
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', schedule, {passive:true});
+  schedule();
+})();

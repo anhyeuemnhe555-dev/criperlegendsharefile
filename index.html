@@ -947,6 +947,54 @@
         width: clamp(64px, 15vw, 120px); height: auto; display: block; aspect-ratio: 1; object-fit: cover;
       }
       .zalo-admin-photo:focus-visible { outline: 2px solid var(--studio-blue); outline-offset: 4px; }
+
+/* Scroll motion and freestanding theme switch */
+#themeToggle.theme-toggle {
+  position:fixed; inset:auto; top:max(12px,env(safe-area-inset-top)); right:max(14px,env(safe-area-inset-right));
+  z-index:100; min-height:44px; isolation:isolate;
+}
+.wrap > .hero { padding-top:clamp(68px,9vw,112px); }
+.wrap > .hero > .avatar-wrap > .avatar { transform:scale(var(--cl-art-zoom,1)); transform-origin:50% 56%; }
+.cl-showcase {
+  --rail-card:min(76%,400px); --rail-gap:clamp(10px,2.1vw,24px);
+  position:relative; margin:0 0 clamp(38px,6vw,72px); padding:0 0 22px;
+  border-bottom:1px solid var(--studio-edge);
+}
+.cl-showcase-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.cl-showcase-head h2 { font-size:clamp(1.55rem,4.4vw,2.6rem); color:var(--studio-ink); letter-spacing:-.05em; }
+.cl-slide-controls:not([hidden]) { display:flex; gap:7px; }
+.cl-slide-controls button {
+  width:44px; height:44px; display:grid; place-items:center; border-radius:50%; cursor:pointer;
+  color:var(--studio-ink); background:var(--studio-chip); border:1px solid var(--studio-edge); font-size:1.15rem;
+}
+.cl-slide-controls button:disabled { opacity:.45; cursor:default; }
+.cl-showcase-track {
+  display:flex; gap:var(--rail-gap); list-style:none; overflow-x:auto; overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory; scrollbar-width:thin; padding-block:10px 14px; border-radius:14px;
+}
+.cl-showcase-track::before,.cl-showcase-track::after {
+  content:""; flex:0 0 max(0px,calc((100% - var(--rail-card))/2 - var(--rail-gap)));
+}
+.cl-showcase-track.is-dragging { scroll-snap-type:none; cursor:grabbing; user-select:none; }
+.cl-slide { flex:0 0 var(--rail-card); min-width:0; scroll-snap-align:center; }
+.cl-slide-face {
+  min-height:clamp(145px,24vw,222px); padding:clamp(14px,3vw,32px);
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:clamp(10px,2vw,21px); text-align:center;
+  border-radius:clamp(17px,3vw,28px); color:#eaf9ff; background:linear-gradient(145deg,#102747,#155987);
+  transform:scale(var(--cl-item-scale,1)); opacity:var(--cl-item-opacity,1);
+}
+.cl-slide:nth-child(3n+2) .cl-slide-face { background:linear-gradient(145deg,#132f3c,#195c71); }
+.cl-slide:nth-child(3n+3) .cl-slide-face { background:linear-gradient(145deg,#191f49,#34488c); }
+.cl-slide .cl-slide-red { background:linear-gradient(145deg,#3c1726,#982d52); }
+.cl-slide-face svg { width:clamp(54px,9vw,100px); height:auto; display:block; flex:none; }
+.cl-slide-face strong { display:block; font-size:clamp(1rem,3vw,1.55rem); line-height:1.15; }
+.cl-slide-face span { display:block; margin-top:5px; font-size:.82rem; color:#d0e8f5; }
+@media(hover:hover) and (pointer:fine) { .cl-showcase-track:not(.is-dragging) { cursor:grab; } }
+@media(prefers-reduced-motion:reduce) {
+  .wrap > .hero > .avatar-wrap > .avatar,.cl-slide-face { transform:none; opacity:1; }
+  .cl-showcase-track { scroll-behavior:auto; }
+}
+html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-face { transform:none; opacity:1; }
     </style>
   </head>
   <body>
@@ -977,17 +1025,13 @@
         </button>
       </div>
     </div>
-    <header class="topbar">
-      <div class="theme-toggle-wrap">
-        <button aria-label="Đổi theme" class="theme-toggle" id="themeToggle">
-          <div class="knob">
-            <div class="rays"></div>
-          </div>
-          <span class="star1"> </span>
-          <span class="star2"> </span>
-        </button>
+    <button type="button" aria-label="Đổi theme" class="theme-toggle" id="themeToggle">
+      <div class="knob">
+        <div class="rays"></div>
       </div>
-    </header>
+      <span class="star1"> </span>
+      <span class="star2"> </span>
+    </button>
     <div class="wrap">
       <div class="hero">
         <div class="avatar-wrap">
@@ -1013,6 +1057,77 @@
           TuQuang (CriperLegend🧩)
         </p>
       </div>
+      <section class="cl-showcase" aria-labelledby="cl-showcase-title">
+        <div class="cl-showcase-head">
+          <h2 id="cl-showcase-title">Góc CriperLegend</h2>
+          <div class="cl-slide-controls" hidden>
+            <button type="button" data-slide-step="-1" aria-label="Mục trước" aria-controls="cl-showcase-track">&#8592;</button>
+            <button type="button" data-slide-step="1" aria-label="Mục sau" aria-controls="cl-showcase-track">&#8594;</button>
+          </div>
+        </div>
+        <ul class="cl-showcase-track" id="cl-showcase-track" tabindex="0" aria-label="Các mục trong thư viện">
+            <li class="cl-slide">
+              <div class="cl-slide-face">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x='7' y='2.5' width='10' height='19' rx='2.2'/><path d='M10 5h4m-3 13h2'/></svg>
+                <div><strong>iOS</strong><span>Hệ điều hành</span></div>
+              </div>
+            </li>
+            <li class="cl-slide">
+              <div class="cl-slide-face">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d='M12 7c0-2.4 1.5-4.1 4-4.5-.2 2.4-1.9 4.1-4 4.5ZM12 9c-2.3-2-6-1.5-7 1.5-1.1 3.4 1.5 9.5 4 10 1.1.2 2.1-.7 3-.7s1.9.9 3 .7c1.5-.3 3-2.7 3.8-4.8-3.1-1.3-3.2-4.9-.7-6.5-1.7-1.5-4.4-1.6-6.1-.2Z'/></svg>
+                <div><strong>Apple</strong><span>Thiết bị</span></div>
+              </div>
+            </li>
+            <li class="cl-slide">
+              <div class="cl-slide-face">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d='M9.5 4.5 10 2h4l.5 2.5 2 .9 2.2-.9 2.8 2.8-.9 2.2.9 2L24 12l-2.5.5-.9 2 .9 2.2-2.8 2.8-2.2-.9-2 .9L14 22h-4l-.5-2.5-2-.9-2.2.9-2.8-2.8.9-2.2-.9-2L0 12l2.5-.5.9-2-.9-2.2 2.8-2.8 2.2.9z' transform='translate(2 2) scale(.8333)'/><circle cx='12' cy='12' r='3'/></svg>
+                <div><strong>Cài đặt</strong><span>Thiết lập</span></div>
+              </div>
+            </li>
+            <li class="cl-slide">
+              <div class="cl-slide-face">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x='9' y='3' width='6' height='12' rx='3'/><path d='M5.5 11v1a6.5 6.5 0 0 0 13 0v-1M12 18.5V22m-3 0h6'/></svg>
+                <div><strong>Khẩu lệnh</strong><span>Điều khiển bằng giọng nói</span></div>
+              </div>
+            </li>
+            <li class="cl-slide">
+              <div class="cl-slide-face">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='10'/><circle cx='12' cy='7' r='1'/><path d='m7 10 5 1 5-1m-5 1v4m0 0-2.5 4m2.5-4 2.5 4'/></svg>
+                <div><strong>Trợ năng</strong><span>Công cụ iPhone</span></div>
+              </div>
+            </li>
+            <li class="cl-slide">
+              <div class="cl-slide-face">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d='M3 10v4h4l4 4V6l-4 4Zm12 0a3 3 0 0 1 0 4m2-7a7 7 0 0 1 0 10m2-13a11 11 0 0 1 0 16'/></svg>
+                <div><strong>VoiceOver</strong><span>Đọc màn hình</span></div>
+              </div>
+            </li>
+            <li class="cl-slide">
+              <div class="cl-slide-face">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d='M12 2c1 5-4 6-2 10 1-1 2-2 3-3 4 2 6 5 4 9a6 6 0 0 1-11-5c.5-2.5 2-4 3-5-.3 2 .2 3 1 4'/><path d='M11 20c-1.8-2 .1-4 1-5 .5 1.3 2 2.3 1 4.5'/></svg>
+                <div><strong>Free Fire VN</strong><span>Game</span></div>
+              </div>
+            </li>
+            <li class="cl-slide">
+              <div class="cl-slide-face">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d='M6 3h8l4 4v14H6zm8 0v5h4m-9 4h6m-6 4h6'/></svg>
+                <div><strong>.mobileconfig</strong><span>Tệp cấu hình</span></div>
+              </div>
+            </li>
+            <li class="cl-slide">
+              <div class="cl-slide-face">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='9' r='5.8'/><path d='m9.5 9 1.7 1.7L14.5 7m-6 6.6-2 7 5.5-2.5 5.5 2.5-2-7'/></svg>
+                <div><strong>Chứng nhận</strong><span>Tệp chứng chỉ</span></div>
+              </div>
+            </li>
+            <li class="cl-slide">
+              <div class="cl-slide-face cl-slide-red">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d='M6 3h8l4 4v14H6zm8 0v5h4'/><path d='M12 11v6m-2-2 2 2 2-2'/></svg>
+                <div><strong>File Hỗ Trợ Full Đỏ</strong><span>Thư viện file</span></div>
+              </div>
+            </li>
+        </ul>
+      </section>
       <div class="page active" id="page-file">
         <div class="sec-head reveal">File Free 👇</div>
         <div class="card-full newest-share-card">
