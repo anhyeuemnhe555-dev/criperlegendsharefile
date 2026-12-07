@@ -908,29 +908,52 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
   });
   let frame=0, storyRun=0, storyTop=0, storyOn=false;
   const clamp=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n));
-  function draw(){
+
+  let previousTime=0, previousY=null, previousScene=-1, storyStart=0;
+  const mouse=matchMedia('(hover:hover) and (pointer:fine)');
+  function draw(now){
     frame=0;
+    const y=Math.max(0,scrollY);
+    const dt=Math.min(50,Math.max(8,now-previousTime||16));
+    const jumped=previousY===null||Math.abs(y-previousY)>Math.max(220,innerHeight*.4);
+    const ease=mouse.matches&&!root.classList.contains('perf-lite')&&!jumped;
+    previousTime=now;previousY=y;
+    let moving=false;
     if(storyOn){
-      const p=clamp((storyTop-story.getBoundingClientRect().top)/storyRun);
-      story.dataset.scene=String(p<.06?0:p<.25?1:p<.47?2:3);
-      story.style.setProperty('--story-scale',(1-.055*clamp((p-.73)/.27)).toFixed(3));
-      story.style.setProperty('--story-opacity',(1-.47*clamp((p-.79)/.21)).toFixed(3));
-      story.style.setProperty('--story-art',(.88+.22*Math.sin(Math.PI*p)).toFixed(3));
-      story.style.setProperty('--story-rise',(12-26*p).toFixed(1)+'px');
-    }
-    for(const r of rails){
-      if(!r.active)continue;
-      const {top,bottom}=r.stage.getBoundingClientRect();
-      if(bottom<-16||top>innerHeight+40)continue;
-      const left=clamp((r.top-top)/r.travel)*r.maxLeft;
-      if(Math.abs(r.track.scrollLeft-left)>.7)r.track.scrollLeft=left;
-      const box=r.track.getBoundingClientRect(), center=box.left+box.width/2;
-      for(const slide of r.slides){
-        const rect=slide.getBoundingClientRect(), f=clamp(1-Math.abs(rect.left+rect.width/2-center)/Math.max(1,rect.width));
-        slide.style.setProperty('--cl-item-scale',(.88+.12*f).toFixed(3));
-        slide.style.setProperty('--cl-item-opacity',(.68+.32*f).toFixed(3));
+      const p=clamp((y-storyStart+storyTop)/storyRun);
+      if(p!==draw.storyProgress){
+        draw.storyProgress=p;
+        const key=p<.06?0:p<.25?1:p<.47?2:3;
+        if(previousScene!==key){story.dataset.scene=String(key);previousScene=key;}
+        story.style.setProperty('--story-scale',(1-.055*clamp((p-.73)/.27)).toFixed(3));
+        story.style.setProperty('--story-opacity',(1-.47*clamp((p-.79)/.21)).toFixed(3));
+        story.style.setProperty('--story-art',(.88+.22*Math.sin(Math.PI*p)).toFixed(3));
+        story.style.setProperty('--story-rise',(12-26*p).toFixed(1)+'px');
       }
     }
+    for(const r of rails){
+      if(!r.active||!r.metrics?.length)continue;
+      const p=clamp((y-r.start+r.top)/r.travel), target=p*r.maxLeft;
+      const delta=target-r.left;
+      r.left=!ease||p===0||p===1||Math.abs(delta)<1?target:r.left+delta*(1-Math.exp(-dt/36));
+      if(Math.abs(target-r.left)>1)moving=true;
+      const left=Math.round(r.left);
+      if(left===r.painted)continue;
+      r.painted=left; r.track.scrollLeft=left;
+      // Select only nearby cards from cached positions; no DOM measurements during scroll.
+      const middle=left+r.width/2, all=r.metrics;
+      let low=0,high=all.length;
+      while(low<high){const m=(low+high)>>1;if(all[m].c<middle-r.width/2-16)low=m+1;else high=m;}
+      for(let i=Math.max(0,low-1);i<all.length&&all[i].c<middle+r.width/2+all[i].w;i++){
+        const m=all[i],v=clamp(1-Math.abs(m.c-middle)/Math.max(1,m.w));
+        const strength=Math.round(v*60);
+        if(m.strength===strength)continue;
+        m.strength=strength;
+        r.slides[i].style.setProperty('--cl-item-scale',(.88+.12*strength/60).toFixed(3));
+        r.slides[i].style.setProperty('--cl-item-opacity',(.68+.32*strength/60).toFixed(3));
+      }
+    }
+    if(moving)schedule();
   }
   function schedule(){ if(!frame)frame=requestAnimationFrame(draw); }
   function layout(){
@@ -960,6 +983,17 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
         r.stage.style.setProperty('--cl-pin-size',r.pin.offsetHeight+'px');
       }else{r.track.scrollLeft=0;}
     }
+    // Measure once, after all sticky sizes are set, then reuse until layout changes.
+    const y=scrollY;
+    if(storyOn)storyStart=y+story.getBoundingClientRect().top;
+    for(const r of rails){
+      if(!r.active)continue;
+      const b=r.track.getBoundingClientRect(), left=r.track.scrollLeft;
+      r.start=y+r.stage.getBoundingClientRect().top;
+      r.width=b.width;r.left=left;r.painted=NaN;
+      r.metrics=r.slides.map(slide=>{const rect=slide.getBoundingClientRect();return {c:rect.left-b.left+left+rect.width/2,w:rect.width};});
+    }
+    previousY=null;
     schedule();
   }
   for(const r of rails){
@@ -970,16 +1004,20 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
       if(!slide)return;
       const track=r.track.getBoundingClientRect(), card=slide.getBoundingClientRect();
       const p=clamp((r.track.scrollLeft+card.left-track.left+(card.width-track.width)/2)/r.maxLeft);
-      window.scrollTo({top:scrollY+r.stage.getBoundingClientRect().top-r.top+p*r.travel,behavior:'instant'});
+      previousY=null;
+      window.scrollTo({top:r.start-r.top+p*r.travel,behavior:'instant'});
       schedule();
     });
   }
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',layout,{passive:true});
   addEventListener('pageshow',layout);
+  addEventListener('load',layout,{once:true});
   reduced.addEventListener?.('change',layout);
   if('ResizeObserver' in window){
     const obs=new ResizeObserver(layout);
+    const wrap=document.querySelector('.wrap');
+    if(wrap)obs.observe(wrap);
     if(scene)obs.observe(scene);
     for(const r of rails)if(r.pin)obs.observe(r.pin);
   }
