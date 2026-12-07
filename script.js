@@ -721,32 +721,6 @@ function confirmZaloGate(){
   window.location.href=url;
 }
 
-let introNoticeLocked=true;
-function closeIntroNotice(){
-  if(introNoticeLocked)return;
-  const overlay=document.getElementById('introNoticeOverlay');
-  if(overlay)overlay.classList.remove('open');
-  document.body.classList.remove('notice-open');
-}
-function startIntroNoticeCountdown(){
-  const btn=document.getElementById('introNoticeBtn');
-  if(!btn)return;
-  let left=5;
-  btn.disabled=true;
-  btn.textContent='Vui Lòng Đọc ('+left+'s)';
-  const timer=setInterval(()=>{
-    left--;
-    if(left<=0){
-      clearInterval(timer);
-      introNoticeLocked=false;
-      btn.disabled=false;
-      btn.textContent='Xác Nhận Đã Đọc';
-    }else{
-      btn.textContent='Vui Lòng Đọc ('+left+'s)';
-    }
-  },1000);
-}
-
 document.addEventListener('DOMContentLoaded',function(){
   const button=document.getElementById('get8KPasswordBtn');
   if(button&&!button.dataset.choiceReady){
@@ -764,17 +738,11 @@ document.addEventListener('DOMContentLoaded',function(){
 
 document.addEventListener('DOMContentLoaded',()=>{
   initReveal();
-  const overlay=document.getElementById('introNoticeOverlay');
-  if(overlay){
-    overlay.classList.add('open');
-    document.body.classList.add('notice-open');
-    startIntroNoticeCountdown();
-  }
   checkProtectedReturn();
 });
 
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeIntroNotice();close8KChoice();closeZaloGate();closeMissionSheet();}
+  if(e.key==='Escape'){close8KChoice();closeZaloGate();closeMissionSheet();}
 });
 
 /* ===== Recent files: show first 5 / show more ===== */
@@ -949,15 +917,22 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
       const middle=left+r.width/2, all=r.metrics;
       let low=0,high=all.length;
       while(low<high){const m=(low+high)>>1;if(all[m].c<middle-r.width/2-16)low=m+1;else high=m;}
+      const near=r.kind==='feedback'?new Set():null;
       for(let i=Math.max(0,low-1);i<all.length&&all[i].c<middle+r.width/2+all[i].w;i++){
         const m=all[i],v=clamp(1-Math.abs(m.c-middle)/Math.max(1,m.w));
         const strength=Math.round(v*60);
-        const angle=r.kind==='clFileShowcase'?0:Math.round(clamp((middle-m.c)/Math.max(1,m.w),-1,1)*17);
+        const angle=Math.round(clamp((middle-m.c)/Math.max(1,m.w),-1,1)*(r.kind==='clFileShowcase'?12:17));
+        if(r.kind==='feedback'&&Math.abs(m.c-middle)<r.width/2+m.w/2){near.add(r.slides[i]);}
         if(m.strength===strength&&m.angle===angle)continue;
         m.strength=strength;m.angle=angle;
-        if(r.kind!=='clFileShowcase')r.slides[i].style.setProperty('--cl-item-tilt',angle+'deg');
+        r.slides[i].style.setProperty('--cl-item-tilt',angle+'deg');
         r.slides[i].style.setProperty('--cl-item-scale',(.88+.12*strength/60).toFixed(3));
         r.slides[i].style.setProperty('--cl-item-opacity',(.68+.32*strength/60).toFixed(3));
+      }
+      if(near){
+        for(const slide of r.near||[])if(!near.has(slide))slide.classList.remove('cl-idle-near');
+        for(const slide of near)if(!r.near?.has(slide))slide.classList.add('cl-idle-near');
+        r.near=near;
       }
     }
     if(moving)schedule();
@@ -977,6 +952,10 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
       }
     }
     for(const r of rails){
+      if(r.kind==='clFileShowcase'){
+        r.track.style.removeProperty('--file-card-height');
+        r.track.style.setProperty('--file-card-height',Math.max(...r.slides.map(slide=>slide.offsetHeight),0)+'px');
+      }
       const fit=r.pin&&(r.active?r.pin.offsetHeight:Math.max(0,r.pin.firstElementChild?.offsetHeight||0)+Math.max(...r.slides.map(x=>x.offsetHeight),0)+85);
       r.active=on&&!!r.pin&&(r.kind!=='clFileShowcase'||fit+60<innerHeight);
       r.stage.classList.toggle('cl-vertical',r.active);
@@ -1069,4 +1048,68 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
     });
   },{passive:true});
   state();
+})();
+
+
+/* Pause decorative motion outside the viewport, during scroll, or by request. */
+(() => {
+  const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const deck=document.querySelector('.cl-contact-deck'), rail=deck?.querySelector('.cl-social-portraits');
+  let idleTimer=0;
+  const idle=()=>root.classList.toggle('cl-at-rest',!document.hidden&&!reduced.matches);
+  const busy=()=>{root.classList.remove('cl-at-rest');clearTimeout(idleTimer);idleTimer=setTimeout(idle,430);};
+  addEventListener('scroll',busy,{passive:true});
+  document.addEventListener('visibilitychange',idle);
+  const sections=[document.querySelector('#feedback'),deck].filter(Boolean);
+  for(const section of sections){
+    const button=section.querySelector('.cl-motion-control');
+    const update=()=>{button.hidden=reduced.matches;};
+    reduced.addEventListener?.('change',update);
+    button.addEventListener('click',()=>{
+      const paused=section.classList.toggle('cl-motion-paused');
+      button.setAttribute('aria-pressed',String(paused));
+      button.textContent=paused?'Bật chuyển động':'Dừng chuyển động';
+    });
+    update();
+  }
+  // The feedback section is sticky; observe its visible panel, not its full travel distance.
+  if('IntersectionObserver' in window){
+    const live=new IntersectionObserver(entries=>{
+      for(const entry of entries)entry.target.closest('#feedback,.cl-contact-deck').classList.toggle('cl-motion-visible',entry.isIntersecting);
+    },{threshold:.08});
+    sections.forEach(s=>live.observe(s.querySelector('.cl-scroll-pin')||s));
+  }else sections.forEach(s=>s.classList.add('cl-motion-visible'));
+  reduced.addEventListener?.('change',idle);
+  idle();
+  if(!rail)return;
+  const surfaces=[...rail.querySelectorAll('.cl-contact-surface')];
+  let pointer=null,suppressClick=false,last=rail.scrollLeft,reset=0;
+  const tilt=(turn)=>surfaces.forEach(s=>s.style.setProperty('--contact-yaw',turn+'deg'));
+  rail.addEventListener('scroll',()=>{
+    const left=rail.scrollLeft;
+    tilt(Math.max(-13,Math.min(13,(left-last)*1.6)));last=left;
+    busy();clearTimeout(reset);reset=setTimeout(()=>tilt(0),150);
+  },{passive:true});
+  rail.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='mouse'||e.button!==0||rail.scrollWidth<=rail.clientWidth)return;
+    pointer={id:e.pointerId,x:e.clientX,left:rail.scrollLeft,drag:false};
+  });
+  rail.addEventListener('pointermove',e=>{
+    if(!pointer||pointer.id!==e.pointerId)return;
+    const dx=e.clientX-pointer.x;
+    if(!pointer.drag&&Math.abs(dx)<6)return;
+    if(!pointer.drag){pointer.drag=true;rail.setPointerCapture(e.pointerId);rail.classList.add('is-dragging');}
+    rail.scrollLeft=pointer.left-dx;
+  });
+  const stop=e=>{
+    if(!pointer||pointer.id!==e.pointerId)return;
+    if(pointer.drag){suppressClick=true;setTimeout(()=>{suppressClick=false;},0);}
+    pointer=null;rail.classList.remove('is-dragging');
+  };
+  for(const event of ['pointerup','pointercancel','lostpointercapture','pointerleave'])rail.addEventListener(event,e=>{
+    if(event==='pointerleave'&&pointer?.drag)return;
+    stop(e);
+  });
+  rail.addEventListener('click',e=>{if(suppressClick){e.preventDefault();e.stopPropagation();}},true);
+  rail.addEventListener('dragstart',e=>e.preventDefault());
 })();

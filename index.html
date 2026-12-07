@@ -1204,36 +1204,64 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
   .cl-loop-actions button { display:none; }
 }
 
-    </style>
+
+/* Consistent card sizes, scroll depth and a non-blocking visitor note. */
+.cl-top-actions #themeToggle.theme-toggle { display:grid;place-items:center;width:56px;height:34px;padding:0;border-radius:999px;align-self:center; }
+.cl-top-actions #themeToggle .knob { top:50%;inset-inline-start:3px;left:3px;right:auto;transform:translateY(-50%);width:26px;height:26px; }
+[data-theme="light"] .cl-top-actions #themeToggle .knob { left:calc(100% - 29px);inset-inline-start:calc(100% - 29px); }
+.cl-reader-note { display:grid;grid-template-columns:auto 1fr;gap:10px 13px;align-items:start;margin:0 0 clamp(14px,3vw,28px);padding:13px 15px;border:1px solid var(--studio-edge);border-inline-start:3px solid var(--studio-blue);background:var(--studio-chip);border-radius:12px;color:var(--studio-ink);font-size:.9rem;line-height:1.55; }
+.cl-reader-note svg { color:var(--studio-blue);margin-top:3px; }
+.cl-reader-note h2 { font-size:1rem;line-height:1.35;margin:0 0 3px; }
+.cl-reader-note p { margin:0;color:var(--studio-sub); }
+.cl-reader-note strong { color:var(--studio-ink); }
+.cl-story-copy h2 { font-size:clamp(1.65rem,4.3vw,4rem);letter-spacing:-.045em;line-height:1.05;overflow-wrap:anywhere; }
+.cl-story-copy h2 > span { display:block;color:#a8e8ff;font-size:.78em;margin-top:.16em; }
+.cl-story-art .cl-story-orb { position:relative;width:min(59%,190px);border:0;border-radius:25%;background:none;box-shadow:0 10px 45px #00172d70;z-index:1; }
+.cl-story-art .cl-story-orb img { width:100%;border-radius:inherit; }
+.cl-profile-check { position:absolute;bottom:-3%;right:-3%;display:block;width:25%;height:auto;filter:drop-shadow(0 3px 6px #06192f99); }
+#feedback { --rail-card:min(74%,322px,calc((100svh - 154px) * .542725)); }
+#feedback.cl-vertical .cl-showcase-track { padding-block:14px 18px; }
+#feedback .cl-portrait { width:100%;box-sizing:border-box; }
+#feedback .cl-portrait img { object-fit:contain; }
+#page-file #cl-file-track, #page-file #clFileShowcase:not(.cl-vertical) #cl-file-track { align-items:stretch; }
+#page-file #cl-file-track .cl-slide { min-height:var(--file-card-height,0px); }
+#page-file #cl-file-track .cl-slide > .card,#page-file #cl-file-track .recent-file-card { min-height:var(--file-card-height,0px);height:auto;box-sizing:border-box; }
+#page-file .cl-vertical #cl-file-track .cl-slide > .card,
+#page-file .cl-vertical #cl-file-track .recent-file-card { transform:perspective(1100px) rotateY(var(--cl-item-tilt,0deg)); }
+.cl-social-portraits { display:grid;grid-auto-flow:column;grid-auto-columns:clamp(160px,62%,235px);gap:clamp(14px,4vw,30px);justify-content:safe center;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 6px 22px;margin:0 0 10px;overscroll-behavior-inline:contain; }
+.cl-social-portraits.is-dragging { scroll-snap-type:none;cursor:grabbing;user-select:none; }
+.cl-contact-portrait { color:var(--studio-ink);text-decoration:none;min-width:0;scroll-snap-align:center;display:grid;gap:8px;align-content:start;text-align:center; }
+.cl-contact-portrait small { color:var(--studio-sub); }
+.cl-contact-surface { position:relative;display:grid;place-items:center;aspect-ratio:812/1473;overflow:hidden;border:1px solid var(--studio-edge);border-radius:20px;background:var(--studio-chip);transform:perspective(950px) rotateY(var(--contact-yaw,0deg)); }
+.cl-contact-surface > img { display:block;width:100%;height:100%;object-fit:cover; }
+.cl-contact-fb { background:radial-gradient(ellipse at 28% 24%,#387cff,#153a77 55%,#0b1636);color:white;padding:18px;align-content:center;gap:16px; }
+.cl-contact-fb img { width:clamp(62px,19vw,114px);height:auto;aspect-ratio:1;object-fit:cover;border:3px solid #d5e7ff;border-radius:50%;box-shadow:0 10px 35px #07183599; }
+.cl-contact-fb b { font-size:1rem; }
+.cl-fb-mark { position:absolute;top:14px;right:14px;display:grid;place-items:center;width:36px;height:36px;background:white;color:#1856c7;font:bold 29px/1 Arial;border-radius:50%; }
+.cl-contact-head { display:flex;align-items:center;justify-content:space-between;gap:9px; }
+.cl-motion-control:not([hidden]) { flex:none;min-height:38px;padding:4px 10px;border:1px solid var(--studio-edge);border-radius:999px;background:var(--studio-chip);color:var(--studio-ink);font-size:.73rem;cursor:pointer; }
+@media (prefers-reduced-motion:no-preference) {
+  #clHome > .hero > :is(.cl-eyebrow,.hero-title,.hero-sub,.tag,.avatar-wrap) { animation:cl-arrive .62s cubic-bezier(.2,.7,.25,1) both; }
+  #clHome > .hero > .hero-title { animation-delay:.10s; }
+  #clHome > .hero > .hero-sub { animation-delay:.19s; }
+  #clHome > .hero > .tag { animation-delay:.28s; }
+  #clHome > .hero > .avatar-wrap { animation-delay:.25s; }
+  #feedback .cl-slide.cl-idle-near .cl-portrait,.cl-contact-surface { animation:cl-idle-depth 12s ease-in-out infinite;animation-play-state:paused; }
+  .cl-at-rest #feedback.cl-motion-visible:not(.cl-motion-paused) .cl-slide.cl-idle-near .cl-portrait,
+  .cl-at-rest .cl-contact-deck.cl-motion-visible:not(.cl-motion-paused):not(:focus-within) .cl-social-portraits:not(.is-dragging) .cl-contact-surface { animation-play-state:running; }
+  html:not(.cl-at-rest) #feedback .cl-portrait, html:not(.cl-at-rest) .cl-contact-surface,
+  #feedback.cl-motion-paused .cl-portrait,.cl-motion-paused .cl-contact-surface { animation:none !important; }
+  .cl-contact-portrait:nth-child(2) .cl-contact-surface { animation-delay:-6s; }
+}
+@keyframes cl-arrive { from { opacity:0;translate:0 17px; } to { opacity:1;translate:0 0; } }
+@keyframes cl-idle-depth { 0%,100% { rotate:y 0deg;translate:0 0; } 25% { rotate:y 7deg;translate:5px -2px; } 75% { rotate:y -7deg;translate:-5px 1px; } }
+@media (prefers-reduced-motion:reduce) { .cl-contact-surface { transform:none; } }
+
+.cl-social-portraits { width:min(100%,424px);margin-inline:auto;grid-auto-columns:clamp(160px,61%,225px); }
+</style>
   </head>
   <body>
     <div class="bg-layer"></div>
-    <div class="intro-notice-overlay open" id="introNoticeOverlay">
-      <div class="intro-notice-card">
-        <div class="intro-notice-glow"></div>
-        <div class="intro-notice-icon">🔍</div>
-        <div class="intro-notice-title">Thông Báo Quan Trọng</div>
-        <div class="intro-notice-text">
-          Nếu Các Bạn Mở Link Ở Tiểu Sử TikTok Của Tôi Thì Bấm Vào
-          <b> 3 Chấm Ở Góc Phải </b>
-          =&gt;
-          <b> Mở Trong Trình Duyệt </b>
-          Hoặc
-          <b> Sao Chép Link </b>
-          Rồi Dán Vào
-          <b> Safari </b>
-          Rồi Tìm Kiếm 🔍
-        </div>
-        <button
-          class="intro-notice-btn"
-          disabled=""
-          id="introNoticeBtn"
-          onclick="closeIntroNotice()"
-        >
-          Vui Lòng Đọc (5s)
-        </button>
-      </div>
-    </div>
     <header class="cl-top" id="clTop" aria-label="Đầu trang">
       <div class="cl-top-inner">
         <a class="cl-top-brand" href="#clHome" aria-label="CriperLegend, về đầu trang"><img src="criperlegend-avatar.jpg" width="34" height="34" alt=""><span>CriperLegend</span></a>
@@ -1249,7 +1277,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
           <details class="cl-top-menu">
             <summary aria-label="Menu"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M9 17h11"/></svg><span>Menu</span></summary>
             <nav aria-label="Các mục chính">
-              <a href="#clIconShowcase">Góc CriperLegend <span aria-hidden="true">↘</span></a>
+              <a href="#clIconShowcase">Hỗ Trợ Kéo Tâm <span aria-hidden="true">↘</span></a>
               <a href="#feedback">Feedback <span aria-hidden="true">↘</span></a>
               <a href="#page-file">File miễn phí <span aria-hidden="true">↘</span></a>
               <a href="#page-zalo">Box Zalo <span aria-hidden="true">↘</span></a>
@@ -1260,6 +1288,14 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       </div>
     </header>
     <div class="wrap" id="clHome">
+      <aside class="cl-reader-note" aria-labelledby="cl-reader-title">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 11v5m0-8h.01"/></svg>
+        <div>
+          <h2 id="cl-reader-title">Mở trang từ TikTok?</h2>
+          <p><strong>1.</strong> Bấm <strong>⋯</strong> ở góc trên bên phải. <strong>2.</strong> Chọn <strong>Mở trong trình duyệt</strong>.</p>
+          <p>Không thấy tùy chọn đó? Chọn <strong>Sao chép liên kết</strong> rồi dán vào Safari hoặc Chrome.</p>
+        </div>
+      </aside>
       <div class="hero">
         <div class="avatar-wrap">
           <div class="avatar-glow"></div>
@@ -1290,7 +1326,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
         <a href="#feedback">Feedback <span aria-hidden="true">↓</span></a>
         <a href="#page-contact">Liên hệ <span aria-hidden="true">↓</span></a>
       </nav>
-      <section class="cl-hero-loop" aria-label="Xem trước Góc CriperLegend">
+      <section class="cl-hero-loop" aria-label="Xem trước Hỗ Trợ Kéo Tâm">
         <div class="cl-loop-window" aria-hidden="true">
           <div class="cl-loop-track">
             <div class="cl-loop-group">
@@ -1316,7 +1352,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
           </div>
         </div>
         <div class="cl-loop-actions">
-          <a href="#clIconShowcase">Xem Góc CriperLegend <span aria-hidden="true">↓</span></a>
+          <a href="#clIconShowcase">Xem Hỗ Trợ Kéo Tâm <span aria-hidden="true">↓</span></a>
           <button type="button" class="cl-loop-toggle" aria-pressed="false" hidden>Dừng hiệu ứng</button>
         </div>
       </section>
@@ -1324,7 +1360,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
         <div class="cl-story-panel">
           <div class="cl-story-copy">
             <p>CRIPERLEGEND / THƯ VIỆN iOS</p>
-            <h2 id="cl-story-title">Từ kho file<br>đến cộng đồng.</h2>
+            <h2 id="cl-story-title">CRIPERLEGEND<span>Chuyên Cung Cấp Hỗ Trợ Kéo Tâm</span></h2>
           </div>
           <div class="cl-story-art" aria-hidden="true">
             <div class="cl-assembly" aria-hidden="true"><div class="cl-assembly-points">
@@ -1375,8 +1411,8 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
               <i style="--ax:-1.493;--ay:-0.287;--az:0.480;--sx:0.123;--sy:-0.333;--sz:-0.935;--sh:205;--size:3px"></i>
               <i style="--ax:0.691;--ay:-1.265;--az:-0.480;--sx:0.078;--sy:0.192;--sz:-0.978;--sh:213;--size:4px"></i>
             </div></div>
-            <div class="cl-story-orb"><img src="criperlegend-avatar.jpg" alt="" width="1254" height="1254" decoding="async"></div>
-            <span class="cl-story-chip">01 · Góc CriperLegend</span>
+            <div class="cl-story-orb"><img src="criperlegend-avatar.jpg" alt="" width="1254" height="1254" decoding="async"><svg class="cl-profile-check" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 1 4.5 3 5.3.6 1.6 5 3.6 4-1.7 5 .2 5.4-4.8 2.5-3.1 4.3-5.2-1.1-5.2 1.1-3.1-4.3-4.8-2.5.2-5.4L1 13.6l3.6-4 1.6-5 5.3-.6z" fill="#20d0ef" stroke="#08263f" stroke-width="1.6"/><path d="m10.3 15.7 3.9 3.9 7.6-7.7" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <span class="cl-story-chip">01 · Hỗ Trợ Kéo Tâm</span>
             <span class="cl-story-chip">02 · Feedback</span>
             <span class="cl-story-chip">03 · File Free</span>
           </div>
@@ -1385,7 +1421,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       <section class="cl-showcase" id="clIconShowcase" aria-labelledby="cl-showcase-title">
         <div class="cl-scroll-pin">
         <div class="cl-showcase-head">
-          <h2 id="cl-showcase-title">Góc CriperLegend</h2>
+          <h2 id="cl-showcase-title">Hỗ Trợ Kéo Tâm</h2>
         </div>
         <ul class="cl-showcase-track" id="cl-showcase-track" tabindex="0" aria-label="Các mục trong thư viện">
             <li class="cl-slide">
@@ -1460,7 +1496,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       </section>
       <section id="feedback" class="cl-showcase cl-feedback" aria-labelledby="cl-feedback-title">
         <div class="cl-scroll-pin">
-          <div class="cl-showcase-head"><h2 id="cl-feedback-title">Feedback</h2></div>
+          <div class="cl-showcase-head"><h2 id="cl-feedback-title">Feedback</h2><button class="cl-motion-control" type="button" aria-pressed="false" hidden>Dừng chuyển động</button></div>
           <p class="cl-feedback-note">27 ảnh phản hồi đã ẩn tên và ảnh đại diện.</p>
           <ul class="cl-showcase-track" id="cl-feedback-track" aria-label="Ảnh feedback">
               <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-01.jpg" width="470" height="866" alt="Ảnh phản hồi 1, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>01 / 27</figcaption></figure></li>
@@ -2113,51 +2149,26 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
         </div>
       </div>
       <div class="page active" id="page-contact">
-        <div class="sec-head" style="margin-top: 8px">Liên Hệ Admin 👤</div>
-        <div class="zalo-admin-profile reveal">
-          <a class="zalo-admin-photo" href="https://zalo.me/84349164225" target="_blank"
-            rel="noopener noreferrer" aria-label="Mở Zalo của Tự Quang">
-            <img src="zalo-admin-profile.png" alt="Hồ sơ Zalo Tự Quang" width="812" height="1473" loading="lazy" />
-          </a>
-          <div>
-            <div class="admin-name">Tự Quang シ · CriperLegend 🧩</div>
-            <div class="admin-desc">Chạm vào ảnh để mở Zalo</div>
+        <section class="cl-contact-deck" aria-label="Liên hệ Admin">
+          <div class="cl-contact-head">
+            <div class="sec-head" style="margin-top: 8px">Liên Hệ Admin 👤</div>
+            <button class="cl-motion-control" type="button" aria-pressed="false" hidden>Dừng chuyển động</button>
           </div>
-        </div>
-        <a
-          class="admin-row reveal"
-          href="https://www.facebook.com/share/1FvJkn9qDA/?mibextid=wwXIfr"
-          target="_blank"
-        >
-          <div class="admin-avt">
-            <img
-              alt="Admin"
-              onerror="
-                this.src =
-                  'https://ui-avatars.com/api/?name=CL&amp;background=5b8fff&amp;color=fff&amp;size=100&amp;bold=true'
-              "
-              src="https://i.ibb.co/9z0xwGY/31-EF5887-FC2-E-469-C-8-E9-E-C3-EB9-A8-BCF26.png"
-            />
+          <div class="cl-social-portraits" aria-label="Zalo và Facebook của Admin">
+            <a class="cl-contact-portrait" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer">
+              <span class="cl-contact-surface"><img src="zalo-admin-profile.png" alt="Hồ sơ Zalo Tự Quang" width="812" height="1473" loading="lazy" draggable="false"></span>
+              <strong>Zalo · Tự Quang</strong><small>Chạm vào ảnh để mở Zalo</small>
+            </a>
+            <a class="cl-contact-portrait" href="https://www.facebook.com/share/1FvJkn9qDA/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+              <span class="cl-contact-surface cl-contact-fb">
+                <span class="cl-fb-mark" aria-hidden="true">f</span>
+                <img src="https://i.ibb.co/9z0xwGY/31-EF5887-FC2-E-469-C-8-E9-E-C3-EB9-A8-BCF26.png" alt="" width="114" height="114" loading="lazy" draggable="false" onerror="this.onerror=null;this.src='criperlegend-avatar.jpg'">
+                <b>TuQuang · Cờ Ríp Pơ</b>
+              </span>
+              <strong>Facebook · TuQuang</strong><small>Chạm vào ảnh để mở Facebook</small>
+            </a>
           </div>
-          <div class="admin-info">
-            <div class="admin-name">TuQuang · Cờ Ríp Pơ 🧩</div>
-            <div class="admin-desc">
-              Admin · Hỗ trợ FaceBook · Phản hồi 24/7
-            </div>
-            <div class="admin-badge">Facebook Admin 🧩</div>
-          </div>
-          <svg
-            class="arrow-ico"
-            fill="none"
-            height="16"
-            stroke="currentColor"
-            stroke-width="2.5"
-            viewbox="0 0 24 24"
-            width="16"
-          >
-            <path d="M9 18l6-6-6-6"></path>
-          </svg>
-        </a>
+        </section>
         <div class="sec-divider reveal">Mạng Xã Hội</div>
         <div class="contact-grid reveal">
           <a
@@ -2349,6 +2360,6 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       </div>
     </div>
     <div class="copy-toast" id="copyToast">✅ Đã sao chép!</div>
-    <script charset="UTF-8" defer src="script.js?v=20261207-orbit"></script>
+    <script charset="UTF-8" defer src="script.js?v=20261207-depth2"></script>
   </body>
 </html>
