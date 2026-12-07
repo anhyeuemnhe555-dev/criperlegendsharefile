@@ -1258,6 +1258,36 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 @media (prefers-reduced-motion:reduce) { .cl-contact-surface { transform:none; } }
 
 .cl-social-portraits { width:min(100%,424px);margin-inline:auto;grid-auto-columns:clamp(160px,61%,225px); }
+
+/* Hover raises one card without changing the rail's layout or scroll position. */
+.cl-top-actions { align-items:center; }
+.cl-top-actions #themeToggle.theme-toggle { width:48px;height:44px;display:grid;place-items:center;border-radius:12px; }
+.cl-top-actions #themeToggle .knob,
+[data-theme="light"] .cl-top-actions #themeToggle .knob { position:relative;inset:auto;transform:none;width:25px;height:25px; }
+.cl-top-actions #themeToggle .star1 { top:10px;right:7px; }
+.cl-top-actions #themeToggle .star2 { top:auto;bottom:9px;left:8px; }
+#page-file #cl-file-track .cl-slide:focus-within { position:relative;z-index:3; }
+#page-file .cl-vertical #cl-file-track .cl-slide:focus-within > .card,
+#page-file .cl-vertical #cl-file-track .recent-file-card:focus-within { transform:none; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #feedback #cl-feedback-track, #page-file #cl-file-track { padding-block:27px; }
+  #feedback .cl-slide, #page-file #cl-file-track .cl-slide { position:relative; }
+  #feedback .cl-slide:hover, #page-file #cl-file-track .cl-slide:hover { z-index:4; }
+  #feedback #cl-feedback-track .cl-portrait,
+  #page-file #cl-file-track .cl-slide > .card,
+  #page-file #cl-file-track .recent-file-card {
+    transition:transform .22s cubic-bezier(.2,.76,.3,1),opacity .16s ease,box-shadow .2s ease;
+  }
+  #feedback #cl-feedback-track .cl-slide:hover .cl-portrait {
+    animation:none !important;
+    opacity:1;transform:perspective(1050px) translateZ(58px);box-shadow:0 12px 25px #06112070;
+  }
+  #page-file #cl-file-track .cl-slide:hover > .card,
+  #page-file #cl-file-track .recent-file-card:hover {
+    transform:perspective(1100px) translateZ(42px);
+    box-shadow:0 12px 25px #06112055;
+  }
+}
 </style>
   </head>
   <body>
@@ -1468,7 +1498,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <div class="cl-corner-picture"><img src="corner-art/corner-08.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:1.30"></div>
+                <div class="cl-corner-picture"><img src="corner-art/corner-08-cutout.svg" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:.97"></div>
                 <div><strong>Biểu tượng VoiceOver</strong><span>Công cụ đọc màn hình</span></div>
               </div>
             </li>
@@ -1497,7 +1527,6 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       <section id="feedback" class="cl-showcase cl-feedback" aria-labelledby="cl-feedback-title">
         <div class="cl-scroll-pin">
           <div class="cl-showcase-head"><h2 id="cl-feedback-title">Feedback</h2><button class="cl-motion-control" type="button" aria-pressed="false" hidden>Dừng chuyển động</button></div>
-          <p class="cl-feedback-note">27 ảnh phản hồi đã ẩn tên và ảnh đại diện.</p>
           <ul class="cl-showcase-track" id="cl-feedback-track" aria-label="Ảnh feedback">
               <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-01.jpg" width="470" height="866" alt="Ảnh phản hồi 1, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>01 / 27</figcaption></figure></li>
               <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-02.jpg" width="470" height="866" alt="Ảnh phản hồi 2, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"><figcaption>02 / 27</figcaption></figure></li>
