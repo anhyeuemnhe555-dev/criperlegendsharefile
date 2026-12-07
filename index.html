@@ -7,11 +7,21 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
       name="viewport"
     />
-    <meta content="#f1f7fa" name="theme-color" />
+    <meta content="#f5fafc" name="theme-color" />
     <title>CriperLegend 🧩</title>
     <link href="https://i.ibb.co" rel="preconnect" crossorigin="" />
     <script>
       (function () {
+        // Reload the homepage at the top without overriding section links or Back.
+        if (!location.hash && performance.getEntriesByType("navigation")[0]?.type === "reload" && "scrollRestoration" in history) {
+          history.scrollRestoration = "manual";
+          addEventListener("pageshow", () => {
+            requestAnimationFrame(() => {
+              if (!location.hash && window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
+              history.scrollRestoration = "auto";
+            });
+          }, { once: true });
+        }
         var d = document.documentElement,
           c = navigator.connection || {};
         if (
@@ -818,17 +828,19 @@
 
       /* CriperLegend / Studio redesign */
       html[data-theme="light"] {
-        --studio-bg:#f1f7fa; --studio-ink:#0a2138; --studio-sub:#3d5a71;
+        --studio-bg:#f5fafc; --studio-wash:#e0f1fb; --studio-grid:#167bad16; --studio-ink:#0a2138; --studio-sub:#3d5a71;
         --studio-edge:#bdd2de; --studio-blue:#0067ae; --studio-chip:#e2f0f7;
-        --studio-hot:#d4f870; --studio-haze:rgba(80,180,230,.22);
+        --studio-hot:#d4f870;
       }
       html[data-theme="dark"] {
-        --studio-bg:#061221; --studio-ink:#ecf7ff; --studio-sub:#a5c2d7;
+        --studio-bg:#081522; --studio-wash:#11344a; --studio-grid:#8fdfff1b; --studio-ink:#ecf7ff; --studio-sub:#a5c2d7;
         --studio-edge:#2b4359; --studio-blue:#76d5ff; --studio-chip:#142c44;
-        --studio-hot:#d4f870; --studio-haze:rgba(26,128,200,.24);
+        --studio-hot:#d4f870;
       }
       body { background:var(--studio-bg); }
-      body > .bg-layer { background:radial-gradient(ellipse at 78% 0%,var(--studio-haze),transparent 58%); }
+      html[data-theme] body > .bg-layer { background:radial-gradient(ellipse 100% 72% at 94% 0%,var(--studio-wash),transparent 84%); }
+      html[data-theme] body > .bg-layer::before { content:""; position:absolute; inset:0; background-image:linear-gradient(var(--studio-grid) 1px,transparent 1px),linear-gradient(90deg,var(--studio-grid) 1px,transparent 1px); background-size:40px 40px; mask-image:radial-gradient(ellipse 100% 86% at 83% 5%,#000,transparent 79%); }
+      body::before,body::after,body > .bg-layer::after { display:none; }
       .wrap { width:min(1160px,100%); max-width:1160px; box-sizing:border-box; padding-inline:clamp(18px,5.5vw,74px); }
       .wrap > .hero {
         display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
@@ -1292,7 +1304,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 .cl-top-brand { color:var(--studio-ink);gap:7px;font-size:.93rem;flex-shrink:0; }
 .cl-top-brand img { width:32px;height:32px; }
 .cl-top-actions { gap:6px; }
-.cl-top-actions #themeToggle.theme-toggle,.cl-top-actions .cl-language,.cl-top-menu summary {
+.cl-top-actions #themeToggle.theme-toggle,.cl-top-actions .cl-language,.cl-top-actions .cl-sound,.cl-top-menu summary {
  display:grid;place-items:center;min-width:42px;width:42px;height:42px;min-height:42px;
  padding:0;border:1px solid var(--studio-edge);border-radius:50%;color:var(--studio-ink);
  background:var(--studio-bg);box-shadow:0 3px 10px #00142a14;cursor:pointer;font-size:.77rem;font-weight:800;
@@ -1321,6 +1333,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 @media(max-width:640px) {
   .cl-top { padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right)); }
   .cl-top-actions { gap:5px; }
+  .cl-top-actions .cl-sound { inline-size:40px;block-size:40px; }
   .cl-top-brand span { display:inline; }
   #clHome > .hero { display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:7px;grid-auto-rows:min-content;text-align:left;align-items:center;padding:24px 0 22px; }
   #clHome > .hero > :is(.cl-eyebrow,.hero-title,.hero-sub,.tag) { grid-column:1;margin:0 !important;justify-self:start; }
@@ -1348,7 +1361,12 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
   #clIconShowcase .cl-slide-face { height:clamp(144px,42vw,205px); }
   #clIconShowcase .cl-corner-picture { height:clamp(82px,26vw,142px); }
 }
-@media(max-width:360px) { .cl-top-brand span { display:none; } }
+.cl-sound svg { width:18px;height:18px; }
+.cl-sound [data-wave],.cl-sound[aria-pressed="true"] [data-muted] { display:none; }
+.cl-sound[aria-pressed="true"] { color:var(--studio-blue);background:var(--studio-chip); }
+.cl-sound[aria-pressed="true"] [data-wave] { display:inline; }
+.cl-top-actions .cl-sound[hidden] { display:none; }
+@media(max-width:365px) { .cl-top-brand span { display:none; } }
 @media(prefers-reduced-motion:reduce) { .cl-top { transition:none !important; } }
 
 
@@ -1532,7 +1550,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .cl-signoff strong > span:hover b { color:#69d9ff;transform:translateY(-.17em) rotate(-9deg) scale(1.16); }
 }
-@media(pointer:coarse){.bg-layer::after { animation:none;will-change:auto; }}
+@media(max-width:600px){.cl-signoff strong { font-size:clamp(2.35rem,12vw,4.15rem); }}
 @media(prefers-reduced-motion:reduce){.cl-text-in { opacity:1;translate:none;transition:none; }}
 </style>
   </head>
@@ -1550,6 +1568,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       <span class="star2"> </span>
     </button>
           <button type="button" class="cl-language" aria-label="Switch to English">EN</button>
+          <button type="button" class="cl-sound" aria-label="Âm thanh" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path data-muted d="m16 10 5 5m0-5-5 5"/><path data-wave d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button>
           <a class="cl-top-contact" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer" aria-label="Zalo"><img class="cl-top-zalo-logo" src="zalo-header-logo.png" alt="" width="22" height="22" decoding="async">Zalo</a>
           <details class="cl-top-menu">
             <summary aria-label="Menu"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M9 17h11"/></svg><span>Menu</span></summary>
@@ -2604,6 +2623,6 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       </div>
     </div>
     <div class="copy-toast" id="copyToast">✅ Đã sao chép!</div>
-    <script charset="UTF-8" defer src="script.js?v=20261207-glide"></script>
+    <script charset="UTF-8" defer src="script.js?v=20261208-home"></script>
   </body>
 </html>

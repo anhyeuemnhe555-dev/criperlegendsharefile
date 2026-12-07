@@ -8,7 +8,7 @@ if(themeToggle){
     try{localStorage.setItem('cl-theme',n)}catch(e){}
     themeToggle.setAttribute('aria-checked',n==='light'?'true':'false');
     const m=document.querySelector('meta[name="theme-color"]');
-    if(m)m.setAttribute('content',n==='dark'?'#05070d':'#eaf0fb');
+    if(m)m.setAttribute('content',n==='dark'?'#081522':'#f5fafc');
   };
   themeToggle.setAttribute('role','switch');
   applyTheme(saved);
@@ -849,6 +849,33 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
 
 
 
+/* Optional synthesized cues: no audio downloads and silent until enabled. */
+const clSound=(()=>{
+  const button=document.querySelector(".cl-sound"), Audio=window.AudioContext||window.webkitAudioContext;
+  if(!button||!Audio)return ()=>{};
+  let context, output, enabled=false;
+  const play=(from,to,duration)=>{
+    if(!enabled||context.state!=="running"||document.hidden)return;
+    const now=context.currentTime, end=now+duration;
+    const osc=context.createOscillator(), gain=context.createGain();
+    osc.type="sine";osc.frequency.setValueAtTime(from,now);osc.frequency.exponentialRampToValueAtTime(to,end);
+    gain.gain.setValueAtTime(.001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.038);gain.gain.exponentialRampToValueAtTime(.001,end);
+    osc.connect(gain).connect(output);osc.start(now);osc.stop(end);
+  };
+  button.hidden=false;
+  button.addEventListener("click",async()=>{
+    enabled=!enabled;
+    button.setAttribute("aria-pressed",String(enabled));
+    try{
+      if(!enabled){output.gain.value=0;return;}
+      if(!context){context=new Audio();output=context.createGain();output.connect(context.destination);}
+      output.gain.value=.45;
+      await context.resume();play(440,620,.13);
+    }catch{enabled=false;button.setAttribute("aria-pressed","false");}
+  });
+  return play;
+})();
+
 /* One native vertical scroll moves each scene. No wheel interception or drag. */
 (() => {
   const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -879,6 +906,10 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
     }
   }
   const renderRift=p=>{
+    if(p>storyProgress && storyProgress>=0 && p-storyProgress<.25){
+      if(storyProgress<.24 && p>=.24)clSound(680,155,.25);
+      if(storyProgress<.55 && p>=.55)clSound(392,660,.19);
+    }
     if(p===storyProgress)return;
     storyProgress=p;
     const t=(from,to)=>curve((p-from)/(to-from));
@@ -1224,6 +1255,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
   );
   const apply=(en)=>{
     root.lang=en?'en':'vi';
+    header.querySelector(".cl-sound")?.setAttribute("aria-label",en?"Sound effects":"Âm thanh");
     button.textContent=en?'VI':'EN';
     button.setAttribute('aria-label',en?'Chuyển sang Tiếng Việt':'Switch to English');
     for(const {node,en:eng,vi} of [...pairs,...downloadLabels])node.textContent=en?eng+' ':vi;
