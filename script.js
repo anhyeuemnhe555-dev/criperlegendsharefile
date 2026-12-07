@@ -899,9 +899,10 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
 
 /* Scroll-linked artwork and native horizontal showcase. */
 document.querySelectorAll('.cl-showcase-track').forEach(track => {
-  const stage = track.closest('#clIconShowcase');
+  const stage = track.closest('#clIconShowcase, #clFileShowcase');
+  const files = stage?.id === 'clFileShowcase';
   const pin = stage?.querySelector('.cl-scroll-pin');
-  const hero = stage && document.querySelector('.wrap > .hero');
+  const hero = stage && !files ? document.querySelector('.wrap > .hero') : null;
   const art = hero?.querySelector('.avatar');
   const slides = Array.from(track.querySelectorAll('.cl-slide'));
   const vertical = () => stage?.classList.contains('cl-vertical');
@@ -946,14 +947,16 @@ document.querySelectorAll('.cl-showcase-track').forEach(track => {
   }
   function layout() {
     if (stage) {
-      const active = !calm() && CSS.supports('overflow','clip') && CSS.supports('height','1svh');
-      document.documentElement.classList.toggle('cl-vertical-ready', active);
+      const enoughRoom = !files || pin.getBoundingClientRect().height + 140 < innerHeight;
+      const active = enoughRoom && !calm() && CSS.supports('overflow','clip') && CSS.supports('height','1svh');
+      if (!files) document.documentElement.classList.toggle('cl-vertical-ready', active);
       stage.classList.toggle('cl-vertical', active);
       track.tabIndex = active ? -1 : 0;
+      if (files) stage.querySelector('.cl-file-note').textContent = active ? 'Cuộn dọc để lướt qua 17 file.' : 'Vuốt ngang để lướt qua 17 file.';
       if (active) {
         stickyTop = parseFloat(getComputedStyle(pin).top) || 64;
         maxLeft = Math.max(0, track.scrollWidth - track.clientWidth);
-        travel = Math.min(1420, Math.max(760, maxLeft * .38, innerHeight * 1.22));
+        travel = Math.min(files ? 2800 : 1420, Math.max(760, maxLeft * .38, innerHeight * 1.22));
         stage.style.setProperty('--cl-travel', travel + 'px');
         stage.style.setProperty('--cl-pin-size', Math.ceil(pin.getBoundingClientRect().height) + 'px');
       } else {
@@ -963,6 +966,16 @@ document.querySelectorAll('.cl-showcase-track').forEach(track => {
     }
     schedule();
   }
+  if (files) track.addEventListener('focusin', event => {
+    if (!vertical() || !event.target.matches(':focus-visible')) return;
+    const slide = event.target.closest('.cl-slide');
+    if (!slide || !maxLeft) return;
+    const area = track.getBoundingClientRect();
+    const card = slide.getBoundingClientRect();
+    const left = clamp((track.scrollLeft + card.left - area.left + (card.width - area.width)/2) / maxLeft);
+    scrollTo({top:scrollY + stage.getBoundingClientRect().top - stickyTop + left * travel, behavior:'instant'});
+    schedule();
+  });
   track.addEventListener('keydown', event => {
     if (vertical()) return;
     const step = {ArrowLeft:-1, ArrowRight:1, Home:0, End:slides.length - 1};
