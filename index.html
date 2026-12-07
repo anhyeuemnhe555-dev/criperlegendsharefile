@@ -1146,6 +1146,64 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 #clIconShowcase .cl-slide-face { height:clamp(215px,32vw,284px); min-height:0; justify-content:flex-start; }
 #clIconShowcase .cl-slide-face > div:last-child { display:grid; place-content:center; flex:1; }
 
+
+/* CriperLegend header, preview loop and scroll-built sphere. */
+.cl-top {
+  position:fixed; z-index:90; top:0; inset-inline:0; padding:8px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));
+  background:color-mix(in srgb,var(--studio-bg) 92%,transparent); border-bottom:1px solid var(--studio-edge);
+}
+.cl-top-inner { max-width:1180px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.cl-top a { color:var(--studio-ink); text-decoration:none; }
+.cl-top-brand { display:inline-flex; align-items:center; gap:8px; min-height:44px; font-weight:850; letter-spacing:-.04em; }
+.cl-top-brand img { display:block; border-radius:9px; object-fit:cover; }
+.cl-top-actions { display:flex; gap:8px; align-items:center; }
+.cl-top-actions #themeToggle.theme-toggle { position:relative; inset:auto; z-index:auto; }
+.cl-top .cl-top-contact { display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 12px; border-radius:9px; background:var(--studio-blue); color:var(--studio-bg); font-size:.85rem; font-weight:850; white-space:nowrap; }
+.cl-top-menu { position:relative; }
+.cl-top-menu summary { list-style:none; display:flex; align-items:center; gap:6px; min-height:44px; padding:0 10px; border-radius:9px; border:1px solid var(--studio-edge); font-size:.83rem; font-weight:800; color:var(--studio-ink); cursor:pointer; }
+.cl-top-menu summary::-webkit-details-marker { display:none; }
+.cl-top-menu nav { position:absolute; top:calc(100% + 9px); right:0; width:min(246px,calc(100vw - 30px)); padding:6px; background:var(--studio-bg); border:1px solid var(--studio-edge); border-radius:14px; box-shadow:0 16px 36px #00152c33; }
+.cl-top-menu nav a { display:flex; justify-content:space-between; gap:10px; align-items:center; min-height:44px; border-radius:8px; padding:8px 11px; font-size:.9rem; }
+.cl-top-menu nav a:hover,.cl-top-menu nav a:focus-visible { background:var(--studio-chip); }
+#clHome,#clIconShowcase,#page-zalo { scroll-margin-top:76px; }
+@media(max-width:428px) { .cl-top-brand span,.cl-top-menu summary span { display:none; } }
+.cl-hero-loop { margin:0 0 clamp(32px,7vw,78px); }
+.cl-loop-window { overflow:hidden; padding-block:10px; transform:perspective(900px) rotateX(var(--preview-pitch,0deg)); transform-origin:center; mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+.cl-loop-track { display:flex; width:max-content; animation:cl-idle-loop 38s linear infinite; animation-play-state:paused; }
+.cl-hero-loop.cl-loop-visible:not(.cl-loop-paused) .cl-loop-track { animation-play-state:running; }
+.cl-loop-group { display:flex; align-items:center; gap:clamp(10px,2vw,22px); padding-inline-end:clamp(10px,2vw,22px); }
+.cl-loop-card { width:clamp(110px,26vw,230px); aspect-ratio:1.55; border-radius:12px; background:#fff; border:1px solid var(--studio-edge); overflow:hidden; display:grid; place-items:center; transform:perspective(480px) rotateY(calc(var(--preview-card-y,0deg) + var(--preview-yaw,0deg))); }
+.cl-loop-card img { display:block; width:100%; height:100%; min-height:0; object-fit:contain; }
+.cl-loop-actions { min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.cl-loop-actions a,.cl-loop-actions button { color:var(--studio-blue); font-size:.82rem; font-weight:800; }
+.cl-loop-actions a { min-height:44px; display:inline-flex; align-items:center; gap:.5rem; text-underline-offset:3px; }
+.cl-loop-toggle { min-height:44px; padding-inline:8px; border:0; background:transparent; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+.cl-loop-toggle[hidden] { display:none; }
+@keyframes cl-idle-loop { to { transform:translate3d(-50%,0,0); } }
+#clIconShowcase.cl-vertical .cl-slide-face,#feedback.cl-vertical .cl-slide-face {
+  transform:perspective(850px) rotateY(var(--cl-item-tilt,0deg)) scale(var(--cl-item-scale,1));
+}
+.cl-story-art { --sphere-radius:clamp(46px,10.8vw,114px); --gather:1; perspective:740px; }
+.cl-story-live .cl-story-art { --gather:var(--cl-gather,0); }
+.cl-story-orb { opacity:var(--cl-core,1); transform:scale(var(--cl-core-scale,1)); }
+.cl-assembly { position:absolute; inset:0; pointer-events:none; display:grid; place-items:center; transform-style:preserve-3d; }
+.cl-assembly-points { width:1px; height:1px; position:relative; transform-style:preserve-3d; transform:rotateY(var(--cl-orbit,0deg)) rotateX(-12deg); }
+.cl-assembly i {
+  position:absolute; width:var(--size); height:var(--size); inset:0; border-radius:2px; background:hsl(var(--sh) 93% 72%); box-shadow:0 0 7px #6be6ffcc;
+  transform:translate3d(
+    calc((var(--ax) + (var(--sx) - var(--ax)) * var(--gather)) * var(--sphere-radius)),
+    calc((var(--ay) + (var(--sy) - var(--ay)) * var(--gather)) * var(--sphere-radius)),
+    calc((var(--az) + (var(--sz) - var(--az)) * var(--gather)) * var(--sphere-radius))
+  );
+}
+.cl-story-live .cl-story-art .cl-story-chip { z-index:2; }
+@media(prefers-reduced-motion:reduce) {
+  .cl-loop-track { animation:none; }
+  .cl-loop-card,.cl-loop-window,#clIconShowcase .cl-slide-face,#feedback .cl-slide-face { transform:none !important; }
+  .cl-assembly-points { transform:none; }
+  .cl-loop-actions button { display:none; }
+}
+
     </style>
   </head>
   <body>
@@ -1176,6 +1234,10 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
         </button>
       </div>
     </div>
+    <header class="cl-top" id="clTop" aria-label="Đầu trang">
+      <div class="cl-top-inner">
+        <a class="cl-top-brand" href="#clHome" aria-label="CriperLegend, về đầu trang"><img src="criperlegend-avatar.jpg" width="34" height="34" alt=""><span>CriperLegend</span></a>
+        <div class="cl-top-actions">
     <button type="button" aria-label="Đổi theme" class="theme-toggle" id="themeToggle">
       <div class="knob">
         <div class="rays"></div>
@@ -1183,7 +1245,21 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       <span class="star1"> </span>
       <span class="star2"> </span>
     </button>
-    <div class="wrap">
+          <a class="cl-top-contact" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer">Liên hệ <span aria-hidden="true">↗</span></a>
+          <details class="cl-top-menu">
+            <summary aria-label="Menu"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M9 17h11"/></svg><span>Menu</span></summary>
+            <nav aria-label="Các mục chính">
+              <a href="#clIconShowcase">Góc CriperLegend <span aria-hidden="true">↘</span></a>
+              <a href="#feedback">Feedback <span aria-hidden="true">↘</span></a>
+              <a href="#page-file">File miễn phí <span aria-hidden="true">↘</span></a>
+              <a href="#page-zalo">Box Zalo <span aria-hidden="true">↘</span></a>
+              <a href="#page-contact">Liên hệ Admin <span aria-hidden="true">↘</span></a>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+    <div class="wrap" id="clHome">
       <div class="hero">
         <div class="avatar-wrap">
           <div class="avatar-glow"></div>
@@ -1214,6 +1290,36 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
         <a href="#feedback">Feedback <span aria-hidden="true">↓</span></a>
         <a href="#page-contact">Liên hệ <span aria-hidden="true">↓</span></a>
       </nav>
+      <section class="cl-hero-loop" aria-label="Xem trước Góc CriperLegend">
+        <div class="cl-loop-window" aria-hidden="true">
+          <div class="cl-loop-track">
+            <div class="cl-loop-group">
+              <span class="cl-loop-card" style="--preview-card-y:-8deg"><img src="corner-art/corner-01.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:6deg"><img src="corner-art/corner-02.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:-7deg"><img src="corner-art/corner-03.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:9deg"><img src="corner-art/corner-04.jpg" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:-6deg"><img src="corner-art/corner-06.jpg" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:7deg"><img src="corner-art/corner-09.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:-9deg"><img src="corner-art/corner-10.jpg" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:6deg"><img src="corner-art/corner-11.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
+            </div>
+            <div class="cl-loop-group">
+              <span class="cl-loop-card" style="--preview-card-y:-8deg"><img src="corner-art/corner-01.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:6deg"><img src="corner-art/corner-02.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:-7deg"><img src="corner-art/corner-03.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:9deg"><img src="corner-art/corner-04.jpg" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:-6deg"><img src="corner-art/corner-06.jpg" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:7deg"><img src="corner-art/corner-09.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:-9deg"><img src="corner-art/corner-10.jpg" decoding="async" loading="lazy" draggable="false" alt=""></span>
+              <span class="cl-loop-card" style="--preview-card-y:6deg"><img src="corner-art/corner-11.png" decoding="async" loading="lazy" draggable="false" alt=""></span>
+            </div>
+          </div>
+        </div>
+        <div class="cl-loop-actions">
+          <a href="#clIconShowcase">Xem Góc CriperLegend <span aria-hidden="true">↓</span></a>
+          <button type="button" class="cl-loop-toggle" aria-pressed="false" hidden>Dừng hiệu ứng</button>
+        </div>
+      </section>
       <section class="cl-story" aria-labelledby="cl-story-title">
         <div class="cl-story-panel">
           <div class="cl-story-copy">
@@ -1221,6 +1327,54 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
             <h2 id="cl-story-title">Từ kho file<br>đến cộng đồng.</h2>
           </div>
           <div class="cl-story-art" aria-hidden="true">
+            <div class="cl-assembly" aria-hidden="true"><div class="cl-assembly-points">
+              <i style="--ax:1.340;--ay:0.000;--az:-0.480;--sx:0.207;--sy:0.000;--sz:0.978;--sh:188;--size:3px"></i>
+              <i style="--ax:-0.312;--ay:1.205;--az:-0.240;--sx:-0.262;--sy:0.240;--sz:0.935;--sh:196;--size:4px"></i>
+              <i style="--ax:-1.385;--ay:-0.559;--az:0.000;--sx:0.040;--sy:-0.452;--sz:0.891;--sh:205;--size:5px"></i>
+              <i style="--ax:0.993;--ay:-1.106;--az:0.240;--sx:0.323;--sy:0.421;--sz:0.848;--sh:213;--size:6px"></i>
+              <i style="--ax:1.100;--ay:1.137;--az:0.480;--sx:-0.585;--sy:-0.103;--sz:0.804;--sh:177;--size:3px"></i>
+              <i style="--ax:-1.614;--ay:0.714;--az:-0.480;--sx:0.548;--sy:-0.348;--sz:0.761;--sh:218;--size:4px"></i>
+              <i style="--ax:-0.483;--ay:-1.589;--az:-0.240;--sx:-0.181;--sy:0.673;--sz:0.717;--sh:188;--size:5px"></i>
+              <i style="--ax:1.339;--ay:-0.042;--az:0.000;--sx:-0.341;--sy:-0.656;--sz:0.674;--sh:196;--size:6px"></i>
+              <i style="--ax:-0.261;--ay:1.214;--az:0.240;--sx:0.729;--sy:0.266;--sz:0.630;--sh:205;--size:3px"></i>
+              <i style="--ax:-1.408;--ay:-0.515;--az:0.480;--sx:-0.748;--sy:0.309;--sz:0.587;--sh:213;--size:4px"></i>
+              <i style="--ax:0.946;--ay:-1.136;--az:-0.480;--sx:0.356;--sy:-0.760;--sz:0.543;--sh:177;--size:5px"></i>
+              <i style="--ax:1.147;--ay:1.102;--az:-0.240;--sx:0.259;--sy:0.826;--sz:0.500;--sh:218;--size:6px"></i>
+              <i style="--ax:-1.583;--ay:0.764;--az:0.000;--sx:-0.770;--sy:-0.446;--sz:0.457;--sh:188;--size:3px"></i>
+              <i style="--ax:-0.550;--ay:-1.573;--az:0.240;--sx:0.889;--sy:-0.196;--sz:0.413;--sh:196;--size:4px"></i>
+              <i style="--ax:1.336;--ay:-0.084;--az:0.480;--sx:-0.534;--sy:0.760;--sz:0.370;--sh:205;--size:5px"></i>
+              <i style="--ax:-0.209;--ay:1.221;--az:-0.480;--sx:-0.121;--sy:-0.938;--sz:0.326;--sh:213;--size:6px"></i>
+              <i style="--ax:-1.429;--ay:-0.470;--az:-0.240;--sx:0.733;--sy:0.618;--sz:0.283;--sh:177;--size:3px"></i>
+              <i style="--ax:0.897;--ay:-1.165;--az:0.000;--sx:-0.970;--sy:0.040;--sz:0.239;--sh:218;--size:4px"></i>
+              <i style="--ax:1.193;--ay:1.065;--az:0.240;--sx:0.695;--sy:-0.692;--sz:0.196;--sh:188;--size:5px"></i>
+              <i style="--ax:-1.550;--ay:0.813;--az:0.480;--sx:-0.046;--sy:0.987;--sz:0.152;--sh:196;--size:6px"></i>
+              <i style="--ax:-0.616;--ay:-1.555;--az:-0.480;--sx:-0.637;--sy:-0.763;--sz:0.109;--sh:205;--size:3px"></i>
+              <i style="--ax:1.332;--ay:-0.125;--az:-0.240;--sx:0.989;--sy:0.133;--sz:0.065;--sh:213;--size:4px"></i>
+              <i style="--ax:-0.158;--ay:1.227;--az:0.000;--sx:-0.821;--sy:0.571;--sz:0.022;--sh:177;--size:5px"></i>
+              <i style="--ax:-1.448;--ay:-0.425;--az:0.240;--sx:0.219;--sy:-0.975;--sz:-0.022;--sh:218;--size:6px"></i>
+              <i style="--ax:0.847;--ay:-1.192;--az:0.480;--sx:0.496;--sy:0.866;--sz:-0.065;--sh:188;--size:3px"></i>
+              <i style="--ax:1.238;--ay:1.027;--az:-0.480;--sx:-0.947;--sy:-0.302;--sz:-0.109;--sh:196;--size:4px"></i>
+              <i style="--ax:-1.514;--ay:0.860;--az:-0.240;--sx:0.897;--sy:-0.415;--sz:-0.152;--sh:205;--size:5px"></i>
+              <i style="--ax:-0.681;--ay:-1.535;--az:0.000;--sx:-0.379;--sy:0.905;--sz:-0.196;--sh:213;--size:6px"></i>
+              <i style="--ax:1.326;--ay:-0.167;--az:0.240;--sx:-0.329;--sy:-0.914;--sz:-0.239;--sh:177;--size:3px"></i>
+              <i style="--ax:-0.106;--ay:1.231;--az:0.480;--sx:0.849;--sy:0.446;--sz:-0.283;--sh:218;--size:4px"></i>
+              <i style="--ax:-1.465;--ay:-0.380;--az:-0.480;--sx:-0.914;--sy:0.241;--sz:-0.326;--sh:188;--size:5px"></i>
+              <i style="--ax:0.796;--ay:-1.218;--az:-0.240;--sx:0.503;--sy:-0.782;--sz:-0.370;--sh:196;--size:6px"></i>
+              <i style="--ax:1.280;--ay:0.988;--az:0.000;--sx:0.154;--sy:0.898;--sz:-0.413;--sh:205;--size:3px"></i>
+              <i style="--ax:-1.477;--ay:0.907;--az:0.240;--sx:-0.703;--sy:-0.545;--sz:-0.457;--sh:213;--size:4px"></i>
+              <i style="--ax:-0.746;--ay:-1.512;--az:0.480;--sx:0.863;--sy:-0.072;--sz:-0.500;--sh:177;--size:5px"></i>
+              <i style="--ax:1.318;--ay:-0.208;--az:-0.480;--sx:-0.570;--sy:0.616;--sz:-0.543;--sh:218;--size:6px"></i>
+              <i style="--ax:-0.054;--ay:1.233;--az:-0.240;--sx:0.004;--sy:-0.810;--sz:-0.587;--sh:188;--size:3px"></i>
+              <i style="--ax:-1.480;--ay:-0.334;--az:0.000;--sx:0.522;--sy:0.575;--sz:-0.630;--sh:196;--size:4px"></i>
+              <i style="--ax:0.744;--ay:-1.242;--az:0.240;--sx:-0.736;--sy:-0.068;--sz:-0.674;--sh:205;--size:5px"></i>
+              <i style="--ax:1.321;--ay:0.947;--az:0.480;--sx:0.555;--sy:-0.421;--sz:-0.717;--sh:213;--size:6px"></i>
+              <i style="--ax:-1.438;--ay:0.953;--az:-0.480;--sx:-0.116;--sy:0.638;--sz:-0.761;--sh:177;--size:3px"></i>
+              <i style="--ax:-0.809;--ay:-1.488;--az:-0.240;--sx:-0.316;--sy:-0.503;--sz:-0.804;--sh:218;--size:4px"></i>
+              <i style="--ax:1.308;--ay:-0.249;--az:0.000;--sx:0.511;--sy:0.140;--sz:-0.848;--sh:188;--size:5px"></i>
+              <i style="--ax:-0.001;--ay:1.234;--az:0.240;--sx:-0.403;--sy:0.207;--sz:-0.891;--sh:196;--size:6px"></i>
+              <i style="--ax:-1.493;--ay:-0.287;--az:0.480;--sx:0.123;--sy:-0.333;--sz:-0.935;--sh:205;--size:3px"></i>
+              <i style="--ax:0.691;--ay:-1.265;--az:-0.480;--sx:0.078;--sy:0.192;--sz:-0.978;--sh:213;--size:4px"></i>
+            </div></div>
             <div class="cl-story-orb"><img src="criperlegend-avatar.jpg" alt="" width="1254" height="1254" decoding="async"></div>
             <span class="cl-story-chip">01 · Góc CriperLegend</span>
             <span class="cl-story-chip">02 · Feedback</span>
@@ -2195,6 +2349,6 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       </div>
     </div>
     <div class="copy-toast" id="copyToast">✅ Đã sao chép!</div>
-    <script charset="UTF-8" defer src="script.js?v=20261207-smooth"></script>
+    <script charset="UTF-8" defer src="script.js?v=20261207-orbit"></script>
   </body>
 </html>
