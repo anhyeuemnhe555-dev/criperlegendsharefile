@@ -898,14 +898,14 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
 
 
 /* Scroll-linked artwork and native horizontal showcase. */
-(() => {
-  const hero = document.querySelector('.wrap > .hero');
+document.querySelectorAll('.cl-showcase-track').forEach(track => {
+  const stage = track.closest('#clIconShowcase');
+  const pin = stage?.querySelector('.cl-scroll-pin');
+  const hero = stage && document.querySelector('.wrap > .hero');
   const art = hero?.querySelector('.avatar');
-  const track = document.getElementById('cl-showcase-track');
-  if (!track) return;
   const slides = Array.from(track.querySelectorAll('.cl-slide'));
-  const controls = document.querySelector('.cl-slide-controls');
-  const buttons = Array.from(controls.querySelectorAll('[data-slide-step]'));
+  const vertical = () => stage?.classList.contains('cl-vertical');
+  let travel = 0, stickyTop = 0, maxLeft = 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const calm = () => reduce.matches || document.documentElement.classList.contains('perf-lite');
   const clamp = (value, max = 1) => Math.max(0, Math.min(max, value));
@@ -916,6 +916,11 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
       const rect = hero.getBoundingClientRect();
       const progress = clamp(-rect.top / Math.max(1, rect.height * .82));
       art.style.setProperty('--cl-art-zoom', (1 + progress * (innerWidth < 640 ? .12 : .19)).toFixed(3));
+    }
+    if (vertical()) {
+      const progress = clamp((stickyTop - stage.getBoundingClientRect().top) / Math.max(1, travel));
+      const left = progress * maxLeft;
+      if (Math.abs(track.scrollLeft - left) > .75) track.scrollLeft = left;
     }
     const box = track.getBoundingClientRect();
     const middle = box.left + box.width / 2;
@@ -928,8 +933,6 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
       slide.style.setProperty('--cl-item-scale', (.87 + .13 * focus).toFixed(3));
       slide.style.setProperty('--cl-item-opacity', (.64 + .36 * focus).toFixed(3));
     });
-    buttons[0].disabled = selected === 0;
-    buttons[1].disabled = selected === slides.length - 1;
     if (desired === selected) desired = null;
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(draw); }
@@ -941,15 +944,34 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
     track.scrollTo({left:track.scrollLeft + rect.left - box.left + (rect.width - box.width)/2, behavior:calm() ? 'instant' : 'smooth'});
     schedule();
   }
-  controls.hidden = false;
-  buttons.forEach(button => button.addEventListener('click', () => center((desired ?? selected) + Number(button.dataset.slideStep))));
+  function layout() {
+    if (stage) {
+      const active = !calm() && CSS.supports('overflow','clip') && CSS.supports('height','1svh');
+      document.documentElement.classList.toggle('cl-vertical-ready', active);
+      stage.classList.toggle('cl-vertical', active);
+      track.tabIndex = active ? -1 : 0;
+      if (active) {
+        stickyTop = parseFloat(getComputedStyle(pin).top) || 64;
+        maxLeft = Math.max(0, track.scrollWidth - track.clientWidth);
+        travel = Math.min(1420, Math.max(760, maxLeft * .38, innerHeight * 1.22));
+        stage.style.setProperty('--cl-travel', travel + 'px');
+        stage.style.setProperty('--cl-pin-size', Math.ceil(pin.getBoundingClientRect().height) + 'px');
+      } else {
+        stage.style.removeProperty('--cl-travel');
+        stage.style.removeProperty('--cl-pin-size');
+      }
+    }
+    schedule();
+  }
   track.addEventListener('keydown', event => {
+    if (vertical()) return;
     const step = {ArrowLeft:-1, ArrowRight:1, Home:0, End:slides.length - 1};
     if (!Object.prototype.hasOwnProperty.call(step,event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
     center(event.key === 'Home' || event.key === 'End' ? step[event.key] : (desired ?? selected) + step[event.key]);
   });
   track.addEventListener('pointerdown', event => {
+    if (vertical()) return;
     desired = null;
     if (event.pointerType === 'mouse' && event.button === 0) drag = {id:event.pointerId, x:event.clientX, left:track.scrollLeft, active:false};
   });
@@ -982,6 +1004,8 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
   track.addEventListener('wheel', () => { desired = null; }, {passive:true});
   track.addEventListener('scroll', schedule, {passive:true});
   addEventListener('scroll', schedule, {passive:true});
-  addEventListener('resize', schedule, {passive:true});
-  schedule();
-})();
+  addEventListener('resize', layout, {passive:true});
+  reduce.addEventListener?.('change', layout);
+  if (pin && 'ResizeObserver' in window) new ResizeObserver(layout).observe(pin);
+  layout();
+});
