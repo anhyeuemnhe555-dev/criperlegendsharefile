@@ -1,0 +1,1855 @@
+<!doctype html>
+<html data-theme="dark" lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type" />
+    <meta
+      content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover"
+      name="viewport"
+    />
+    <meta content="#05070d" name="theme-color" />
+    <title>CriperLegend 🧩</title>
+    <link href="https://i.ibb.co" rel="preconnect" crossorigin="" />
+    <script>
+      (function () {
+        var d = document.documentElement,
+          c = navigator.connection || {};
+        if (
+          (navigator.deviceMemory || 4) <= 2 ||
+          (navigator.hardwareConcurrency || 4) <= 2 ||
+          c.saveData ||
+          /[?&]lite=1/.test(location.search)
+        )
+          d.classList.add("perf-lite");
+      })();
+    </script>
+    <link href="style.css" rel="stylesheet" />
+    <style>
+      :root {
+        --topbar-h: calc(58px + env(safe-area-inset-top));
+        --nav-h: 68px;
+        --pill: rgba(255, 255, 255, 0.14);
+        --nav-bg: rgba(20, 28, 52, 0.5);
+      }
+      [data-theme="light"] {
+        --pill: rgba(37, 99, 235, 0.13);
+        --nav-bg: rgba(255, 255, 255, 0.58);
+      }
+      html,
+      body {
+        overflow-x: clip;
+      }
+      html {
+        scroll-padding-top: calc(var(--topbar-h) + 12px);
+      }
+      body {
+        padding-top: var(--topbar-h);
+        padding-bottom: calc(var(--nav-h) + 40px + env(safe-area-inset-bottom));
+      }
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 150;
+        height: var(--topbar-h);
+        padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right))
+          0 max(16px, env(safe-area-inset-left));
+      }
+      @media (max-width: 520px) {
+        .topbar {
+          padding: env(safe-area-inset-top) 14px 0;
+        }
+      }
+      .bottom-nav {
+        position: fixed;
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        z-index: 140;
+        width: min(calc(100% - 28px), 400px);
+        margin: 0 auto;
+        padding: 6px;
+        border-radius: 30px;
+        overflow: hidden;
+        background: var(--glass), var(--nav-bg);
+        border: 1px solid var(--edge);
+        -webkit-backdrop-filter: var(--blur-lg);
+        backdrop-filter: var(--blur-lg);
+        box-shadow:
+          inset 0 1px 0 var(--edge-top),
+          0 18px 40px -12px var(--shadow),
+          0 4px 12px rgba(0, 0, 0, 0.18);
+      }
+      .nav-item {
+        min-height: 54px;
+        padding: 8px 4px 7px;
+        gap: 3px;
+        border-radius: 24px;
+        z-index: 1;
+        color: var(--text-3);
+      }
+      .nav-item svg {
+        width: 21px;
+        height: 21px;
+      }
+      .nav-item.active {
+        color: var(--accent);
+      }
+      @supports selector(:has(*)) {
+        .nav-item::before {
+          display: none;
+        }
+        .bottom-nav::before {
+          content: "";
+          position: absolute;
+          top: 6px;
+          bottom: 6px;
+          left: 6px;
+          width: calc((100% - 12px) / 3);
+          border-radius: 24px;
+          pointer-events: none;
+          background: var(--pill);
+          border: 1px solid var(--edge-top);
+          box-shadow:
+            inset 0 1px 0 var(--edge-top),
+            0 8px 20px -8px var(--accent-glow);
+          transition: transform 0.6s cubic-bezier(0.34, 1.35, 0.64, 1);
+        }
+        .bottom-nav:has(.nav-item:nth-child(2).active)::before {
+          transform: translateX(100%);
+        }
+        .bottom-nav:has(.nav-item:nth-child(3).active)::before {
+          transform: translateX(200%);
+        }
+      }
+      .visitor-badge {
+        right: 14px;
+        bottom: calc(var(--nav-h) + 30px + env(safe-area-inset-bottom));
+        transform: none;
+      }
+      .swipe-hint {
+        bottom: calc(var(--nav-h) + 62px + env(safe-area-inset-bottom));
+      }
+      .card-full {
+        margin-bottom: 0;
+      }
+      .card-full .card {
+        margin-bottom: 0;
+      }
+      .recent-files-wrap {
+        display: flex !important;
+        flex-direction: column;
+        gap: 18px !important;
+        margin-top: 18px;
+      }
+      .recent-files-footer {
+        margin-top: 20px;
+      }
+      .card {
+        padding: 18px 18px 16px;
+      }
+      .card-title {
+        font-size: 1.04rem;
+        margin-bottom: 10px;
+      }
+      .card-tags {
+        gap: 7px;
+        margin-bottom: 14px;
+      }
+      .recent-direct,
+      .aimcatalyst-unlocked {
+        display: flex;
+        align-items: center !important;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .recent-direct .key-badge,
+      .aimcatalyst-unlocked .key-badge {
+        margin-top: 0;
+        flex: 1 1 210px;
+        justify-content: space-between;
+      }
+      .recent-direct .dl-btn,
+      .aimcatalyst-unlocked .dl-btn {
+        min-height: 44px;
+        padding: 0 20px;
+      }
+      .recent-task,
+      .aimcatalyst-gate {
+        margin-top: 14px;
+      }
+      .recent-note {
+        margin-top: 14px;
+      }
+      .sec-head {
+        margin: 26px 0 16px;
+      }
+      .tools {
+        margin-top: 28px;
+      }
+      [data-theme="light"] .vip-share-card {
+        background: linear-gradient(
+          150deg,
+          rgba(255, 250, 236, 0.94),
+          rgba(236, 243, 255, 0.8)
+        );
+        border-color: rgba(214, 160, 40, 0.34);
+      }
+      [data-theme="light"] .card {
+        box-shadow:
+          inset 0 1px 0 #fff,
+          0 1px 2px rgba(20, 40, 100, 0.06),
+          0 14px 32px -14px rgba(20, 40, 100, 0.24);
+      }
+      .theme-toggle,
+      .theme-toggle:hover {
+        width: 66px;
+        height: 36px;
+        border-radius: 999px;
+        padding: 0;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: linear-gradient(135deg, #222c58, #0a0f22);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow:
+          inset 0 2px 7px rgba(0, 0, 0, 0.5),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+          0 8px 18px -8px rgba(0, 0, 0, 0.65);
+        transform: none;
+      }
+      [data-theme="light"] .theme-toggle,
+      [data-theme="light"] .theme-toggle:hover {
+        background: linear-gradient(135deg, #9ad6ff, #4a9dff);
+        border-color: rgba(255, 255, 255, 0.75);
+        box-shadow:
+          inset 0 2px 7px rgba(20, 60, 150, 0.3),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.7),
+          0 8px 18px -8px rgba(40, 100, 230, 0.55);
+      }
+      .theme-toggle:focus-visible {
+        border-radius: 999px;
+      }
+      .theme-toggle .rays {
+        display: none;
+      }
+      .theme-toggle .knob {
+        top: 3px;
+        left: 3px;
+        width: 28px;
+        height: 28px;
+        transform: translateX(0) rotate(0deg);
+        transition:
+          transform 0.6s cubic-bezier(0.34, 1.45, 0.64, 1),
+          width 0.25s var(--ease-liquid);
+      }
+      [data-theme="light"] .theme-toggle .knob {
+        transform: translateX(30px) rotate(360deg);
+      }
+      .theme-toggle:active .knob {
+        width: 34px;
+      }
+      [data-theme="light"] .theme-toggle:active .knob {
+        transform: translateX(24px) rotate(360deg);
+      }
+      .theme-toggle .knob::before {
+        background: radial-gradient(
+          circle at 34% 28%,
+          #fff 0%,
+          #d6e0fb 55%,
+          #9fb1e0 100%
+        );
+        box-shadow:
+          0 0 14px rgba(170, 195, 255, 0.6),
+          inset -4px -3px 6px rgba(80, 100, 165, 0.45);
+      }
+      .theme-toggle .knob::after {
+        top: 0;
+        right: 0;
+        left: 0;
+        bottom: 0;
+        width: auto;
+        height: auto;
+        border-radius: 50%;
+        background:
+          radial-gradient(
+            circle at 64% 32%,
+            rgba(100, 120, 185, 0.38) 0 3px,
+            transparent 3.6px
+          ),
+          radial-gradient(
+            circle at 34% 66%,
+            rgba(100, 120, 185, 0.32) 0 4px,
+            transparent 4.6px
+          ),
+          radial-gradient(
+            circle at 70% 72%,
+            rgba(100, 120, 185, 0.3) 0 2px,
+            transparent 2.6px
+          );
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.35s ease;
+      }
+      [data-theme="light"] .theme-toggle .knob::before {
+        background: radial-gradient(
+          circle at 34% 28%,
+          #fff7c9 0%,
+          #ffd84d 50%,
+          #ffa60a 100%
+        );
+        box-shadow:
+          0 0 20px rgba(255, 190, 40, 0.85),
+          0 0 0 4px rgba(255, 214, 90, 0.28),
+          inset -3px -3px 6px rgba(220, 120, 0, 0.35);
+      }
+      [data-theme="light"] .theme-toggle .knob::after {
+        opacity: 0;
+        transform: none;
+      }
+      .theme-toggle .star1,
+      .theme-toggle .star2,
+      .theme-toggle::after {
+        position: absolute;
+        border-radius: 50%;
+        background: #fff;
+        left: auto;
+        box-shadow: 0 0 5px rgba(255, 255, 255, 0.9);
+        transition:
+          opacity 0.4s ease,
+          transform 0.6s var(--ease-liquid);
+      }
+      .theme-toggle .star1 {
+        width: 3px;
+        height: 3px;
+        top: 9px;
+        right: 13px;
+        opacity: 0.95;
+      }
+      .theme-toggle .star2 {
+        width: 2px;
+        height: 2px;
+        top: 23px;
+        right: 25px;
+        opacity: 0.7;
+      }
+      .theme-toggle::after {
+        content: "";
+        width: 2px;
+        height: 2px;
+        top: 15px;
+        right: 9px;
+        opacity: 0.75;
+      }
+      [data-theme="light"] .theme-toggle .star1,
+      [data-theme="light"] .theme-toggle .star2 {
+        opacity: 0;
+        transform: translateX(-14px);
+      }
+      [data-theme="light"] .theme-toggle::after {
+        opacity: 0;
+      }
+      .theme-toggle::before {
+        content: "";
+        position: absolute;
+        left: 11px;
+        bottom: 8px;
+        width: 18px;
+        height: 7px;
+        border-radius: 99px;
+        background: #fff;
+        box-shadow:
+          8px -5px 0 1px #fff,
+          16px 1px 0 -1px rgba(255, 255, 255, 0.85);
+        opacity: 0;
+        transform: translateX(14px);
+        transition:
+          opacity 0.45s ease,
+          transform 0.6s var(--ease-liquid);
+      }
+      [data-theme="light"] .theme-toggle::before {
+        opacity: 0.95;
+        transform: translateX(0);
+      }
+      .theme-toggle {
+        view-transition-name: theme-toggle;
+      }
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation-duration: 0.5s;
+        animation-timing-function: ease;
+      }
+      ::view-transition-group(theme-toggle) {
+        animation: none;
+      }
+      ::view-transition-old(theme-toggle) {
+        display: none;
+      }
+      ::view-transition-new(theme-toggle) {
+        animation: none;
+      }
+      html.perf-lite .bottom-nav::before {
+        transition-duration: 0.25s;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .theme-toggle .knob,
+        .bottom-nav::before {
+          transition-duration: 0.01ms;
+        }
+      }
+      :root {
+        --nav-h: 58px;
+      }
+      body {
+        padding-top: calc(var(--topbar-h) + var(--nav-h) + 24px);
+        padding-bottom: calc(40px + env(safe-area-inset-bottom));
+      }
+      html {
+        scroll-padding-top: calc(var(--topbar-h) + var(--nav-h) + 28px);
+      }
+      .bottom-nav {
+        top: calc(var(--topbar-h) + 10px);
+        bottom: auto;
+        border-radius: 26px;
+        box-shadow:
+          inset 0 1px 0 var(--edge-top),
+          0 14px 30px -14px var(--shadow),
+          0 3px 10px rgba(0, 0, 0, 0.14);
+      }
+      .nav-item {
+        min-height: 44px;
+        padding: 6px 4px 5px;
+        gap: 2px;
+        border-radius: 21px;
+      }
+      .nav-item svg {
+        width: 19px;
+        height: 19px;
+      }
+      @supports selector(:has(*)) {
+        .bottom-nav::before {
+          border-radius: 21px;
+        }
+      }
+      .visitor-badge {
+        bottom: calc(16px + env(safe-area-inset-bottom));
+      }
+      .swipe-hint {
+        bottom: calc(70px + env(safe-area-inset-bottom));
+      }
+      .key-badge b {
+        display: inline-block;
+        max-width: 7ch;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        vertical-align: bottom;
+      }
+      .recent-direct .key-badge,
+      .aimcatalyst-unlocked .key-badge {
+        flex: 0 1 auto;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      .key-badge > span {
+        white-space: nowrap;
+      }
+      .card,
+      .zalo-row,
+      .admin-row,
+      .social-card,
+      .recent-files-footer,
+      .tool-btn,
+      .toggle-recent-btn,
+      .hero .tag-blue {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      [data-theme="dark"] .card {
+        background: var(--glass), rgba(18, 26, 48, 0.5);
+      }
+      [data-theme="dark"] .zalo-row,
+      [data-theme="dark"] .admin-row,
+      [data-theme="dark"] .social-card {
+        background: var(--glass), rgba(18, 26, 48, 0.5);
+      }
+      [data-theme="light"] .zalo-row,
+      [data-theme="light"] .admin-row,
+      [data-theme="light"] .social-card {
+        background: var(--glass), rgba(255, 255, 255, 0.5);
+      }
+      @keyframes clDrop {
+        from {
+          opacity: 0;
+          transform: translate3d(0, -16px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .topbar {
+        animation: clDrop 0.7s var(--spring) both;
+      }
+      .bottom-nav {
+        animation: clDrop 0.8s var(--spring) 0.12s both;
+      }
+      .hero {
+        animation: none;
+      }
+      .hero > * {
+        animation: fade-up 0.85s var(--spring) both;
+      }
+      .hero > .avatar-wrap {
+        animation:
+          fade-up 0.85s var(--spring) both,
+          clFloat 6s ease-in-out 1s infinite;
+      }
+      .hero > .hero-title {
+        animation:
+          fade-up 0.85s var(--spring) 0.12s both,
+          clShine 8s linear 1.2s infinite;
+      }
+      .hero > .hero-sub {
+        animation-delay: 0.22s;
+      }
+      .hero > .tag {
+        animation-delay: 0.32s;
+      }
+      @keyframes clFloat {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0);
+        }
+        50% {
+          transform: translate3d(0, -7px, 0);
+        }
+      }
+      .avatar-wrap:hover {
+        transform: none;
+      }
+      .hero-title {
+        background-image: linear-gradient(
+          105deg,
+          var(--text) 0%,
+          var(--text) 38%,
+          var(--accent) 47%,
+          var(--accent2) 53%,
+          var(--text) 62%,
+          var(--text) 100%
+        );
+        background-size: 240% 100%;
+        background-position: 100% 0;
+      }
+      @keyframes clShine {
+        0%,
+        30% {
+          background-position: 100% 0;
+        }
+        80%,
+        100% {
+          background-position: 0 0;
+        }
+      }
+      .avatar-glow {
+        inset: -26px;
+      }
+      .reveal,
+      .recent-file-card.reveal:nth-child(n) {
+        transform: translate3d(0, 28px, 0) scale(0.965);
+      }
+      .reveal.visible,
+      .recent-file-card.reveal.visible:nth-child(n) {
+        transform: none;
+      }
+      .card.reveal {
+        transition:
+          opacity 0.6s var(--ease-liquid),
+          transform 0.85s cubic-bezier(0.2, 0.9, 0.25, 1.1),
+          box-shadow 0.35s ease,
+          background 0.3s ease,
+          border-color 0.3s ease;
+      }
+      @keyframes clEdge {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: 100% 0;
+        }
+      }
+      .newest-share-card .card::after {
+        left: 6%;
+        right: 6%;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255, 214, 110, 0.12) 32%,
+          #ffe08a 50%,
+          rgba(255, 214, 110, 0.12) 68%,
+          transparent 100%
+        );
+        background-size: 230% 100%;
+        animation: clEdge 3.6s linear infinite;
+      }
+      @keyframes clPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+      }
+      .tag-red {
+        animation: clPulse 2.4s ease-in-out infinite;
+      }
+      .aimcatalyst-task-btn {
+        position: relative;
+        overflow: hidden;
+      }
+      .aimcatalyst-task-btn::after {
+        content: "";
+        position: absolute;
+        inset: -60%;
+        pointer-events: none;
+        background: linear-gradient(
+          115deg,
+          transparent 36%,
+          rgba(255, 255, 255, 0.34) 49%,
+          transparent 62%
+        );
+      }
+      .aimcatalyst-task-btn::after,
+      .recent-task-btn::after {
+        transform: translateX(-70%) rotate(8deg);
+        animation: clSweep 4.2s ease-in-out infinite;
+      }
+      @keyframes clSweep {
+        0%,
+        55% {
+          transform: translateX(-70%) rotate(8deg);
+        }
+        100% {
+          transform: translateX(70%) rotate(8deg);
+        }
+      }
+      .aimcatalyst-task-btn,
+      .recent-task-btn {
+        animation: clBreath 3s ease-in-out infinite;
+      }
+      @keyframes clBreath {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.015);
+        }
+      }
+      .dl-btn .lite-ico {
+        display: inline-block;
+      }
+      .dl-btn:hover .lite-ico,
+      .dl-btn:active .lite-ico {
+        animation: clNudge 0.6s ease;
+      }
+      @keyframes clNudge {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        45% {
+          transform: translateY(4px);
+        }
+      }
+      .aimcatalyst-unlocked:not([hidden]),
+      .recent-direct:not([hidden]) {
+        animation: clPop 0.6s cubic-bezier(0.34, 1.5, 0.64, 1) both;
+      }
+      @keyframes clPop {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 10px, 0) scale(0.94);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .copy-btn.copied svg {
+        animation: clCheck 0.5s cubic-bezier(0.34, 1.6, 0.64, 1);
+      }
+      @keyframes clCheck {
+        from {
+          transform: scale(0) rotate(-40deg);
+        }
+        to {
+          transform: scale(1) rotate(0);
+        }
+      }
+      .nav-item.active svg {
+        animation: clNav 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      @keyframes clNav {
+        0% {
+          transform: translateY(3px) scale(0.8);
+        }
+        60% {
+          transform: translateY(-4px) scale(1.2);
+        }
+        100% {
+          transform: translateY(-2px) scale(1.08);
+        }
+      }
+      @keyframes clGrow {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+      .sec-head::after {
+        transform-origin: left;
+        animation: clGrow 0.9s var(--spring) 0.4s both;
+      }
+      .scroll-progress {
+        position: fixed;
+        top: var(--topbar-h);
+        left: 0;
+        right: 0;
+        height: 2px;
+        z-index: 151;
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        pointer-events: none;
+        background: linear-gradient(
+          90deg,
+          var(--accent),
+          var(--accent2),
+          var(--gold)
+        );
+        box-shadow: 0 0 10px var(--accent-glow);
+      }
+      html.scrolled .topbar {
+        box-shadow:
+          inset 0 1px 0 var(--edge-top),
+          0 14px 34px -14px var(--shadow);
+      }
+      .fx-particles {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .fx-particles span {
+        position: absolute;
+        bottom: -12px;
+        border-radius: 50%;
+        opacity: 0;
+        animation: clRise linear infinite;
+        will-change: transform, opacity;
+      }
+      .fx-particles .p0 {
+        background: var(--accent);
+        box-shadow: 0 0 8px var(--accent);
+      }
+      .fx-particles .p1 {
+        background: var(--accent2);
+        box-shadow: 0 0 8px var(--accent2);
+      }
+      .fx-particles .p2 {
+        background: var(--gold);
+        box-shadow: 0 0 8px var(--gold);
+      }
+      [data-theme="light"] .fx-particles span {
+        filter: saturate(1.2);
+        box-shadow: none;
+      }
+      @keyframes clRise {
+        0% {
+          transform: translate3d(0, 0, 0);
+          opacity: 0;
+        }
+        12% {
+          opacity: 0.75;
+        }
+        85% {
+          opacity: 0.4;
+        }
+        100% {
+          transform: translate3d(var(--dx, 20px), -108vh, 0);
+          opacity: 0;
+        }
+      }
+      html.perf-lite .fx-particles,
+      html.perf-lite .scroll-progress {
+        display: none;
+      }
+      html.perf-lite .topbar,
+      html.perf-lite .bottom-nav,
+      html.perf-lite .hero > *,
+      html.perf-lite .tag-red,
+      html.perf-lite .aimcatalyst-task-btn,
+      html.perf-lite .recent-task-btn,
+      html.perf-lite .newest-share-card .card::after,
+      html.perf-lite .sec-head::after,
+      html.perf-lite .aimcatalyst-task-btn::after,
+      html.perf-lite .recent-task-btn::after {
+        animation: none !important;
+      }
+      html.perf-lite .hero-title {
+        background-position: 0 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fx-particles {
+          display: none;
+        }
+        .hero-title {
+          background-position: 0 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-layer"></div>
+    <div class="intro-notice-overlay open" id="introNoticeOverlay">
+      <div class="intro-notice-card">
+        <div class="intro-notice-glow"></div>
+        <div class="intro-notice-icon">🔍</div>
+        <div class="intro-notice-title">Thông Báo Quan Trọng</div>
+        <div class="intro-notice-text">
+          Nếu Các Bạn Mở Link Ở Tiểu Sử TikTok Của Tôi Thì Bấm Vào
+          <b> 3 Chấm Ở Góc Phải </b>
+          =&gt;
+          <b> Mở Trong Trình Duyệt </b>
+          Hoặc
+          <b> Sao Chép Link </b>
+          Rồi Dán Vào
+          <b> Safari </b>
+          Rồi Tìm Kiếm 🔍
+        </div>
+        <button
+          class="intro-notice-btn"
+          disabled=""
+          id="introNoticeBtn"
+          onclick="closeIntroNotice()"
+        >
+          Vui Lòng Đọc (5s)
+        </button>
+      </div>
+    </div>
+    <header class="topbar">
+      <div class="brand">CriperLegend 🧩</div>
+      <div class="theme-toggle-wrap">
+        <button aria-label="Đổi theme" class="theme-toggle" id="themeToggle">
+          <div class="knob">
+            <div class="rays"></div>
+          </div>
+          <span class="star1"> </span>
+          <span class="star2"> </span>
+        </button>
+      </div>
+    </header>
+    <nav class="bottom-nav">
+      <button
+        class="nav-item active"
+        data-page="file"
+        onclick="switchPage('file', this)"
+      >
+        <svg
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewbox="0 0 24 24"
+        >
+          <path
+            d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"
+          ></path>
+          <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"></path>
+        </svg>
+        File
+      </button>
+      <button
+        class="nav-item"
+        data-page="zalo"
+        onclick="switchPage('zalo', this)"
+      >
+        <svg
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewbox="0 0 24 24"
+        >
+          <path
+            d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"
+          ></path>
+        </svg>
+        Box Zalo
+      </button>
+      <button
+        class="nav-item"
+        data-page="contact"
+        onclick="switchPage('contact', this)"
+      >
+        <svg
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewbox="0 0 24 24"
+        >
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        Admin
+      </button>
+    </nav>
+    <div class="wrap">
+      <div class="hero">
+        <div class="avatar-wrap">
+          <div class="avatar-glow"></div>
+          <img
+            alt="CriperLegend"
+            class="avatar"
+            loading="eager"
+            onerror="
+              this.style.background =
+                'linear-gradient(135deg,var(--accent),var(--accent2))';
+              this.src = '';
+            "
+            referrerpolicy="no-referrer"
+            src="https://i.ibb.co/ZRXyKz2N/9396-C9-FC-0-EDB-4334-AEA7-43-BD1-ADA280-E.png"
+          />
+          <div class="avatar-ring"></div>
+        </div>
+        <h1 class="hero-title">Share File By CriperLegend</h1>
+        <p class="hero-sub">Config · DPI · Hỗ Trợ Kéo Tâm iOS ⚙️</p>
+        <p class="tag tag-blue" style="margin-top: 8px; display: inline-flex">
+          TuQuang (CriperLegend🧩)
+        </p>
+      </div>
+      <div class="page active" id="page-file">
+        <div class="sec-head reveal">File Free 👇</div>
+        <div class="card-full newest-share-card">
+          <div class="card reveal vip-share-card aimcatalyst-card">
+            <div class="card-sub">FILE SHARE · CRIPER REGVOICEOVER · NEW</div>
+            <div class="card-title">𝑪𝑹𝑰𝑷𝑬𝑹 乂 𝑹𝒆𝒈𝑽𝒐𝒊𝒄𝒆𝑶𝒗𝒆𝒓⚙️</div>
+            <div class="card-tags">
+              <span class="tag tag-blue"> RegVoiceOver ⚙️ </span>
+              <span class="tag tag-green"> Full Đồ 🧩 </span>
+              <span class="tag tag-red"> NEW 🔥 </span>
+            </div>
+            <div class="aimcatalyst-gate" id="aimCatalystGate">
+              <div class="aimcatalyst-lock-title">
+                🔒 LÀM NHIỆM VỤ ĐỂ LẤY FILE + MẬT KHẨU
+              </div>
+              <div class="aimcatalyst-missions">
+                <span> 👤 Follow </span>
+                <span> ❤️ Tim </span>
+                <span> 🔁 Đăng lại </span>
+              </div>
+              <button
+                class="aimcatalyst-task-btn"
+                onclick="openAimCatalystTask()"
+                type="button"
+              >
+                🎵 Mở TikTok làm nhiệm vụ
+              </button>
+              <div class="aimcatalyst-note">
+                Hoàn thành nhiệm vụ rồi quay lại web để mở file.
+              </div>
+            </div>
+            <div
+              class="aimcatalyst-unlocked"
+              hidden=""
+              id="aimCatalystUnlocked"
+            >
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/lndyrujuvdsfu9f/𝑪𝑹𝑰𝑷𝑬𝑹+乂+𝑹𝒆𝒈𝑽𝒐𝒊𝒄𝒆𝑶𝒗𝒆𝒓⚙️.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+              <div class="key-badge">
+                <span>
+                  🔑 Pass:
+                  <b> filecriperfulldo </b>
+                </span>
+                <button
+                  class="copy-btn"
+                  onclick="copyKey('filecriperfulldo', this)"
+                  type="button"
+                >
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="recent-files-wrap" id="recentFilesWrap">
+          <div
+            class="card reveal vip-share-card recent-file-card"
+            data-recent-index="dpi-ios-18"
+          >
+            <div class="card-sub">FILE SHARE · DPI iOS 18</div>
+            <div class="card-title">DPI iOS 18⬇️</div>
+            <div class="card-tags">
+              <span class="tag"> DPI ⚙️ </span>
+              <span class="tag"> iOS 18 🧩 </span>
+              <span class="tag"> FREE 🆓 </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/68wf37dk5z1xvh3/DPI+iOS+18⬇️+.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+              <div class="key-badge">
+                <span>
+                  🔑 Pass:
+                  <b> dpiios18criper </b>
+                </span>
+                <button
+                  class="copy-btn"
+                  onclick="copyKey('dpiios18criper', this)"
+                  type="button"
+                >
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card"
+            data-recent-index="dpi-tro-nang"
+          >
+            <div class="card-sub">FILE SHARE · DPI TRỢ NĂNG</div>
+            <div class="card-title">DPI Trợ Năng</div>
+            <div class="card-tags">
+              <span class="tag"> DPI ⚙️ </span>
+              <span class="tag"> Trợ Năng 🧩 </span>
+              <span class="tag"> FREE 🆓 </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/q93jtckuou7435y/DPI+Trợ+Năng.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+              <div class="key-badge">
+                <span>
+                  🔑 Pass:
+                  <b> dpituquangVIP </b>
+                </span>
+                <button
+                  class="copy-btn"
+                  onclick="copyKey('dpituquangVIP', this)"
+                  type="button"
+                >
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card"
+            data-recent-index="reghead-v2"
+          >
+            <div class="card-sub">FILE SHARE · REGHEAD DIGIT</div>
+            <div class="card-title">𝐑𝐞𝐠𝐇𝐞𝐚𝐝 - 𝐃𝐢𝐠𝐢𝐭 ⩙〔 鬼𝐕𝐞𝐫 𝟐.𝟎永 〕</div>
+            <div class="card-tags">
+              <span class="tag"> RegHead ⚙️ </span>
+              <span class="tag"> Digit 🧩 </span>
+              <span class="tag"> FREE 🆓 </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/6z9b3hi6sjhoppg/𝐑𝐞𝐠𝐇𝐞𝐚𝐝_-_𝐃𝐢𝐠𝐢𝐭_⩙〔_鬼𝐕𝐞𝐫_𝟐.𝟎永_〕.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+              <div class="key-badge">
+                <span>
+                  🔑 Pass:
+                  <b> tuquangzl0349164225 </b>
+                </span>
+                <button
+                  class="copy-btn"
+                  onclick="copyKey('tuquangzl0349164225', this)"
+                  type="button"
+                >
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card"
+            data-recent-index="reghead-v1"
+          >
+            <div class="card-sub">FILE MỚI · REGHEAD DIGIT</div>
+            <div class="card-title">𝐑𝐞𝐠𝐇𝐞𝐚𝐝 - 𝐃𝐢𝐠𝐢𝐭 ⩙〔 鬼愛永 〕</div>
+            <div class="card-tags">
+              <span class="tag"> RegHead ⚙️ </span>
+              <span class="tag"> Digit 🧩 </span>
+              <span class="tag"> FREE 🆓 </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/mmtu7svd1o5yhth/𝐑𝐞𝐠𝐇𝐞𝐚𝐝+-+𝐃𝐢𝐠𝐢𝐭+⩙〔+鬼愛永+〕+.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+              <div class="key-badge">
+                <span>
+                  🔑 Pass:
+                  <b> regheadbytuquang </b>
+                </span>
+                <button
+                  class="copy-btn"
+                  onclick="copyKey('regheadbytuquang', this)"
+                  type="button"
+                >
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card"
+            data-recent-index="aimcatalyst-old"
+          >
+            <div class="card-sub">FILE SHARE · AIM CATALYST</div>
+            <div class="card-title">𝑨𝒊𝒎𝑪𝒂𝒕𝒂𝒍𝒚𝒔𝒕 メ 催化剂 [⚙️]</div>
+            <div class="card-tags">
+              <span class="tag"> Aim Catalyst ⚙️ </span>
+              <span class="tag"> Premium File 🧩 </span>
+              <span class="tag"> TikTok 🎵 </span>
+            </div>
+            <div class="recent-direct" id="aimCatalystOldUnlocked">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/64n6hv9l17ta77a/𝑨𝒊𝒎𝑪𝒂𝒕𝒂𝒍𝒚𝒔𝒕+メ+催化剂+[⚙️].zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+              <div class="key-badge">
+                <span>
+                  🔑 Pass:
+                  <b> criperlegendsharefile1 </b>
+                </span>
+                <button
+                  class="copy-btn"
+                  onclick="copyKey('criperlegendsharefile1', this)"
+                  type="button"
+                >
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card"
+            data-recent-index="0"
+          >
+            <div class="card-sub">FILE MỚI · COLLAB</div>
+            <div class="card-title">𝘾𝙧𝙞𝙥𝙚𝙧𝙇𝙚𝙜𝙚𝙣𝙙🧩 乂 𝙑𝙖𝙣𝙩𝙖 𝙞𝙊𝙎🧃</div>
+            <div class="card-tags">
+              <span class="tag"> CriperLegend 🧩 </span>
+              <span class="tag"> Vanta iOS 🧃 </span>
+              <span class="tag"> NEW ✨ </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/z0kqodupbhpcjet/𝘾𝙧𝙞𝙥𝙚𝙧𝙇𝙚𝙜𝙚𝙣𝙙🧩+乂+𝙑𝙖𝙣𝙩𝙖+𝙞𝙊𝙎🧃.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+              <div class="key-badge">
+                <span>
+                  🔑 Pass:
+                  <b> criperlegendsieudzai01 </b>
+                </span>
+                <button
+                  class="copy-btn"
+                  onclick="copyKey('criperlegendsieudzai01', this)"
+                  type="button"
+                >
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card"
+            data-recent-index="1"
+          >
+            <div class="card-sub">FILE SHARE · REGSYSTEM · LEGEND</div>
+            <div class="card-title">𝑹𝒆𝒈𝑺𝒚𝒔𝒕𝒆𝒎 乂 𝑳𝒆𝒈𝒆𝒏𝒅🧩</div>
+            <div class="card-tags">
+              <span class="tag"> RegSystem ⚙️ </span>
+              <span class="tag"> Legend 🧩 </span>
+              <span class="tag"> TikTok 🎵 </span>
+            </div>
+            <div class="recent-direct" id="regsystemUnlocked">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/lpr4x0kaso7mj3k/𝑹𝒆𝒈𝑺𝒚𝒔𝒕𝒆𝒎+乂+𝑳𝒆𝒈𝒆𝒏𝒅🧩.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+              <div class="key-badge">
+                <span>
+                  🔑 Pass:
+                  <b> criperlegendno1 </b>
+                </span>
+                <button
+                  class="copy-btn"
+                  onclick="copyKey('criperlegendno1', this)"
+                  type="button"
+                >
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card"
+            data-recent-index="2"
+          >
+            <div class="card-sub">FILE SHARE · AIM DARKER</div>
+            <div class="card-title">𝑨𝒊𝒎𝑫𝒂𝒓𝒌𝒆𝒓 乂 神王鬼🕷️</div>
+            <div class="card-tags">
+              <span class="tag"> AimDarker 🕷️ </span>
+              <span class="tag"> ZIP 📦 </span>
+              <span class="tag"> Direct ✅ </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/g0aefndmrdd7iss/𝑨𝒊𝒎𝑫𝒂𝒓𝒌𝒆𝒓+乂+神王鬼🕷️.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card"
+            data-recent-index="3"
+          >
+            <div class="card-sub">FILE SHARE · OB55</div>
+            <div class="card-title">DPI Trợ Năng OB55</div>
+            <div class="card-tags">
+              <span class="tag"> DPI 🎯 </span>
+              <span class="tag"> Trợ Năng ⚙️ </span>
+              <span class="tag"> OB55 🔥 </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/f9wzbbc9cymzcge/CRIPERLEGEND🧩.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card"
+            data-recent-index="4"
+          >
+            <div class="card-sub">FILE SHARE · AIM OPTIMAL</div>
+            <div class="card-title">𝑨𝒊𝒎𝑶𝒑𝒕𝒊𝒎𝒂𝒍 [ 固定頭部 ]🧩</div>
+            <div class="card-tags">
+              <span class="tag"> Bám Mũ 🎯 </span>
+              <span class="tag"> Nhạy Màn ⚡ </span>
+            </div>
+            <div class="recent-note">
+              <strong> ⚠️ Khởi Động Lại - Ngâm 10p. </strong>
+              <span> Cài File CRT Trước Nhé!!! </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/9wyn9mt1n4s6ty4/𝑨𝒊𝒎𝑶𝒑𝒕𝒊𝒎𝒂𝒍+[+固定頭部+]🧩+.voicecontrolcommands/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card file-hidden"
+            data-recent-index="5"
+          >
+            <div class="card-sub">FILE SHARE · LOCAL UTILITY</div>
+            <div class="card-title">𝑳𝒐𝒄𝒂𝒍𝑼𝒕𝒊𝒍𝒊𝒕𝒚🎯</div>
+            <div class="card-tags">
+              <span class="tag"> Nhẹ tâm 🎯 </span>
+              <span class="tag"> Fake Aimlock 🔒 </span>
+              <span class="tag"> Oneshot ⚡ </span>
+            </div>
+            <div class="recent-note">
+              <strong> ⚠️ Khởi Động Lại - Ngâm 10p. </strong>
+              <span> Cài File CRT Trước Nhé!!! </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/q68p6c7lph9jrny/𝑳𝒐𝒄𝒂𝒍𝑼𝒕𝒊𝒍𝒊𝒕𝒚🎯.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+              <div class="key-badge">
+                <span>
+                  🔑 Pass:
+                  <b> @criperlegend(tquang) </b>
+                </span>
+                <button
+                  class="copy-btn"
+                  onclick="copyKey('@criperlegend(tquang)', this)"
+                  type="button"
+                >
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card file-hidden"
+            data-recent-index="6"
+          >
+            <div class="card-sub">FILE SHARE · AIM SIGN SHARP</div>
+            <div class="card-title">𝑨𝒊𝒎𝑺𝒊𝒈𝒏メ𝑺𝒉𝒂𝒓𝒑✨</div>
+            <div class="card-tags">
+              <span class="tag"> AimSign 🎯 </span>
+              <span class="tag"> Sharp ✨ </span>
+              <span class="tag"> Direct ✅ </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/zcvc3269t5uhkpz/𝑨𝒊𝒎𝑺𝒊𝒈𝒏メ𝑺𝒉𝒂𝒓𝒑✨.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+              <div class="key-badge">
+                <span>
+                  🔑 Pass:
+                  <b> filebanhatlop </b>
+                </span>
+                <button
+                  class="copy-btn"
+                  onclick="copyKey('filebanhatlop', this)"
+                  type="button"
+                >
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card file-hidden"
+            data-recent-index="7"
+          >
+            <div class="card-sub">FILE SHARE · DPI CYFERIAL</div>
+            <div class="card-title">DPICyferial✨</div>
+            <div class="card-tags">
+              <span class="tag"> DPI ⚙️ </span>
+              <span class="tag"> Cyferial ✨ </span>
+              <span class="tag"> Direct ✅ </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/echflpf8i696ubu/DPICyferial✨.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+              <div class="key-badge">
+                <span>
+                  🔑 Pass:
+                  <b> tquangbaro </b>
+                </span>
+                <button
+                  class="copy-btn"
+                  onclick="copyKey('tquangbaro', this)"
+                  type="button"
+                >
+                  📋 Copy
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card file-hidden"
+            data-recent-index="8"
+          >
+            <div class="card-sub">FILE SHARE · LOCK INSTINCT</div>
+            <div class="card-title">LockInstinct🪽</div>
+            <div class="card-tags">
+              <span class="tag"> LockingShot 🎯 </span>
+              <span class="tag"> Lock Tâm Head 🪽 </span>
+              <span class="tag"> Tối ưu tối đa ⚙️ </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/udf9124q9fqrecl/𝙇𝙤𝙘𝙠𝙄𝙣𝙨𝙩𝙞𝙣𝙘𝙩🪽.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card file-hidden"
+            data-recent-index="9"
+          >
+            <div class="card-sub">FILE SHARE · REG GOVER VER 2</div>
+            <div class="card-title">RegGoverVer2</div>
+            <div class="card-tags">
+              <span class="tag"> Reg ⚙️ </span>
+              <span class="tag"> Ver 2 ✨ </span>
+              <span class="tag"> Direct ✅ </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="https://www.mediafire.com/file/b3s8y8gon6ixh7w/𝙍𝙚𝙜𝙂𝙤𝙫𝙚𝙧𝙑𝙚𝙧𝟐.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+            </div>
+          </div>
+          <div
+            class="card reveal vip-share-card recent-file-card file-hidden"
+            data-recent-index="10"
+          >
+            <div class="card-sub">FILE SHARE · REG OPTIMIZED</div>
+            <div class="card-title">Reg_Optimized⚙️</div>
+            <div class="card-tags">
+              <span class="tag"> Reg ⚙️ </span>
+              <span class="tag"> Optimized 🚀 </span>
+              <span class="tag"> Direct ✅ </span>
+            </div>
+            <div class="recent-direct">
+              <a
+                class="dl-btn"
+                href="http://www.mediafire.com/file/jvw60m21tome1m7/Reg_Optimized⚙️.zip/file"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <span class="lite-ico"> ⬇️ </span>
+                Tải file
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="recent-files-footer">
+          <div class="recent-count" id="recentFileCount">
+            Đang hiện 5/11 file gần nhất
+          </div>
+          <button
+            aria-expanded="false"
+            class="toggle-recent-btn"
+            id="toggleRecentFiles"
+            type="button"
+          >
+            Xem thêm
+            <span> ＋ </span>
+          </button>
+        </div>
+        <div class="tools reveal">
+          <a class="tool-btn" href="#" id="backTop">
+            <svg
+              fill="none"
+              height="13"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewbox="0 0 24 24"
+              width="13"
+            >
+              <path d="M12 19V5M5 12l7-7 7 7"></path>
+            </svg>
+            Đầu trang
+          </a>
+          <button class="tool-btn" onclick="location.reload()">
+            <svg
+              fill="none"
+              height="13"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewbox="0 0 24 24"
+              width="13"
+            >
+              <path d="M21 12a9 9 0 11-6.219-8.56"></path>
+            </svg>
+            Tải lại
+          </button>
+        </div>
+      </div>
+      <div class="page" id="page-zalo">
+        <div class="sec-head" style="margin-top: 8px">
+          Box Chat 𝐂𝐫𝐢𝐩𝐞𝐫𝐋𝐞𝐠𝐞𝐧𝐝🧩 💬
+        </div>
+        <div class="zalo-list">
+          <a
+            class="zalo-row reveal"
+            href="https://zalo.me/g/mutewvweflzc24ajneph"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <div class="zalo-ico" style="overflow: hidden; padding: 0">
+              <img
+                alt="Zalo"
+                onerror="
+                  this.parentElement.style.background =
+                    'linear-gradient(135deg,#0068ff,#00a8ff)';
+                  this.parentElement.innerHTML =
+                    '&lt;span style=font-size:1.4rem&gt;💬&lt;/span&gt;';
+                "
+                src="https://i.ibb.co/kVZ2pskY/H-nh-nh-PNG.png"
+                style="width: 100%; height: 100%; object-fit: cover"
+              />
+            </div>
+            <div class="zalo-info">
+              <div class="zalo-name">Box Zalo CriperLegend</div>
+              <div class="zalo-desc">Nhóm chia sẻ file · Hỗ trợ 24/7</div>
+            </div>
+            <svg
+              class="zalo-arrow"
+              fill="none"
+              height="16"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewbox="0 0 24 24"
+              width="16"
+            >
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="page" id="page-contact">
+        <div class="sec-head" style="margin-top: 8px">Liên Hệ Admin 👤</div>
+        <a
+          class="admin-row reveal"
+          href="https://zalo.me/84349164225"
+          target="_blank"
+        >
+          <div class="admin-avt">
+            <img
+              alt="Admin"
+              onerror="
+                this.src =
+                  'https://ui-avatars.com/api/?name=CL&amp;background=5b8fff&amp;color=fff&amp;size=100&amp;bold=true'
+              "
+              src="https://i.ibb.co/9z0xwGY/31-EF5887-FC2-E-469-C-8-E9-E-C3-EB9-A8-BCF26.png"
+            />
+          </div>
+          <div class="admin-info">
+            <div class="admin-name">TuQuang · CriperLegend 🧩</div>
+            <div class="admin-desc">Admin Zalo · Phản hồi 24/7</div>
+            <div class="admin-badge">Zalo Admin 🧩</div>
+          </div>
+          <svg
+            class="arrow-ico"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-width="2.5"
+            viewbox="0 0 24 24"
+            width="16"
+          >
+            <path d="M9 18l6-6-6-6"></path>
+          </svg>
+        </a>
+        <a
+          class="admin-row reveal"
+          href="https://www.facebook.com/share/1FvJkn9qDA/?mibextid=wwXIfr"
+          target="_blank"
+        >
+          <div class="admin-avt">
+            <img
+              alt="Admin"
+              onerror="
+                this.src =
+                  'https://ui-avatars.com/api/?name=CL&amp;background=5b8fff&amp;color=fff&amp;size=100&amp;bold=true'
+              "
+              src="https://i.ibb.co/9z0xwGY/31-EF5887-FC2-E-469-C-8-E9-E-C3-EB9-A8-BCF26.png"
+            />
+          </div>
+          <div class="admin-info">
+            <div class="admin-name">TuQuang · Cờ Ríp Pơ 🧩</div>
+            <div class="admin-desc">
+              Admin · Hỗ trợ FaceBook · Phản hồi 24/7
+            </div>
+            <div class="admin-badge">Facebook Admin 🧩</div>
+          </div>
+          <svg
+            class="arrow-ico"
+            fill="none"
+            height="16"
+            stroke="currentColor"
+            stroke-width="2.5"
+            viewbox="0 0 24 24"
+            width="16"
+          >
+            <path d="M9 18l6-6-6-6"></path>
+          </svg>
+        </a>
+        <div class="sec-divider reveal">Mạng Xã Hội</div>
+        <div class="contact-grid reveal">
+          <a
+            class="social-card tt-c"
+            href="https://www.tiktok.com/@criperlegendnew?_r=1&amp;_t=ZS-96AIxE2sW4f"
+            target="_blank"
+          >
+            <div
+              class="soc-ico"
+              style="
+                padding: 0;
+                overflow: hidden;
+                border-radius: 14px;
+                background: linear-gradient(135deg, #010101, #1a1a2e);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg fill="white" height="26" viewbox="0 0 24 24" width="26">
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"
+                ></path>
+              </svg>
+            </div>
+            <div class="soc-info">
+              <div class="soc-name">TikTok Kênh 1</div>
+              <div class="soc-desc">@criperlegendios2</div>
+            </div>
+            <svg
+              class="soc-arrow"
+              fill="none"
+              height="14"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewbox="0 0 24 24"
+              width="14"
+            >
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </a>
+          <a
+            class="social-card tt-c"
+            href="https://www.tiktok.com/@criperlegendios"
+            target="_blank"
+          >
+            <div
+              class="soc-ico"
+              style="
+                padding: 0;
+                overflow: hidden;
+                border-radius: 14px;
+                background: linear-gradient(135deg, #010101, #1a1a2e);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <svg fill="white" height="26" viewbox="0 0 24 24" width="26">
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"
+                ></path>
+              </svg>
+            </div>
+            <div class="soc-info">
+              <div class="soc-name">TikTok Kênh 2</div>
+              <div class="soc-desc">@criperlegendios</div>
+            </div>
+            <svg
+              class="soc-arrow"
+              fill="none"
+              height="14"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewbox="0 0 24 24"
+              width="14"
+            >
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="visitor-badge">
+      <div class="visitor-dot"></div>
+      <span> Hôm nay: </span>
+      <span class="visitor-num" id="visitorNum"> — </span>
+    </div>
+    <div class="mission-overlay" id="missionOverlay">
+      <div class="mission-sheet" id="missionSheet">
+        <div class="mission-handle"></div>
+        <div class="mission-header">
+          <div class="mission-brand">
+            <div class="mission-tt-logo">
+              <svg fill="white" height="22" viewbox="0 0 24 24" width="22">
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"
+                ></path>
+              </svg>
+            </div>
+            <div class="mission-title">Nhiệm Vụ TikTok</div>
+          </div>
+          <div class="mission-desc">
+            <strong>
+              ⚠️ Yêu Cầu Mở Link Ở Safari Hoặc Google Để Làm Xong Hiện Mật Khẩu.
+            </strong>
+          </div>
+        </div>
+        <div class="mission-table-wrap">
+          <table aria-label="Bảng nhiệm vụ TikTok" class="mission-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Nhiệm vụ</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="mission-footer">
+          <div class="mission-progress">
+            <div class="prog-bar-wrap">
+              <div class="prog-bar" id="progBar"></div>
+            </div>
+            <div class="prog-text" id="progText">0 / 6</div>
+          </div>
+          <button
+            class="mission-next-btn"
+            id="missionNextBtn"
+            onclick="missionNext()"
+          >
+            Tiếp → Mở TikTok
+          </button>
+          <button class="mission-close-btn" onclick="closeMissionSheet()">
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-hidden="true"
+      aria-modal="true"
+      class="intro-notice-overlay"
+      id="accessChoiceOverlay"
+      role="dialog"
+    >
+      <div class="intro-notice-card">
+        <div class="intro-notice-glow"></div>
+        <div class="intro-notice-icon">🔑</div>
+        <div class="intro-notice-title">Chọn Cách Lấy Mật Khẩu</div>
+        <div class="intro-notice-text">
+          Bạn có thể làm nhiệm vụ TikTok hoặc vào nhóm Zalo để lấy file.
+        </div>
+        <div class="access-choice-actions">
+          <button
+            class="intro-notice-btn"
+            onclick="return choose8KTikTok(event);"
+            type="button"
+          >
+            🎵 Làm Nhiệm Vụ TikTok
+          </button>
+          <button
+            class="intro-notice-btn choice-zalo"
+            onclick="return choose8KZalo(event);"
+            type="button"
+          >
+            💬 Vào Nhóm Zalo
+          </button>
+        </div>
+        <button
+          class="mission-close-btn"
+          onclick="return close8KChoice(event);"
+          type="button"
+        >
+          Đóng
+        </button>
+      </div>
+    </div>
+    <div class="intro-notice-overlay" id="zaloGateOverlay">
+      <div class="intro-notice-card">
+        <div class="intro-notice-glow"></div>
+        <div class="intro-notice-icon">💬</div>
+        <div class="intro-notice-title">Thông Báo Vào Nhóm</div>
+        <div class="intro-notice-text">
+          <b> Đọc Và Trả Lời Đúng Mới Duyệt </b>
+          <br />
+          Hãy đọc kỹ câu hỏi khi xin vào nhóm để được duyệt nhanh.
+        </div>
+        <button class="intro-notice-btn" onclick="confirmZaloGate()">
+          ĐÃ HIỂU · VÀO NHÓM
+        </button>
+        <button class="mission-close-btn" onclick="closeZaloGate()">Huỷ</button>
+      </div>
+    </div>
+    <div class="copy-toast" id="copyToast">✅ Đã sao chép!</div>
+    <script charset="UTF-8" defer src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,981 @@
+const html=document.documentElement;
+const saved=localStorage.getItem('cl-theme')||'dark';
+html.setAttribute('data-theme',saved);
+const themeToggle=document.getElementById('themeToggle');
+if(themeToggle){
+  const applyTheme=n=>{
+    html.setAttribute('data-theme',n);
+    try{localStorage.setItem('cl-theme',n)}catch(e){}
+    themeToggle.setAttribute('aria-checked',n==='light'?'true':'false');
+    const m=document.querySelector('meta[name="theme-color"]');
+    if(m)m.setAttribute('content',n==='dark'?'#05070d':'#eaf0fb');
+  };
+  themeToggle.setAttribute('role','switch');
+  applyTheme(saved);
+  themeToggle.addEventListener('click',()=>{
+    const next=html.getAttribute('data-theme')==='dark'?'light':'dark';
+    const calm=html.classList.contains('perf-lite')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+    if(document.startViewTransition&&!calm)document.startViewTransition(()=>applyTheme(next));
+    else applyTheme(next);
+  });
+}
+
+let obs;
+
+function switchPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  const page=document.getElementById('page-'+id);
+  if(page)page.classList.add('active');
+  if(btn)btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('#page-'+id+' .reveal:not(.visible)').forEach(el=>obs&&obs.observe(el));
+}
+
+document.addEventListener('pointerdown',function(e){
+  const el=e.target.closest('.dl-btn,.tool-btn,.zalo-row,.card,.nav-item,.social-card,.admin-row,.copy-btn');
+  if(!el)return;
+  const rect=el.getBoundingClientRect();
+  const r=document.createElement('span');
+  r.className='ripple';
+  r.style.left=(e.clientX-rect.left-4)+'px';
+  r.style.top=(e.clientY-rect.top-4)+'px';
+  el.appendChild(r);
+  setTimeout(()=>r.remove(),600);
+});
+
+function initReveal(){
+  if('IntersectionObserver' in window){
+    obs=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          obs.unobserve(e.target);
+        }
+      });
+    },{threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  }else{
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+  }
+}
+
+(function(){
+  const today=new Date().toLocaleDateString('vi-VN');
+  let d;
+  try{d=JSON.parse(localStorage.getItem('cl-v'))||{date:'',count:0};}
+  catch{d={date:'',count:0};}
+  if(d.date!==today)d={date:today,count:0};
+  d.count++;
+  try{localStorage.setItem('cl-v',JSON.stringify(d));}catch{}
+  const el=document.getElementById('visitorNum');
+  if(!el)return;
+  let s=0,target=d.count,step=Math.max(target/55,.05);
+  const t=setInterval(()=>{
+    s=Math.min(s+step,target);
+    el.textContent=Math.round(s).toLocaleString('vi-VN');
+    if(s>=target)clearInterval(t);
+  },16);
+})();
+
+function showToast(msg,type){
+  const t=document.getElementById('copyToast');
+  if(!t)return;
+  t.textContent=msg;
+  t.classList.toggle('info',type==='info');
+  t.classList.add('show');
+  clearTimeout(window.__tTimer);
+  window.__tTimer=setTimeout(()=>{t.classList.remove('show','info');},2200);
+}
+
+function copyKey(text,btn){
+  const done=()=>{
+    if(btn){
+      btn.classList.add('copied');
+      btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Đã copy';
+      setTimeout(()=>{
+        btn.classList.remove('copied');
+        btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy';
+      },1800);
+    }
+    showToast('✅ Đã sao chép: '+text);
+  };
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  else fallbackCopy(text,done);
+}
+
+function fallbackCopy(text,done){
+  const ta=document.createElement('textarea');
+  ta.value=text;
+  ta.style.cssText='position:fixed;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  done();
+}
+
+const protectedPassMap={
+  "reg-senter-criper": {
+    "pass": "regsenterbyCRIPER",
+    "file": "https://www.mediafire.com/file/7vo6fa8fijv88qq/𝐑𝐞𝐠𝐒𝐞𝐧𝐭𝐞𝐫🪽.zip/file",
+    "missions": [
+      {
+        "name": "🎵 Làm Nhiệm Vụ TikTok",
+        "desc": "Mở video TikTok và hoàn thành nhiệm vụ để nhận file",
+        "url": "https://vt.tiktok.com/ZS4RLDae8/",
+        "type": "like"
+      }
+    ]
+  },
+  "file-500k-9k-follow": {
+    "pass": "9000flsieubaaa",
+    "file": "https://www.mediafire.com/file/de9riu2veu3vi8g/500K+[9KFOLLOW]+.zip/file",
+    "missions": [
+      {
+        "name": "🎵 Làm Nhiệm Vụ TikTok",
+        "desc": "Mở video TikTok và hoàn thành nhiệm vụ để nhận file",
+        "url": "https://vt.tiktok.com/ZSXw9kJWR/",
+        "type": "like"
+      }
+    ]
+  },
+  "aim-goder-vip-share": {
+    "pass": "aimgoderVIP",
+    "file": "https://www.mediafire.com/file/go4liy2o9g3ciyx/𝙰𝚒𝚖𝙶𝚘𝚍𝚎𝚛👺.zip/file",
+    "missions": [
+      {
+        "name": "🎵 Làm Nhiệm Vụ TikTok",
+        "desc": "Mở video và hoàn thành nhiệm vụ để nhận file",
+        "url": "https://vt.tiktok.com/ZSXGFkceL/",
+        "type": "like"
+      }
+    ]
+  },
+  "aim-ghoster-fire-share": {
+    "pass": "5KFollow",
+    "file": "https://www.mediafire.com/file/cskj4r7a27msfjf/𝘼𝙞𝙢𝙂𝙝𝙤𝙨𝙩𝙚𝙧🔥.zip/file",
+    "missions": [
+      {
+        "name": "🎵 Làm Nhiệm Vụ TikTok",
+        "desc": "Mở video và hoàn thành nhiệm vụ để nhận file",
+        "url": "https://vt.tiktok.com/ZSX9xvswN/",
+        "type": "like"
+      }
+    ]
+  },
+  "share-8k-follower-dual-access": {
+    "pass": "8kflbavailon",
+    "file": "https://www.mediafire.com/file/1lfdbj9eusp561c/8K+Follower🔥.zip/file",
+    "missions": [
+      {
+        "name": "🎵 Nhiệm Vụ TikTok",
+        "desc": "Mở video và hoàn thành nhiệm vụ để nhận file",
+        "url": "https://vt.tiktok.com/ZSXuRcGca/",
+        "type": "like"
+      }
+    ]
+  },
+  "control-drager-apple-share": {
+    "pass": "dcmtiktoksvvailon",
+    "file": "https://www.mediafire.com/file/dj2cxw8olqys4wd/𝘾𝙤𝙣𝙩𝙧𝙤𝙡+𝘿𝙧𝙖𝙜𝙚𝙧🍎.zip/file",
+    "missions": [
+      {
+        "name": "🔄 Đăng Lại Video",
+        "desc": "Đăng lại video nhiệm vụ trên TikTok",
+        "url": "https://vt.tiktok.com/ZSXUQdsh4/",
+        "type": "share"
+      },
+      {
+        "name": "📽️ Xem Hết Video",
+        "desc": "Xem hết toàn bộ video nhiệm vụ",
+        "url": "https://vt.tiktok.com/ZSXUQdsh4/",
+        "type": "watch"
+      },
+      {
+        "name": "❤️ Tim Video",
+        "desc": "Bấm tim video nhiệm vụ",
+        "url": "https://vt.tiktok.com/ZSXUQdsh4/",
+        "type": "like"
+      },
+      {
+        "name": "📔 Yêu Thích",
+        "desc": "Thêm video vào mục yêu thích",
+        "url": "https://vt.tiktok.com/ZSXUQdsh4/",
+        "type": "fav"
+      },
+      {
+        "name": "↪️ Chia Sẻ 10 Người",
+        "desc": "Chia sẻ video cho đủ 10 người",
+        "url": "https://vt.tiktok.com/ZSXUQdsh4/",
+        "type": "share"
+      }
+    ]
+  },
+  "dau-cau-500k-double-mission": {
+    "pass": "dcmtiktoklon",
+    "file": "https://www.mediafire.com/file/59pf3c2z05gx75s/Dấu+Câu+500K👑.zip/file",
+    "requiredRounds": 2,
+    "missions": [
+      {
+        "name": "🔄 Đăng Lại Video",
+        "desc": "Đăng lại video nhiệm vụ trên TikTok",
+        "url": "https://vt.tiktok.com/ZSX2gsPcy/",
+        "type": "share"
+      },
+      {
+        "name": "📽️ Xem Hết Video",
+        "desc": "Xem hết toàn bộ video nhiệm vụ",
+        "url": "https://vt.tiktok.com/ZSX2gsPcy/",
+        "type": "watch"
+      },
+      {
+        "name": "❤️ Tim Video",
+        "desc": "Bấm tim video nhiệm vụ",
+        "url": "https://vt.tiktok.com/ZSX2gsPcy/",
+        "type": "like"
+      },
+      {
+        "name": "📔 Yêu Thích",
+        "desc": "Thêm video vào mục yêu thích",
+        "url": "https://vt.tiktok.com/ZSX2gsPcy/",
+        "type": "fav"
+      },
+      {
+        "name": "↪️ Chia Sẻ 10 Người",
+        "desc": "Chia sẻ video cho đủ 10 người",
+        "url": "https://vt.tiktok.com/ZSX2gsPcy/",
+        "type": "share"
+      }
+    ]
+  },
+  "super-aim-forest-500k": {
+    "pass": "billbycriperlegend500k",
+    "file": "https://www.mediafire.com/file/o3j1michq1zmlsp/𝙎𝙪𝙥𝙚𝙧+𝘼𝙞𝙢+𝙁𝙤𝙧𝙚𝙨𝙩👑++.zip/file",
+    "missions": [
+      {
+        "name": "Nhiệm Vụ TikTok",
+        "desc": "Làm nhiệm vụ để mở file và mật khẩu",
+        "url": "https://vt.tiktok.com/ZSCvtAa1N/",
+        "type": "like"
+      }
+    ]
+  },
+  "dpi-do-nhay-zalo0349164225": {
+    "pass": "zalo0349164225",
+    "file": "https://www.mediafire.com/file/870pkved8pmkwoi/DPI+++Độ+Nhạy.zip/file",
+    "missions": [
+      {
+        "name": "❤️ Tim Video",
+        "desc": "Bấm tim video nhiệm vụ",
+        "url": "https://vt.tiktok.com/ZSCbkGPWY/",
+        "type": "like"
+      },
+      {
+        "name": "🔄 Đăng Lại Video",
+        "desc": "Đăng lại video nhiệm vụ trên TikTok",
+        "url": "https://vt.tiktok.com/ZSCbkGPWY/",
+        "type": "share"
+      },
+      {
+        "name": "📽️ Xem Hết Video",
+        "desc": "Xem hết video nhiệm vụ",
+        "url": "https://vt.tiktok.com/ZSCbkGPWY/",
+        "type": "watch"
+      },
+      {
+        "name": "📔 Yêu Thích",
+        "desc": "Thêm video vào yêu thích",
+        "url": "https://vt.tiktok.com/ZSCbkGPWY/",
+        "type": "fav"
+      },
+      {
+        "name": "↪️ Share 5 Người",
+        "desc": "Chia sẻ video cho 5 người",
+        "url": "https://vt.tiktok.com/ZSCbkGPWY/",
+        "type": "share"
+      }
+    ]
+  },
+  "vanta-ios-4999999-share": {
+    "pass": "file5mbyvantashare",
+    "file": "https://www.mediafire.com/file/iey8h2var57h499/4.999.999💸+[+𝙑𝙖𝙣𝙩𝙖+𝙞𝙊𝙎🧃].zip/file",
+    "missions": [
+      {
+        "name": "Nhiệm Vụ TikTok",
+        "desc": "Làm nhiệm vụ để mở file và mật khẩu",
+        "url": "https://vt.tiktok.com/ZSCmALfv3/",
+        "type": "like"
+      }
+    ]
+  },
+  "cach-cai-va-file-ob54": {
+    "pass": "filenewob54",
+    "file": "https://www.mediafire.com/file/08fwv46u7e0fykl/Cách+Cài+Và+File.zip/file",
+    "missions": [
+      {
+        "name": "Nhiệm Vụ TikTok",
+        "desc": "Làm nhiệm vụ để mở file và mật khẩu",
+        "url": "https://vt.tiktok.com/ZSCU8QphH/",
+        "type": "like"
+      }
+    ]
+  },
+  "superaimdrex-vip-new": {
+    "pass": "superaimdrexvip",
+    "file": "https://www.mediafire.com/file/d52r2hl2459k1p1/𝙎𝙪𝙥𝙚𝙧𝘼𝙞𝙢𝘿𝙧𝙚𝙭•fix.zip/file",
+    "missions": [
+      {
+        "name": "Nhiệm Vụ TikTok",
+        "desc": "Làm nhiệm vụ để mở file và mật khẩu",
+        "url": "https://vt.tiktok.com/ZSC1yxgNm/",
+        "type": "like"
+      }
+    ]
+  },
+  "super-dpirock": {
+    "pass": "filebavklbycriperlegend",
+    "file": "https://www.mediafire.com/file/5bq48hxx74mjysx/𝙎𝙐𝙋𝙀𝙍+𝘿𝙋𝙄𝙍𝙊𝘾𝙆.zip/file",
+    "missions": [
+      {
+        "name": "Nhiệm Vụ TikTok",
+        "desc": "Làm nhiệm vụ để mở file và mật khẩu",
+        "url": "https://vt.tiktok.com/ZSQ7Yso6v/",
+        "type": "like"
+      }
+    ]
+  },
+  "dpizger-flower-6k": {
+    "pass": "6kfollower",
+    "file": "https://www.mediafire.com/file/lhvzv7p44dgeva2/𝘿𝙋𝙄𝙕𝙂𝙀𝙍+💐.zip/file",
+    "missions": [
+      {
+        "name": "🔄 Đăng Lại Video",
+        "desc": "Đăng lại video nhiệm vụ trên TikTok",
+        "url": "https://vt.tiktok.com/ZSQ4uvSLU/",
+        "type": "share"
+      },
+      {
+        "name": "📽️ Xem Hết Video",
+        "desc": "Xem hết video nhiệm vụ",
+        "url": "https://vt.tiktok.com/ZSQ4uvSLU/",
+        "type": "watch"
+      },
+      {
+        "name": "❤️ Tim Video",
+        "desc": "Bấm tim video nhiệm vụ",
+        "url": "https://vt.tiktok.com/ZSQ4uvSLU/",
+        "type": "like"
+      },
+      {
+        "name": "💬 Bình Luận",
+        "desc": "Bình luận vào video nhiệm vụ",
+        "url": "https://vt.tiktok.com/ZSQ4uvSLU/",
+        "type": "comment"
+      },
+      {
+        "name": "📔 Yêu Thích",
+        "desc": "Thêm video vào yêu thích",
+        "url": "https://vt.tiktok.com/ZSQ4uvSLU/",
+        "type": "fav"
+      },
+      {
+        "name": "↪️ Chia Sẻ 5 Người",
+        "desc": "Chia sẻ video cho 5 người",
+        "url": "https://vt.tiktok.com/ZSQ4uvSLU/",
+        "type": "share"
+      }
+    ]
+  },
+  "dpiscore-vip": {
+    "pass": "dpicorevipvailon",
+    "file": "https://www.mediafire.com/file/mfwykghldvgc2fg/𝘿𝙋𝙄𝙎𝘾𝙊𝙍𝙀.zip/file",
+    "missions": [
+      {
+        "name": "Nhiệm Vụ TikTok",
+        "desc": "Làm nhiệm vụ để mở file và mật khẩu",
+        "url": "https://vt.tiktok.com/ZSQ5CNUfK/",
+        "type": "like"
+      }
+    ]
+  },
+  "menu-scriptable-js": {
+    "pass": "00",
+    "file": "https://www.mediafire.com/file/uqk0gi8j55lqpb5/MENU+SCRIPTABLE.js/file",
+    "missions": [
+      {
+        "name": "Nhiệm Vụ TikTok",
+        "desc": "Làm nhiệm vụ để mở file và mật khẩu",
+        "url": "https://vt.tiktok.com/ZSQYvbfCA/",
+        "type": "like"
+      }
+    ]
+  },
+  "dpiroget-juice": {
+    "pass": "bamaylavuaaaa",
+    "file": "https://www.mediafire.com/file/e7sphavrv33j5g8/𝘿𝙋𝙄𝙍𝙊𝙂𝙀𝙏🧃+.zip/file",
+    "missions": [
+      {
+        "name": "Nhiệm Vụ TikTok",
+        "desc": "Làm nhiệm vụ để mở file và mật khẩu",
+        "url": "https://vt.tiktok.com/ZSxo9Dvrx/",
+        "type": "like"
+      }
+    ]
+  },
+  "dpismooth-pro-spider": {
+    "pass": "dpismoothprovipppvaicalon",
+    "file": "https://www.mediafire.com/file/r0oe6tpfq5vty33/𝐷𝑃𝐼𝑀𝑂𝑂𝑇𝐻+𝑃𝑅𝑂🕸️(1).zip/file",
+    "missions": [
+      {
+        "name": "Tim Video 1",
+        "desc": "Mở TikTok và tim video 1",
+        "url": "https://vt.tiktok.com/ZSxbEMXEN/",
+        "type": "like"
+      },
+      {
+        "name": "Tim Video 2",
+        "desc": "Mở TikTok và tim video 2",
+        "url": "https://vt.tiktok.com/ZSxbEM2B5/",
+        "type": "like"
+      }
+    ]
+  },
+  "dpismooth-daucau-ios-500k": {
+    "pass": "daucauios500k",
+    "file": "https://www.mediafire.com/file/22nrbcx7cse42p3/𝘿𝙋𝙄𝙎𝙈𝙊𝙊𝙏𝙃🎶[DẤU+CÂU+iOS].zip/file",
+    "missions": [
+      {
+        "name": "Nhiệm Vụ TikTok",
+        "desc": "Làm nhiệm vụ để mở mật khẩu",
+        "url": "https://vt.tiktok.com/ZSxvsoWrg/",
+        "type": "like"
+      }
+    ]
+  },
+  "dpismooth-lenh-ios-500k": {
+    "pass": "lenhiosconfig1",
+    "file": "https://www.mediafire.com/file/qylm2l6l4k57kce/𝘿𝙋𝙄𝙎𝙈𝙊𝙊𝙏𝙃🎶[LỆNH+iOS].zip/file",
+    "missions": [
+      {
+        "name": "Nhiệm Vụ TikTok",
+        "desc": "Làm nhiệm vụ để mở mật khẩu",
+        "url": "https://vt.tiktok.com/ZSxvsoWrg/",
+        "type": "like"
+      }
+    ]
+  },
+  "share-tiktok-2": {
+    "pass": "dpismoothv2",
+    "file": "https://www.mediafire.com/file/cm74pbwrurijphh/𝘿𝙋𝙄𝙎𝙈𝙊𝙊𝙏𝙃𝙑2🎶.zip/file",
+    "missions": [
+      {
+        "name": "Nhiệm Vụ TikTok",
+        "desc": "Làm nhiệm vụ để mở mật khẩu",
+        "url": "https://vt.tiktok.com/ZSxvsoWrg/",
+        "type": "like"
+      }
+    ]
+  },
+  "dpi-smooth": {
+    "pass": "criperlegendnew",
+    "file": "https://www.mediafire.com/file/m120iaolqjqmy8i/%25F0%259D%2598%25BF%25F0%259D%2599%258B%25F0%259D%2599%2584%25F0%259D%25999%258E%25F0%259D%2599%2588%25F0%259D%2599%258A%25F0%259D%2599%258A%25F0%259D%25999%258F%25F0%259D%25999%2583%25F0%259F%258E%25B6.zip/file",
+    "missions": [
+      {
+        "name": "Nhiệm Vụ TikTok",
+        "desc": "Làm nhiệm vụ để mở mật khẩu",
+        "url": "https://vt.tiktok.com/ZSxvsoWrg/",
+        "type": "like"
+      }
+    ]
+  }
+};
+
+const PENDING_KEY='pending-protected-pass';
+const unlockKey=id=>'unlocked-protected-pass-'+id;
+const roundKey=id=>'mission-round-'+id;
+function getMissionRound(id){return Number(sessionStorage.getItem(roundKey(id))||0);}
+function setMissionRound(id,n){sessionStorage.setItem(roundKey(id),String(n));}
+
+let missionTargetId=null;
+
+function getMissions(id){
+  const item=protectedPassMap[id]||{};
+  if(item.missions&&item.missions.length)return item.missions;
+  return [{name:'Nhiệm Vụ TikTok',desc:'Làm nhiệm vụ để mở file và mật khẩu',url:'https://www.tiktok.com/',type:'like'}];
+}
+
+function unlockProtectedPass(id){
+  document.querySelectorAll('[data-protected-lock="'+id+'"]').forEach(el=>el.classList.add('hide'));
+  document.querySelectorAll('[data-protected-pass="'+id+'"]').forEach(el=>el.classList.add('show'));
+}
+
+function readPendingMission(){
+  try{return JSON.parse(sessionStorage.getItem(PENDING_KEY)||'null');}
+  catch{return null;}
+}
+
+function savePendingMission(data){
+  sessionStorage.setItem(PENDING_KEY,JSON.stringify(data));
+}
+
+function isUnlocked(id){
+  return sessionStorage.getItem(unlockKey(id))==='1';
+}
+
+function getDoneCount(id){
+  if(isUnlocked(id))return getMissions(id).length;
+  const p=readPendingMission();
+  if(!p||p.id!==id)return 0;
+  if(p.state==='returned')return Math.min(p.step+1,getMissions(id).length);
+  return Math.min(p.step,getMissions(id).length);
+}
+
+function getMissionState(id){
+  if(isUnlocked(id))return 'done';
+  const p=readPendingMission();
+  if(p&&p.id===id&&p.state==='returned')return 'returned';
+  if(p&&p.id===id&&p.state==='opened')return 'pending';
+  return 'idle';
+}
+
+function taskIcon(type){
+  if(type==='share')return '<svg viewBox="0 0 24 24" stroke="currentColor"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7"/><path d="M12 16V4M7 9l5-5 5 5"/></svg>';
+  if(type==='watch')return '<svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z" fill="currentColor" stroke="none"/></svg>';
+  if(type==='comment')return '<svg viewBox="0 0 24 24" stroke="currentColor"><path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4z"/><path d="M8 10h8M8 14h5"/></svg>';
+  if(type==='fav')return '<svg viewBox="0 0 24 24" stroke="currentColor" fill="currentColor"><path d="M12 2l3.1 6.3 7 .9-5.1 4.9 1.2 6.9L12 17.8 5.8 21 7 14.1 1.9 9.2l7-.9L12 2z"/></svg>';
+  return '<svg viewBox="0 0 24 24" stroke="currentColor" fill="currentColor"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>';
+}
+
+function renderMissionRows(id){
+  const tbody=document.querySelector('.mission-table tbody');
+  if(!tbody)return;
+  const missions=getMissions(id);
+  const doneCount=getDoneCount(id);
+  const state=getMissionState(id);
+  const p=readPendingMission();
+  tbody.innerHTML=missions.map((m,i)=>{
+    let cls='',status='Chờ làm';
+    if(i<doneCount){cls='done';status='Đã xong';}
+    else if(p&&p.id===id&&p.step===i&&p.state==='opened'){cls='pending';status='Đang làm';}
+    return `<tr class="mission-row ${cls}" data-task="${m.type||'like'}">
+      <td><div class="task-ico ${m.type||'like'}">${taskIcon(m.type||'like')}</div></td>
+      <td><div class="task-name">${m.name}</div><div class="task-desc">${m.desc||''}</div></td>
+      <td><span class="task-status">${status}</span></td>
+    </tr>`;
+  }).join('');
+  const bar=document.getElementById('progBar');
+  const text=document.getElementById('progText');
+  const total=missions.length;
+  if(bar)bar.style.width=(doneCount/total*100)+'%';
+  if(text){
+    const required=Math.max(1,Number((protectedPassMap[id]||{}).requiredRounds||1));
+    const round=Math.min(getMissionRound(id)+1,required);
+    text.textContent=doneCount+' / '+total+(required>1?' · Lần '+round+'/'+required:'');
+  }
+  const btn=document.getElementById('missionNextBtn');
+  if(btn){
+    if(state==='done')btn.textContent='Đã mở file / mật khẩu';
+    else if(state==='returned'&&doneCount>=total)btn.textContent='Tiếp → Hiện file + mật khẩu';
+    else if(state==='returned')btn.textContent='Tiếp → Mở video '+(doneCount+1);
+    else if(state==='pending')btn.textContent='Đang chờ quay lại web...';
+    else btn.textContent='Tiếp → Mở video 1';
+  }
+  const desc=document.querySelector('.mission-desc strong');
+  if(desc){
+    const required=Math.max(1,Number((protectedPassMap[id]||{}).requiredRounds||1));
+    const round=Math.min(getMissionRound(id)+1,required);
+    desc.innerHTML= total>1
+      ? '⚠️ Làm lần lượt đủ '+total+' nhiệm vụ'+(required>1?' · Lần '+round+'/'+required:'')+'. Quay lại web sau mỗi bước rồi bấm Tiếp.'
+      : '⚠️ Yêu cầu mở link ở Safari hoặc Google để làm xong hiện mật khẩu.';
+  }
+}
+
+function openMissionSheet(id,btn){
+  missionTargetId=id;
+  if(btn&&btn.dataset&&btn.dataset.tiktokLink&&!protectedPassMap[id]?.missions){
+    protectedPassMap[id]={pass:'',missions:[{name:'Nhiệm Vụ TikTok',desc:'Làm nhiệm vụ để mở mật khẩu',url:btn.dataset.tiktokLink,type:'like'}]};
+  }
+  renderMissionRows(id);
+  const overlay=document.getElementById('missionOverlay');
+  overlay&&overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeMissionSheet(){
+  const overlay=document.getElementById('missionOverlay');
+  overlay&&overlay.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function markMissionComplete(id){
+  sessionStorage.removeItem(PENDING_KEY);
+  const item=protectedPassMap[id]||{};
+  const required=Math.max(1,Number(item.requiredRounds||1));
+  const completed=getMissionRound(id)+1;
+  if(completed<required){
+    setMissionRound(id,completed);
+    renderMissionRows(id);
+    closeMissionSheet();
+    showToast('⚠️ Chưa hoàn thành nhiệm vụ. Hãy làm lại lần 2!','info');
+    return;
+  }
+  sessionStorage.removeItem(roundKey(id));
+  sessionStorage.setItem(unlockKey(id),'1');
+  unlockProtectedPass(id);
+  renderMissionRows(id);
+  closeMissionSheet();
+  showToast('✅ Đã mở file và mật khẩu!','info');
+}
+
+function markMissionLeft(){
+  const pending=readPendingMission();
+  if(pending&&pending.state==='opened'){
+    pending.left=1;
+    savePendingMission(pending);
+  }
+}
+
+function checkProtectedReturn(){
+  const pending=readPendingMission();
+  if(pending&&pending.id&&protectedPassMap[pending.id]&&pending.state==='opened'&&pending.left===1){
+    pending.state='returned';
+    savePendingMission(pending);
+    missionTargetId=pending.id;
+    openMissionSheet(pending.id,null);
+    showToast('✅ Đã quay lại web. Bấm Tiếp để làm bước kế tiếp!','info');
+  }
+  Object.keys(protectedPassMap).forEach(k=>{if(isUnlocked(k))unlockProtectedPass(k);});
+}
+
+function missionNext(){
+  const id=missionTargetId;
+  const item=protectedPassMap[id];
+  if(!item)return;
+  const missions=getMissions(id);
+  const pending=readPendingMission();
+  if(isUnlocked(id)){
+    markMissionComplete(id);
+    return;
+  }
+  if(pending&&pending.id===id&&pending.state==='returned'){
+    const nextStep=pending.step+1;
+    if(nextStep>=missions.length){
+      markMissionComplete(id);
+      return;
+    }
+    openMissionLink(id,nextStep);
+    return;
+  }
+  openMissionLink(id,0);
+}
+
+function openMissionLink(id,step){
+  const missions=getMissions(id);
+  const task=missions[step];
+  if(!task||!task.url)return;
+  renderMissionRows(id);
+  savePendingMission({id:id,step:step,state:'opened',left:0,openedAt:Date.now()});
+  setTimeout(()=>{window.location.href=task.url;},120);
+}
+
+window.addEventListener('pagehide',markMissionLeft);
+window.addEventListener('blur',markMissionLeft);
+window.addEventListener('pageshow',checkProtectedReturn);
+window.addEventListener('focus',checkProtectedReturn);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)markMissionLeft();else checkProtectedReturn();});
+setTimeout(checkProtectedReturn,400);
+
+const missionOverlay=document.getElementById('missionOverlay');
+if(missionOverlay)missionOverlay.addEventListener('click',function(e){if(e.target===this)closeMissionSheet();});
+
+const backTop=document.getElementById('backTop');
+if(backTop)backTop.addEventListener('click',e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});
+
+window.open8KChoice=function(e){
+  if(e){e.preventDefault();e.stopPropagation();}
+  const overlay=document.getElementById('accessChoiceOverlay');
+  if(!overlay)return false;
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden','false');
+  document.body.classList.add('notice-open');
+  return false;
+};
+
+window.close8KChoice=function(e){
+  if(e){e.preventDefault();e.stopPropagation();}
+  const overlay=document.getElementById('accessChoiceOverlay');
+  if(overlay){
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden','true');
+  }
+  document.body.classList.remove('notice-open');
+  return false;
+};
+
+window.choose8KTikTok=function(e){
+  if(e){e.preventDefault();e.stopPropagation();}
+  window.close8KChoice();
+  setTimeout(function(){
+    openMissionSheet('share-8k-follower-dual-access',document.getElementById('get8KPasswordBtn'));
+  },160);
+  return false;
+};
+
+window.choose8KZalo=function(e){
+  if(e){e.preventDefault();e.stopPropagation();}
+  window.close8KChoice();
+  setTimeout(function(){
+    openZaloGate(null,'https://zalo.me/g/mutewvweflzc24ajneph');
+  },160);
+  return false;
+};
+let pendingZaloUrl='https://zalo.me/g/mutewvweflzc24ajneph';
+function openZaloGate(e,url){
+  if(e)e.preventDefault();
+  pendingZaloUrl=url||'https://zalo.me/g/mutewvweflzc24ajneph';
+  const overlay=document.getElementById('zaloGateOverlay');
+  if(overlay)overlay.classList.add('open');
+  document.body.classList.add('notice-open');
+}
+function closeZaloGate(){
+  const overlay=document.getElementById('zaloGateOverlay');
+  if(overlay)overlay.classList.remove('open');
+  document.body.classList.remove('notice-open');
+}
+function confirmZaloGate(){
+  const url=pendingZaloUrl||'https://zalo.me/g/mutewvweflzc24ajneph';
+  closeZaloGate();
+  window.location.href=url;
+}
+
+let introNoticeLocked=true;
+function closeIntroNotice(){
+  if(introNoticeLocked)return;
+  const overlay=document.getElementById('introNoticeOverlay');
+  if(overlay)overlay.classList.remove('open');
+  document.body.classList.remove('notice-open');
+}
+function startIntroNoticeCountdown(){
+  const btn=document.getElementById('introNoticeBtn');
+  if(!btn)return;
+  let left=5;
+  btn.disabled=true;
+  btn.textContent='Vui Lòng Đọc ('+left+'s)';
+  const timer=setInterval(()=>{
+    left--;
+    if(left<=0){
+      clearInterval(timer);
+      introNoticeLocked=false;
+      btn.disabled=false;
+      btn.textContent='Xác Nhận Đã Đọc';
+    }else{
+      btn.textContent='Vui Lòng Đọc ('+left+'s)';
+    }
+  },1000);
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  const button=document.getElementById('get8KPasswordBtn');
+  if(button&&!button.dataset.choiceReady){
+    button.dataset.choiceReady='1';
+    button.addEventListener('click',window.open8KChoice);
+  }
+  const choiceOverlay=document.getElementById('accessChoiceOverlay');
+  if(choiceOverlay&&!choiceOverlay.dataset.choiceReady){
+    choiceOverlay.dataset.choiceReady='1';
+    choiceOverlay.addEventListener('click',function(e){
+      if(e.target===choiceOverlay)window.close8KChoice(e);
+    });
+  }
+});
+
+document.addEventListener('DOMContentLoaded',()=>{
+  initReveal();
+  const overlay=document.getElementById('introNoticeOverlay');
+  if(overlay){
+    overlay.classList.add('open');
+    document.body.classList.add('notice-open');
+    startIntroNoticeCountdown();
+  }
+  checkProtectedReturn();
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeIntroNotice();close8KChoice();closeZaloGate();closeMissionSheet();}
+});
+
+/* ===== Recent files: show first 5 / show more ===== */
+(function(){
+  const btn=document.getElementById('toggleRecentFiles');
+  const count=document.getElementById('recentFileCount');
+  const cards=[...document.querySelectorAll('#recentFilesWrap .recent-file-card')];
+  if(!btn||!cards.length)return;
+  let expanded=false;
+  const render=()=>{
+    cards.forEach((card,i)=>card.classList.toggle('file-hidden',!expanded&&i>=5));
+    btn.setAttribute('aria-expanded',expanded?'true':'false');
+    btn.innerHTML=expanded?'Thu gọn <span>−</span>':'Xem thêm <span>＋</span>';
+    if(count)count.textContent=expanded?`Đang hiện ${cards.length}/${cards.length} file gần nhất`:`Đang hiện ${Math.min(5,cards.length)}/${cards.length} file gần nhất`;
+  };
+  btn.addEventListener('click',()=>{expanded=!expanded;render();if(!expanded)document.querySelector('#page-file .sec-head')?.scrollIntoView({behavior:'smooth',block:'start'});});
+  render();
+})();
+
+
+/* =========================================================
+   UI MOTION UPGRADE · page swipe, smooth reveals, micro UX
+   ========================================================= */
+(function(){
+  const pageOrder=['file','zalo','contact'];
+  let currentIndex=Math.max(0,pageOrder.findIndex(id=>document.getElementById('page-'+id)?.classList.contains('active')));
+  let touchX=0,touchY=0,touchTime=0;
+
+  function navButtonFor(id){return document.querySelector('.nav-item[data-page="'+id+'"]');}
+  function animatePage(id,dir){
+    const page=document.getElementById('page-'+id);
+    if(!page)return;
+    page.classList.remove('page-enter-left','page-enter-right','page-enter-fade');
+    void page.offsetWidth;
+    page.classList.add(dir>0?'page-enter-right':dir<0?'page-enter-left':'page-enter-fade');
+    setTimeout(()=>page.classList.remove('page-enter-left','page-enter-right','page-enter-fade'),520);
+  }
+
+  const originalSwitch=window.switchPage;
+  window.switchPage=function(id,btn){
+    const nextIndex=pageOrder.indexOf(id);
+    const dir=nextIndex<0?0:Math.sign(nextIndex-currentIndex);
+    if(typeof originalSwitch==='function')originalSwitch(id,btn||navButtonFor(id));
+    animatePage(id,dir);
+    if(nextIndex>=0)currentIndex=nextIndex;
+  };
+
+  const wrap=document.querySelector('.wrap');
+  if(wrap){
+    wrap.addEventListener('touchstart',e=>{
+      if(e.touches.length!==1)return;
+      touchX=e.touches[0].clientX; touchY=e.touches[0].clientY; touchTime=Date.now();
+    },{passive:true});
+    wrap.addEventListener('touchend',e=>{
+      const t=e.changedTouches&&e.changedTouches[0];
+      if(!t)return;
+      const dx=t.clientX-touchX,dy=t.clientY-touchY,dt=Date.now()-touchTime;
+      if(dt>650||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.25)return;
+      const target=e.target;
+      if(target&&target.closest&&target.closest('input,textarea,select,.mission-sheet'))return;
+      const next=dx<0?Math.min(pageOrder.length-1,currentIndex+1):Math.max(0,currentIndex-1);
+      if(next===currentIndex)return;
+      const id=pageOrder[next];
+      window.switchPage(id,navButtonFor(id));
+    },{passive:true});
+  }
+
+  // Show a subtle one-time swipe hint on touch devices.
+  if('ontouchstart' in window && !sessionStorage.getItem('cl-swipe-hint')){
+    const hint=document.createElement('div');
+    hint.className='swipe-hint';
+    hint.textContent='↔ Vuốt ngang để đổi mục';
+    document.body.appendChild(hint);
+    setTimeout(()=>hint.classList.add('show'),1200);
+    setTimeout(()=>hint.classList.remove('show'),3900);
+    setTimeout(()=>hint.remove(),4300);
+    sessionStorage.setItem('cl-swipe-hint','1');
+  }
+
+  // Stagger reveal for cards currently in view.
+  const cards=[...document.querySelectorAll('.recent-file-card,.zalo-row,.admin-row,.social-card')];
+  cards.forEach((el,i)=>el.style.transitionDelay=Math.min(i%6,5)*45+'ms');
+
+  // Press feedback via pointer coordinates without heavy listeners per element.
+  document.addEventListener('pointermove',e=>{
+    const card=e.target.closest?.('.card');
+    if(!card||window.matchMedia('(hover:none)').matches)return;
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--px',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
+    card.style.setProperty('--py',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
+  },{passive:true});
+})();
+
+/* Upgrade the existing recent-files button with animated unhide. */
+(function(){
+  const btn=document.getElementById('toggleRecentFiles');
+  const cards=[...document.querySelectorAll('#recentFilesWrap .recent-file-card')];
+  if(!btn||cards.length<=5)return;
+  btn.addEventListener('click',()=>{
+    requestAnimationFrame(()=>{
+      if(btn.getAttribute('aria-expanded')!=='true')return;
+      cards.slice(5).forEach((card,i)=>{
+        if(!card.classList.contains('file-hidden')){
+          card.classList.remove('is-unhiding');
+          void card.offsetWidth;
+          card.style.animationDelay=(i*45)+'ms';
+          card.classList.add('is-unhiding');
+          setTimeout(()=>{card.classList.remove('is-unhiding');card.style.animationDelay='';},650+i*45);
+        }
+      });
+    });
+  });
+})();
+
+/* ===== AimCatalyst TikTok Gate (CriperRegVoiceOver - 1 link) ===== */
+const AIMCATALYST_TIKTOK_LIST=['https://vt.tiktok.com/ZSsMjnFek/'];
+const AIMCATALYST_PENDING='cl-regvoice-pending';
+const AIMCATALYST_UNLOCK='cl-regvoice-unlocked';
+function renderAimCatalystGate(){
+  const unlocked=sessionStorage.getItem(AIMCATALYST_UNLOCK)==='1';
+  const gate=document.getElementById('aimCatalystGate');
+  const file=document.getElementById('aimCatalystUnlocked');
+  if(gate) gate.style.display=unlocked?'none':'flex';
+  if(file) file.hidden=!unlocked;
+}
+function openAimCatalystTask(){
+  sessionStorage.setItem(AIMCATALYST_PENDING,'1');
+  const pick=AIMCATALYST_TIKTOK_LIST[Math.floor(Math.random()*AIMCATALYST_TIKTOK_LIST.length)];
+  window.location.href=pick;
+}
+function unlockAimCatalystAfterReturn(){
+  if(sessionStorage.getItem(AIMCATALYST_PENDING)==='1'){
+    sessionStorage.removeItem(AIMCATALYST_PENDING);
+    sessionStorage.setItem(AIMCATALYST_UNLOCK,'1');
+    renderAimCatalystGate();
+    if(typeof showToast==='function'){try{showToast('✅ Đã mở file và mật khẩu!','info')}catch(e){}}
+  }
+}
+window.addEventListener('pageshow',unlockAimCatalystAfterReturn);
+window.addEventListener('focus',unlockAimCatalystAfterReturn);
+document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
+
+/* ===== V4: thanh tiến trình cuộn + hạt sáng nổi ===== */
+(function(){
+  const root=document.documentElement;
+  const bar=document.createElement('div');
+  bar.className='scroll-progress';
+  document.body.appendChild(bar);
+  let tick=false;
+  function upd(){
+    const h=root.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,scrollY/h)):0).toFixed(4)+')';
+    root.classList.toggle('scrolled',scrollY>6);
+    tick=false;
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+  addEventListener('resize',upd,{passive:true});
+  upd();
+
+  const calm=root.classList.contains('perf-lite')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const layer=document.querySelector('.bg-layer');
+  if(calm||!layer)return;
+  const box=document.createElement('div');
+  box.className='fx-particles';
+  box.setAttribute('aria-hidden','true');
+  const n=(navigator.deviceMemory||4)>=6?16:10;
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span');
+    const sz=(2+Math.random()*3.5).toFixed(1);
+    s.className='p'+(i%3);
+    s.style.cssText='left:'+(Math.random()*100).toFixed(1)+'%;width:'+sz+'px;height:'+sz+'px;--dx:'+Math.round((Math.random()-.5)*90)+'px;animation-duration:'+(16+Math.random()*18).toFixed(1)+'s;animation-delay:-'+(Math.random()*30).toFixed(1)+'s';
+    box.appendChild(s);
+  }
+  layer.appendChild(box);
+})();
+
