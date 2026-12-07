@@ -897,128 +897,91 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
 })();
 
 
-/* Scroll-linked artwork and native horizontal showcase. */
-document.querySelectorAll('.cl-showcase-track').forEach(track => {
-  const stage = track.closest('#clIconShowcase, #clFileShowcase');
-  const files = stage?.id === 'clFileShowcase';
-  const pin = stage?.querySelector('.cl-scroll-pin');
-  const hero = stage && !files ? document.querySelector('.wrap > .hero') : null;
-  const art = hero?.querySelector('.avatar');
-  const slides = Array.from(track.querySelectorAll('.cl-slide'));
-  const vertical = () => stage?.classList.contains('cl-vertical');
-  let travel = 0, stickyTop = 0, maxLeft = 0;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const calm = () => reduce.matches || document.documentElement.classList.contains('perf-lite');
-  const clamp = (value, max = 1) => Math.max(0, Math.min(max, value));
-  let frame = 0, selected = 0, drag = null, desired = null;
-  function draw() {
-    frame = 0;
-    if (art) {
-      const rect = hero.getBoundingClientRect();
-      const progress = clamp(-rect.top / Math.max(1, rect.height * .82));
-      art.style.setProperty('--cl-art-zoom', (1 + progress * (innerWidth < 640 ? .12 : .19)).toFixed(3));
+
+/* One native vertical scroll moves each scene. No wheel interception or drag. */
+(() => {
+  const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const story=document.querySelector('.cl-story'), scene=story?.querySelector('.cl-story-panel');
+  const rails=[...document.querySelectorAll('.cl-showcase-track')].map(track=>{
+    const stage=track.closest('.cl-showcase'), pin=stage.querySelector('.cl-scroll-pin');
+    return {track,stage,pin,slides:[...track.querySelectorAll('.cl-slide')],kind:stage.id,active:false};
+  });
+  let frame=0, storyRun=0, storyTop=0, storyOn=false;
+  const clamp=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n));
+  function draw(){
+    frame=0;
+    if(storyOn){
+      const p=clamp((storyTop-story.getBoundingClientRect().top)/storyRun);
+      story.dataset.scene=String(p<.06?0:p<.25?1:p<.47?2:3);
+      story.style.setProperty('--story-scale',(1-.055*clamp((p-.73)/.27)).toFixed(3));
+      story.style.setProperty('--story-opacity',(1-.47*clamp((p-.79)/.21)).toFixed(3));
+      story.style.setProperty('--story-art',(.88+.22*Math.sin(Math.PI*p)).toFixed(3));
+      story.style.setProperty('--story-rise',(12-26*p).toFixed(1)+'px');
     }
-    if (vertical()) {
-      const progress = clamp((stickyTop - stage.getBoundingClientRect().top) / Math.max(1, travel));
-      const left = progress * maxLeft;
-      if (Math.abs(track.scrollLeft - left) > .75) track.scrollLeft = left;
-    }
-    const box = track.getBoundingClientRect();
-    const middle = box.left + box.width / 2;
-    let nearest = Infinity;
-    slides.forEach((slide, index) => {
-      const rect = slide.getBoundingClientRect();
-      const distance = Math.abs(rect.left + rect.width / 2 - middle);
-      if (distance < nearest) { nearest = distance; selected = index; }
-      const focus = clamp(1 - distance / Math.max(rect.width, 1));
-      slide.style.setProperty('--cl-item-scale', (.87 + .13 * focus).toFixed(3));
-      slide.style.setProperty('--cl-item-opacity', (.64 + .36 * focus).toFixed(3));
-    });
-    if (desired === selected) desired = null;
-  }
-  function schedule() { if (!frame) frame = requestAnimationFrame(draw); }
-  function center(index) {
-    index = Math.round(clamp(index, slides.length - 1));
-    const box = track.getBoundingClientRect();
-    const rect = slides[index].getBoundingClientRect();
-    desired = index;
-    track.scrollTo({left:track.scrollLeft + rect.left - box.left + (rect.width - box.width)/2, behavior:calm() ? 'instant' : 'smooth'});
-    schedule();
-  }
-  function layout() {
-    if (stage) {
-      const enoughRoom = !files || pin.getBoundingClientRect().height + 140 < innerHeight;
-      const active = enoughRoom && !calm() && CSS.supports('overflow','clip') && CSS.supports('height','1svh');
-      if (!files) document.documentElement.classList.toggle('cl-vertical-ready', active);
-      stage.classList.toggle('cl-vertical', active);
-      track.tabIndex = active ? -1 : 0;
-      if (files) stage.querySelector('.cl-file-note').textContent = active ? 'Cuộn dọc để lướt qua 17 file.' : 'Vuốt ngang để lướt qua 17 file.';
-      if (active) {
-        stickyTop = parseFloat(getComputedStyle(pin).top) || 64;
-        maxLeft = Math.max(0, track.scrollWidth - track.clientWidth);
-        travel = Math.min(files ? 2800 : 1420, Math.max(760, maxLeft * .38, innerHeight * 1.22));
-        stage.style.setProperty('--cl-travel', travel + 'px');
-        stage.style.setProperty('--cl-pin-size', Math.ceil(pin.getBoundingClientRect().height) + 'px');
-      } else {
-        stage.style.removeProperty('--cl-travel');
-        stage.style.removeProperty('--cl-pin-size');
+    for(const r of rails){
+      if(!r.active)continue;
+      const {top,bottom}=r.stage.getBoundingClientRect();
+      if(bottom<-16||top>innerHeight+40)continue;
+      const left=clamp((r.top-top)/r.travel)*r.maxLeft;
+      if(Math.abs(r.track.scrollLeft-left)>.7)r.track.scrollLeft=left;
+      const box=r.track.getBoundingClientRect(), center=box.left+box.width/2;
+      for(const slide of r.slides){
+        const rect=slide.getBoundingClientRect(), f=clamp(1-Math.abs(rect.left+rect.width/2-center)/Math.max(1,rect.width));
+        slide.style.setProperty('--cl-item-scale',(.88+.12*f).toFixed(3));
+        slide.style.setProperty('--cl-item-opacity',(.68+.32*f).toFixed(3));
       }
     }
-    schedule();
   }
-  if (files) track.addEventListener('focusin', event => {
-    if (!vertical() || !event.target.matches(':focus-visible')) return;
-    const slide = event.target.closest('.cl-slide');
-    if (!slide || !maxLeft) return;
-    const area = track.getBoundingClientRect();
-    const card = slide.getBoundingClientRect();
-    const left = clamp((track.scrollLeft + card.left - area.left + (card.width - area.width)/2) / maxLeft);
-    scrollTo({top:scrollY + stage.getBoundingClientRect().top - stickyTop + left * travel, behavior:'instant'});
-    schedule();
-  });
-  track.addEventListener('keydown', event => {
-    if (vertical()) return;
-    const step = {ArrowLeft:-1, ArrowRight:1, Home:0, End:slides.length - 1};
-    if (!Object.prototype.hasOwnProperty.call(step,event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
-    event.preventDefault();
-    center(event.key === 'Home' || event.key === 'End' ? step[event.key] : (desired ?? selected) + step[event.key]);
-  });
-  track.addEventListener('pointerdown', event => {
-    if (vertical()) return;
-    desired = null;
-    if (event.pointerType === 'mouse' && event.button === 0) drag = {id:event.pointerId, x:event.clientX, left:track.scrollLeft, active:false};
-  });
-  track.addEventListener('pointermove', event => {
-    if (!drag || drag.id !== event.pointerId) return;
-    if (!event.buttons) { endDrag(); return; }
-    const delta = event.clientX - drag.x;
-    if (!drag.active && Math.abs(delta) < 5) return;
-    if (!drag.active) {
-      drag.active = true;
-      track.classList.add('is-dragging');
-      track.setPointerCapture(event.pointerId);
+  function schedule(){ if(!frame)frame=requestAnimationFrame(draw); }
+  function layout(){
+    const on=!reduced.matches&&CSS.supports('overflow','clip')&&CSS.supports('height','1svh');
+    root.classList.toggle('cl-vertical-ready',on);
+    if(scene){
+      storyOn=on&&innerHeight>scene.offsetHeight+95;
+      story.classList.toggle('cl-story-live',storyOn);
+      if(storyOn){
+        storyTop=parseFloat(getComputedStyle(scene).top)||58;
+        storyRun=Math.max(300,Math.round(innerHeight*.72));
+        story.style.setProperty('--cl-story-height',scene.offsetHeight+'px');
+        story.style.setProperty('--cl-story-run',storyRun+'px');
+      }
     }
-    track.scrollLeft = drag.left - delta;
-  });
-  function endDrag() {
-    if (!drag) return;
-    const {id, active} = drag;
-    drag = null;
-    if (!active) return;
-    if (frame) cancelAnimationFrame(frame);
-    draw();
-    track.classList.remove('is-dragging');
-    if (track.hasPointerCapture(id)) track.releasePointerCapture(id);
-    center(selected);
+    for(const r of rails){
+      const fit=r.pin&&(r.active?r.pin.offsetHeight:Math.max(0,r.pin.firstElementChild?.offsetHeight||0)+Math.max(...r.slides.map(x=>x.offsetHeight),0)+85);
+      r.active=on&&!!r.pin&&(r.kind!=='clFileShowcase'||fit+60<innerHeight);
+      r.stage.classList.toggle('cl-vertical',r.active);
+      r.track.removeAttribute('tabindex');
+      if(r.active){
+        r.maxLeft=Math.max(0,r.track.scrollWidth-r.track.clientWidth);
+        r.top=parseFloat(getComputedStyle(r.pin).top)||58;
+        const max=r.kind==='feedback'?3700:r.kind==='clFileShowcase'?2800:1420;
+        r.travel=clamp(Math.max(innerHeight*1.08,r.maxLeft*.38),650,max);
+        r.stage.style.setProperty('--cl-travel',r.travel+'px');
+        r.stage.style.setProperty('--cl-pin-size',r.pin.offsetHeight+'px');
+      }else{r.track.scrollLeft=0;}
+    }
+    schedule();
   }
-  window.addEventListener('pointerup', endDrag);
-  track.addEventListener('pointercancel', endDrag);
-  track.addEventListener('lostpointercapture', endDrag);
-  track.addEventListener('wheel', () => { desired = null; }, {passive:true});
-  track.addEventListener('scroll', schedule, {passive:true});
-  addEventListener('scroll', schedule, {passive:true});
-  addEventListener('resize', layout, {passive:true});
-  reduce.addEventListener?.('change', layout);
-  if (pin && 'ResizeObserver' in window) new ResizeObserver(layout).observe(pin);
+  for(const r of rails){
+    if(r.kind!=='clFileShowcase')continue;
+    r.track.addEventListener('focusin',event=>{
+      if(!r.active||!r.maxLeft||!event.target.matches(':focus-visible'))return;
+      const slide=event.target.closest('.cl-slide');
+      if(!slide)return;
+      const track=r.track.getBoundingClientRect(), card=slide.getBoundingClientRect();
+      const p=clamp((r.track.scrollLeft+card.left-track.left+(card.width-track.width)/2)/r.maxLeft);
+      window.scrollTo({top:scrollY+r.stage.getBoundingClientRect().top-r.top+p*r.travel,behavior:'instant'});
+      schedule();
+    });
+  }
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',layout,{passive:true});
+  addEventListener('pageshow',layout);
+  reduced.addEventListener?.('change',layout);
+  if('ResizeObserver' in window){
+    const obs=new ResizeObserver(layout);
+    if(scene)obs.observe(scene);
+    for(const r of rails)if(r.pin)obs.observe(r.pin);
+  }
   layout();
-});
+})();
