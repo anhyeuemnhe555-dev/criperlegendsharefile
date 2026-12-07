@@ -1507,7 +1507,9 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
   background:radial-gradient(ellipse at 50% 53%,#fffbc9 5%,#ffac48 15%,#ff522470 33%,transparent 63%);
   opacity:var(--impact-heat,0);transform:scale(var(--impact-size,.55));border-radius:42%;
 }
-.cl-story-live .cl-story-orb > img { position:relative;z-index:2; }
+.cl-orbit-globe { position:absolute;width:178%;max-width:none;inset:-39%;pointer-events:none;z-index:0; }
+.cl-story-live .cl-orbit-globe { opacity:var(--rift-beat1,0);transform:rotate(calc((1 - var(--rift-beat1,0))*-24deg)) scale(calc(.76 + .24*var(--rift-beat1,0))); }
+.cl-story-orb > img { position:relative;z-index:2; }
 .cl-story-live .cl-profile-check { z-index:3; }
 
 /* Shared arc: no card jumps or restarts independently as the ribbon moves. */
@@ -1530,10 +1532,6 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .cl-signoff strong > span:hover b { color:#69d9ff;transform:translateY(-.17em) rotate(-9deg) scale(1.16); }
 }
-@media(prefers-reduced-motion:no-preference){
-  .cl-at-rest #feedback.cl-motion-visible:not(.cl-motion-paused):not(:focus-within) #cl-feedback-track { animation:cl-feedback-drift 8s ease-in-out infinite; }
-}
-@keyframes cl-feedback-drift { 0%,100% {translate:0} 50% {translate:-9px} }
 @media(pointer:coarse){.bg-layer::after { animation:none;will-change:auto; }}
 @media(prefers-reduced-motion:reduce){.cl-text-in { opacity:1;translate:none;transition:none; }}
 </style>
@@ -1640,7 +1638,17 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
   <path d="M118 106 125 113 117 123 114 114Z" fill="#fff1a8" style="--dx:8px;--dy:-30px;--spin:79deg"/>
 </g>
             </svg>
-            <div class="cl-story-orb"><span class="cl-impact-heat" aria-hidden="true"></span><img src="criperlegend-avatar.jpg" alt="" width="1254" height="1254" decoding="async"><svg class="cl-profile-check" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 1 4.5 3 5.3.6 1.6 5 3.6 4-1.7 5 .2 5.4-4.8 2.5-3.1 4.3-5.2-1.1-5.2 1.1-3.1-4.3-4.8-2.5.2-5.4L1 13.6l3.6-4 1.6-5 5.3-.6z" fill="#20d0ef" stroke="#08263f" stroke-width="1.6"/><path d="m10.3 15.7 3.9 3.9 7.6-7.7" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="cl-story-orb"><svg class="cl-orbit-globe" aria-hidden="true" viewBox="0 0 240 240" fill="none">
+  <circle cx="120" cy="120" r="88" fill="#58ccff" fill-opacity=".12" stroke="#8be5ff" stroke-opacity=".77"/>
+  <g stroke="#8ae9ff" stroke-opacity=".48">
+    <ellipse cx="120" cy="120" rx="57" ry="88"/><ellipse cx="120" cy="120" rx="24" ry="88"/>
+    <ellipse cx="120" cy="120" rx="88" ry="53"/><ellipse cx="120" cy="120" rx="88" ry="22"/>
+    <path d="m32 120 38-73 91-4 47 77-37 72-92 6Z m38-73 101 145M161 43 79 198M120 32l88 88-88 88-88-88Z"/>
+  </g>
+  <g stroke="#72dcff" stroke-opacity=".86"><ellipse cx="120" cy="120" rx="116" ry="27" transform="rotate(-28 120 120)"/><ellipse cx="120" cy="120" rx="114" ry="19" transform="rotate(22 120 120)"/></g>
+  <path d="M17 141h8m177-55h9M32 64h3m169 105h4M166 21h3m-86 198h4" stroke="#c4f4ff" stroke-linecap="round" stroke-width="2"/>
+  <circle cx="29" cy="115" r="3" fill="#d8f8ff"/><circle cx="205" cy="165" r="2.4" fill="#c0f7ff"/>
+</svg><span class="cl-impact-heat" aria-hidden="true"></span><img src="criperlegend-avatar.jpg" alt="" width="1254" height="1254" decoding="async"><svg class="cl-profile-check" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 1 4.5 3 5.3.6 1.6 5 3.6 4-1.7 5 .2 5.4-4.8 2.5-3.1 4.3-5.2-1.1-5.2 1.1-3.1-4.3-4.8-2.5.2-5.4L1 13.6l3.6-4 1.6-5 5.3-.6z" fill="#20d0ef" stroke="#08263f" stroke-width="1.6"/><path d="m10.3 15.7 3.9 3.9 7.6-7.7" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <span class="cl-story-chip" data-step="01">01 · Hỗ Trợ Kéo Tâm</span>
             <span class="cl-story-chip" data-step="02">02 · Feedback</span>
             <span class="cl-story-chip" data-step="03">03 · File Free</span>
@@ -2596,6 +2604,6 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       </div>
     </div>
     <div class="copy-toast" id="copyToast">✅ Đã sao chép!</div>
-    <script charset="UTF-8" defer src="script.js?v=20261207-flow"></script>
+    <script charset="UTF-8" defer src="script.js?v=20261207-glide"></script>
   </body>
 </html>

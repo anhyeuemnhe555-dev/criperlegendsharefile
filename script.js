@@ -865,6 +865,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
   const isContact=r=>r.kind==='clContactRail';
   const usesTransform=r=>r.kind!=='clFileShowcase';
   const center=(r,left)=>left+r.width/2;
+  const feedbackRail=rails.find(r=>r.kind==='feedback');
   const hero=document.querySelector('#clHome .hero');
   let heroTop=0,heroHeight=0,heroLast=-1;
   const touch=matchMedia('(pointer:coarse)');
@@ -926,12 +927,27 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
     if(storyOn)renderRift(clamp((y-storyStart+storyTop)/storyRun));
     for(const r of rails){
       if(!r.active||!r.metrics?.length)continue;
-      const p=clamp((y-r.start+r.top)/r.travel),target=p*r.maxLeft,delta=target-r.left;
+      const p=clamp((y-r.start+r.top)/r.travel),target=p*r.maxLeft;
       const onscreen=y+innerHeight>=r.start&&y<=r.start+r.travel+r.pinHeight;
-      // Off-screen rails are put at their boundary without driving a frame loop.
-      r.left=(touch.matches||!onscreen||jump||p===0||p===1||Math.abs(delta)<.35)?target:r.left+delta*(1-Math.exp(-dt/18));
-      if(onscreen&&Math.abs(target-r.left)>.35)moving=true;
-      const left=Math.round(r.left*10)/10;
+      if(r===feedbackRail&&onscreen){
+        if(dy&&r.auto){r.auto=false;r.rejoin=!jump;}
+        if(!dy&&r.maxLeft>0&&root.classList.contains('cl-at-rest')&&r.stage.matches('.cl-motion-visible:not(.cl-motion-paused):not(:focus-within)')&&!r.hover){
+          if(r.left<=0)r.dir=1;
+          if(r.left>=r.maxLeft)r.dir=-1;
+          r.left=clamp(r.left+(r.dir||1)*dt*.020,0,r.maxLeft);
+          r.auto=true;r.rejoin=false;moving=true;
+        }else if(!r.auto){
+          r.left=r.rejoin?r.left+(target-r.left)*(1-Math.exp(-dt/88)):target;
+          if(Math.abs(target-r.left)>.5)moving=true;
+          else {r.rejoin=false;r.left=target;}
+        }
+      }else{
+        r.auto=r.rejoin=false;
+        const delta=target-r.left;
+        r.left=(touch.matches||!onscreen||jump||p===0||p===1||Math.abs(delta)<.35)?target:r.left+delta*(1-Math.exp(-dt/18));
+        if(onscreen&&Math.abs(target-r.left)>.35)moving=true;
+      }
+      const left=touch.matches?Math.round(r.left):Math.round(r.left*4)/4;
       if(left===r.painted&&(!onscreen||r.livePaint))continue;
       r.painted=left;r.livePaint=onscreen;
       if(usesTransform(r))r.track.style.setProperty('--rail-shift',-left+'px');
@@ -947,7 +963,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
         if(feedback){
           if(i<r.first||i>=r.end)slide.classList.add('cl-idle-near');
           const edge=Math.min(m.c-m.w/2-left,left+r.width-m.c-m.w/2);
-          const show=Math.round(clamp((edge-1)/4)*8)/8;
+          const show=Math.round(clamp((edge+m.w*.77)/(m.w*.77))*8)/8;
           if(m.show!==show){m.show=show;slide.style.setProperty('--cl-feedback-visible',String(show));}
           const distance=clamp((m.c-mid)/(r.width*.51),-1,1);
           const tilt=Math.round(distance*11)*2;
@@ -1061,6 +1077,9 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
       });
     }
   }
+  feedbackRail?.track.addEventListener('pointerenter',e=>{feedbackRail.hover=e.pointerType==='mouse';});
+  feedbackRail?.track.addEventListener('pointerleave',()=>{feedbackRail.hover=false;schedule();});
+  addEventListener('cl-idle',schedule);
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',viewportResize,{passive:true});
   addEventListener('pageshow',requestLayout);
@@ -1095,7 +1114,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
   const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const deck=document.querySelector('.cl-contact-deck'), rail=deck?.querySelector('.cl-social-portraits');
   let idleTimer=0;
-  const idle=()=>root.classList.toggle('cl-at-rest',!document.hidden&&!reduced.matches);
+  const idle=()=>{root.classList.toggle('cl-at-rest',!document.hidden&&!reduced.matches);dispatchEvent(new Event('cl-idle'));};
   const busy=()=>{root.classList.remove('cl-at-rest');clearTimeout(idleTimer);idleTimer=setTimeout(idle,430);};
   addEventListener('scroll',busy,{passive:true});
   document.addEventListener('visibilitychange',idle);
@@ -1108,6 +1127,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
     reduced.addEventListener?.('change',update);
     button.addEventListener('click',()=>{
       const paused=section.classList.toggle('cl-motion-paused');
+      dispatchEvent(new Event('cl-idle'));
       button.setAttribute('aria-pressed',String(paused));
       button.textContent=feedback?(root.lang==='en'?(paused?'Resume feedback motion':'Pause feedback motion'):(paused?'Bật chuyển động feedback':'Dừng chuyển động feedback')):(paused?'Bật chuyển động':'Dừng chuyển động');
     });
@@ -1117,6 +1137,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
   if('IntersectionObserver' in window){
     const live=new IntersectionObserver(entries=>{
       for(const entry of entries)entry.target.closest('#feedback,.cl-contact-deck').classList.toggle('cl-motion-visible',entry.isIntersecting);
+      dispatchEvent(new Event('cl-idle'));
     },{threshold:.08});
     sections.forEach(s=>live.observe(s.querySelector('.cl-scroll-pin')||s));
   }else sections.forEach(s=>s.classList.add('cl-motion-visible'));
