@@ -1056,6 +1056,18 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
   display:block; width:100%; height:auto; aspect-ratio:812/1473; border-radius:inherit; object-fit:contain;
 }
 
+
+/* Feedback follows the page vertically; scroll-driven rails have no slider. */
+.cl-showcase-track { scrollbar-width:none; }
+.cl-showcase-track::-webkit-scrollbar { display:none; }
+.cl-feedback :is(.cl-showcase-head,.cl-feedback-note,.cl-feedback-list) { width:min(100%,640px); margin-inline:auto; }
+.cl-feedback-list { list-style:none; }
+.cl-feedback-item { padding-block:14px; border-bottom:1px solid var(--studio-edge); }
+.cl-feedback-item:last-child { border-bottom:0; }
+.cl-feedback-figure { display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; }
+.cl-feedback-figure img { width:min(var(--feedback-width),calc(100% - 61px)); height:auto; max-width:100%; max-height:184px; }
+.cl-feedback .cl-feedback-figure figcaption { color:var(--studio-sub); white-space:nowrap; }
+
     </style>
   </head>
   <body>
@@ -1191,35 +1203,35 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
         <div class="cl-showcase-head">
           <h2 id="cl-feedback-title">Feedback</h2>
         </div>
-        <p class="cl-feedback-note">Vuốt ngang để xem. Ảnh chỉ giữ phần nhận xét.</p>
-        <ul class="cl-showcase-track" id="cl-feedback-track" tabindex="0" aria-label="Ảnh feedback">
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-01.png" alt="Trích tin nhắn phản hồi 1" loading="lazy" decoding="async" draggable="false"><figcaption>01 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-02.png" alt="Trích tin nhắn phản hồi 2" loading="lazy" decoding="async" draggable="false"><figcaption>02 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-03.png" alt="Trích tin nhắn phản hồi 3" loading="lazy" decoding="async" draggable="false"><figcaption>03 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-04.png" alt="Trích tin nhắn phản hồi 4" loading="lazy" decoding="async" draggable="false"><figcaption>04 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-05.png" alt="Trích tin nhắn phản hồi 5" loading="lazy" decoding="async" draggable="false"><figcaption>05 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-06.png" alt="Trích tin nhắn phản hồi 6" loading="lazy" decoding="async" draggable="false"><figcaption>06 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-07.png" alt="Trích tin nhắn phản hồi 7" loading="lazy" decoding="async" draggable="false"><figcaption>07 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-08.png" alt="Trích tin nhắn phản hồi 8" loading="lazy" decoding="async" draggable="false"><figcaption>08 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-09.png" alt="Trích tin nhắn phản hồi 9" loading="lazy" decoding="async" draggable="false"><figcaption>09 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-10.png" alt="Trích tin nhắn phản hồi 10" loading="lazy" decoding="async" draggable="false"><figcaption>10 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-11.png" alt="Trích tin nhắn phản hồi 11" loading="lazy" decoding="async" draggable="false"><figcaption>11 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-12.png" alt="Trích tin nhắn phản hồi 12" loading="lazy" decoding="async" draggable="false"><figcaption>12 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-13.png" alt="Trích tin nhắn phản hồi 13" loading="lazy" decoding="async" draggable="false"><figcaption>13 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-14.png" alt="Trích tin nhắn phản hồi 14" loading="lazy" decoding="async" draggable="false"><figcaption>14 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-16.png" alt="Trích tin nhắn phản hồi 15" loading="lazy" decoding="async" draggable="false"><figcaption>15 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-17.png" alt="Trích tin nhắn phản hồi 16" loading="lazy" decoding="async" draggable="false"><figcaption>16 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-18.png" alt="Trích tin nhắn phản hồi 17" loading="lazy" decoding="async" draggable="false"><figcaption>17 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-19.png" alt="Trích tin nhắn phản hồi 18" loading="lazy" decoding="async" draggable="false"><figcaption>18 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-20.png" alt="Trích tin nhắn phản hồi 19" loading="lazy" decoding="async" draggable="false"><figcaption>19 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-21.png" alt="Trích tin nhắn phản hồi 20" loading="lazy" decoding="async" draggable="false"><figcaption>20 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-22.png" alt="Trích tin nhắn phản hồi 21" loading="lazy" decoding="async" draggable="false"><figcaption>21 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-23.png" alt="Trích tin nhắn phản hồi 22" loading="lazy" decoding="async" draggable="false"><figcaption>22 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-24.png" alt="Trích tin nhắn phản hồi 23" loading="lazy" decoding="async" draggable="false"><figcaption>23 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-25.png" alt="Trích tin nhắn phản hồi 24" loading="lazy" decoding="async" draggable="false"><figcaption>24 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-26.png" alt="Trích tin nhắn phản hồi 25" loading="lazy" decoding="async" draggable="false"><figcaption>25 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-27.png" alt="Trích tin nhắn phản hồi 26" loading="lazy" decoding="async" draggable="false"><figcaption>26 / 27</figcaption></figure></li>
-          <li class="cl-slide"><figure class="cl-slide-face"><img src="feedback/feedback-28.png" alt="Trích tin nhắn phản hồi 27" loading="lazy" decoding="async" draggable="false"><figcaption>27 / 27</figcaption></figure></li>
+        <p class="cl-feedback-note">27 trích đoạn nhận xét.</p>
+        <ul class="cl-feedback-list" id="cl-feedback-list" aria-label="Ảnh feedback">
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-01.png" width="479" height="172" style="--feedback-width:479px" alt="Trích tin nhắn phản hồi 1" loading="lazy" decoding="async" draggable="false"><figcaption>01 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-02.png" width="449" height="100" style="--feedback-width:449px" alt="Trích tin nhắn phản hồi 2" loading="lazy" decoding="async" draggable="false"><figcaption>02 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-03.png" width="497" height="247" style="--feedback-width:370px" alt="Trích tin nhắn phản hồi 3" loading="lazy" decoding="async" draggable="false"><figcaption>03 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-04.png" width="377" height="190" style="--feedback-width:365px" alt="Trích tin nhắn phản hồi 4" loading="lazy" decoding="async" draggable="false"><figcaption>04 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-05.png" width="275" height="146" style="--feedback-width:275px" alt="Trích tin nhắn phản hồi 5" loading="lazy" decoding="async" draggable="false"><figcaption>05 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-06.png" width="338" height="148" style="--feedback-width:338px" alt="Trích tin nhắn phản hồi 6" loading="lazy" decoding="async" draggable="false"><figcaption>06 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-07.png" width="624" height="138" style="--feedback-width:624px" alt="Trích tin nhắn phản hồi 7" loading="lazy" decoding="async" draggable="false"><figcaption>07 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-08.png" width="700" height="367" style="--feedback-width:350px" alt="Trích tin nhắn phản hồi 8" loading="lazy" decoding="async" draggable="false"><figcaption>08 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-09.png" width="495" height="435" style="--feedback-width:209px" alt="Trích tin nhắn phản hồi 9" loading="lazy" decoding="async" draggable="false"><figcaption>09 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-10.png" width="287" height="174" style="--feedback-width:287px" alt="Trích tin nhắn phản hồi 10" loading="lazy" decoding="async" draggable="false"><figcaption>10 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-11.png" width="544" height="427" style="--feedback-width:234px" alt="Trích tin nhắn phản hồi 11" loading="lazy" decoding="async" draggable="false"><figcaption>11 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-12.png" width="664" height="246" style="--feedback-width:496px" alt="Trích tin nhắn phản hồi 12" loading="lazy" decoding="async" draggable="false"><figcaption>12 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-13.png" width="242" height="186" style="--feedback-width:239px" alt="Trích tin nhắn phản hồi 13" loading="lazy" decoding="async" draggable="false"><figcaption>13 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-14.png" width="338" height="118" style="--feedback-width:338px" alt="Trích tin nhắn phản hồi 14" loading="lazy" decoding="async" draggable="false"><figcaption>14 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-16.png" width="279" height="118" style="--feedback-width:279px" alt="Trích tin nhắn phản hồi 15" loading="lazy" decoding="async" draggable="false"><figcaption>15 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-17.png" width="672" height="303" style="--feedback-width:408px" alt="Trích tin nhắn phản hồi 16" loading="lazy" decoding="async" draggable="false"><figcaption>16 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-18.png" width="279" height="246" style="--feedback-width:208px" alt="Trích tin nhắn phản hồi 17" loading="lazy" decoding="async" draggable="false"><figcaption>17 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-19.png" width="467" height="110" style="--feedback-width:467px" alt="Trích tin nhắn phản hồi 18" loading="lazy" decoding="async" draggable="false"><figcaption>18 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-20.png" width="576" height="271" style="--feedback-width:391px" alt="Trích tin nhắn phản hồi 19" loading="lazy" decoding="async" draggable="false"><figcaption>19 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-21.png" width="275" height="121" style="--feedback-width:275px" alt="Trích tin nhắn phản hồi 20" loading="lazy" decoding="async" draggable="false"><figcaption>20 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-22.png" width="720" height="230" style="--feedback-width:576px" alt="Trích tin nhắn phản hồi 21" loading="lazy" decoding="async" draggable="false"><figcaption>21 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-23.png" width="303" height="291" style="--feedback-width:191px" alt="Trích tin nhắn phản hồi 22" loading="lazy" decoding="async" draggable="false"><figcaption>22 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-24.png" width="439" height="222" style="--feedback-width:363px" alt="Trích tin nhắn phản hồi 23" loading="lazy" decoding="async" draggable="false"><figcaption>23 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-25.png" width="556" height="114" style="--feedback-width:556px" alt="Trích tin nhắn phản hồi 24" loading="lazy" decoding="async" draggable="false"><figcaption>24 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-26.png" width="271" height="150" style="--feedback-width:271px" alt="Trích tin nhắn phản hồi 25" loading="lazy" decoding="async" draggable="false"><figcaption>25 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-27.png" width="302" height="40" style="--feedback-width:302px" alt="Trích tin nhắn phản hồi 26" loading="lazy" decoding="async" draggable="false"><figcaption>26 / 27</figcaption></figure></li>
+          <li class="cl-feedback-item"><figure class="cl-feedback-figure"><img src="feedback/feedback-28.png" width="648" height="126" style="--feedback-width:648px" alt="Trích tin nhắn phản hồi 27" loading="lazy" decoding="async" draggable="false"><figcaption>27 / 27</figcaption></figure></li>
         </ul>
       </section>
       <div class="page active" id="page-file">
