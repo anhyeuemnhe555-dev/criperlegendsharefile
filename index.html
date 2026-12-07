@@ -1397,6 +1397,26 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 }
 
 .cl-top .cl-top-contact .cl-top-zalo-logo { display:block;width:22px;height:22px;object-fit:contain;border-radius:5px;flex:none; }
+
+/* The opening lingers before the small avatar emerges. */
+.cl-story-live .cl-story-rift { z-index:1; }
+.cl-void-mouth { opacity:var(--rift-depth,0);transform-box:view-box;transform-origin:120px 110px;transform:scaleY(var(--rift-tear,.025)); }
+.cl-void-code { opacity:var(--rift-code,0);transform:translateX(var(--rift-glitch,0px)); }
+.cl-void-seam { opacity:var(--rift-seam,0); }
+.cl-story-live .cl-story-orb {
+  z-index:2;clip-path:none;transform:perspective(620px) translate3d(0,var(--rift-rise,27px),0) rotateY(var(--rift-turn,-29deg)) scale(var(--rift-scale,.20));
+}
+.cl-story-live .cl-story-chip[data-step] { z-index:4; }
+#feedback.cl-vertical #cl-feedback-track .cl-portrait {
+  transform:perspective(850px) rotateY(var(--cl-feedback-yaw,0deg)) scale(var(--cl-feedback-scale,1));
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #feedback.cl-vertical #cl-feedback-track .cl-portrait { transition:none; }
+  #feedback.cl-vertical #cl-feedback-track .cl-slide:hover .cl-portrait {
+    transform:perspective(850px) translateZ(42px) rotateY(0deg);transition:transform .18s ease,box-shadow .18s ease;
+  }
+}
+
 </style>
   </head>
   <body>
@@ -1466,13 +1486,31 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
             <h2 id="cl-story-title">CRIPERLEGEND<span>Chuyên Cung Cấp Hỗ Trợ Kéo Tâm</span></h2>
           </div>
           <div class="cl-story-art" aria-hidden="true">
-            <svg class="cl-story-rift" viewBox="0 0 240 220" aria-hidden="true">
-  <path class="cl-rift-depth" d="M227 54l-67 53-23 5-23 28-37 9-70 44 76-66 21-3 28-28 35-6Z" fill="#001020" stroke="#46bfff" stroke-width="1.2"/>
-  <path class="cl-rift-line" pathLength="1" d="M227 54l-64 42-28 7-24 25-31 8-73 57" fill="none" stroke="#15bfff" stroke-width="12" stroke-opacity=".22" stroke-linecap="round"/>
-  <path class="cl-rift-line" pathLength="1" d="M227 54l-64 42-28 7-24 25-31 8-73 57" fill="none" stroke="#49d9ff" stroke-width="5" stroke-opacity=".85" stroke-linecap="round"/>
-  <path class="cl-rift-line" pathLength="1" d="M227 54l-64 42-28 7-24 25-31 8-73 57" fill="none" stroke="#f1fbff" stroke-width="1.75" stroke-linecap="round"/>
-  <path class="cl-rift-line" pathLength="1" d="M162 97l31 1 18-9M112 127l-16-5-24 4m12 10-8 18-21 13m80-64 2-15 18-14" fill="none" stroke="#86eaff" stroke-width="1.25" stroke-linecap="round"/>
-</svg>
+            <svg class="cl-story-rift" viewBox="0 0 240 220" aria-hidden="true" focusable="false">
+              <defs>
+                <path id="cl-void-edge" d="M7 111 32 102 48 83 68 88 83 65 109 69 125 48 144 62 160 54 182 78 204 84 232 111 209 117 187 140 169 135 150 157 123 153 110 172 86 151 66 160 55 138 33 134Z"/>
+                <clipPath id="cl-void-clip"><use href="#cl-void-edge"/></clipPath>
+                <linearGradient id="cl-void-ink" x2="1" y2="1"><stop stop-color="#111224"/><stop offset=".52" stop-color="#020307"/><stop offset="1" stop-color="#170d24"/></linearGradient>
+              </defs>
+              <g transform="rotate(-28 120 110)">
+                <g class="cl-void-mouth">
+                  <use href="#cl-void-edge" fill="url(#cl-void-ink)" stroke="#2e8ab9" stroke-opacity=".60" stroke-width="5" stroke-linejoin="round"/>
+                  <use href="#cl-void-edge" fill="none" stroke="#a5eafa" stroke-opacity=".84" stroke-width="1.15" stroke-linejoin="round"/>
+                  <g clip-path="url(#cl-void-clip)" class="cl-void-code" font-family="ui-monospace,Consolas,monospace" font-weight="700">
+                    <path d="M26 87h157m-137 43h160M36 113h176" fill="none" stroke="#4fb5d6" stroke-opacity=".16" stroke-width="1"/>
+                    <text x="54" y="95" fill="#ff7695" font-size="11">ERR_FRAME :: 0xC1</text>
+                    <text x="46" y="111" fill="#78dcf6" font-size="9">0100 0110 / SYNC_LOST</text>
+                    <text x="55" y="125" fill="#d7f5ff" font-size="9">[ REBUILD ] █▒░  01</text>
+                    <text x="74" y="139" fill="#7f91b3" font-size="7">&gt; FRAME_BUFFER // NULL</text>
+                    <path d="M67 79h20m62 5h13m-77 62h26m53-42h14" fill="none" stroke="#fe6392" stroke-opacity=".54" stroke-width="2"/>
+                  </g>
+                </g>
+                <g class="cl-void-seam">
+                  <path class="cl-rift-line" pathLength="1" d="M232 111 204 102 172 112 150 103 123 111 99 106 64 113 44 106 7 111" fill="none" stroke="#3cc9ff" stroke-width="8" stroke-opacity=".36" stroke-linecap="round"/>
+                  <path class="cl-rift-line" pathLength="1" d="M232 111 204 102 172 112 150 103 123 111 99 106 64 113 44 106 7 111" fill="none" stroke="#eefcff" stroke-width="1.7" stroke-linecap="round"/>
+                </g>
+              </g>
+            </svg>
             <div class="cl-story-orb"><img src="criperlegend-avatar.jpg" alt="" width="1254" height="1254" decoding="async"><svg class="cl-profile-check" viewBox="0 0 32 32" aria-hidden="true"><path d="m16 1 4.5 3 5.3.6 1.6 5 3.6 4-1.7 5 .2 5.4-4.8 2.5-3.1 4.3-5.2-1.1-5.2 1.1-3.1-4.3-4.8-2.5.2-5.4L1 13.6l3.6-4 1.6-5 5.3-.6z" fill="#20d0ef" stroke="#08263f" stroke-width="1.6"/><path d="m10.3 15.7 3.9 3.9 7.6-7.7" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <span class="cl-story-chip" data-step="01">01 · Hỗ Trợ Kéo Tâm</span>
             <span class="cl-story-chip" data-step="02">02 · Feedback</span>
@@ -2428,6 +2466,6 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
       </div>
     </div>
     <div class="copy-toast" id="copyToast">✅ Đã sao chép!</div>
-    <script charset="UTF-8" defer src="script.js?v=20261207-rift"></script>
+    <script charset="UTF-8" defer src="script.js?v=20261207-void"></script>
   </body>
 </html>
