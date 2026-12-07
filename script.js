@@ -868,6 +868,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
   const isContact=r=>r.kind==='clContactRail';
   const usesTransform=r=>r.kind!=='clFileShowcase';
   const center=(r,left)=>left+r.width/2;
+  const touch=matchMedia('(pointer:coarse)');
   const renderRift=p=>{
     if(p===storyProgress)return;
     storyProgress=p;
@@ -906,7 +907,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
       const p=clamp((y-r.start+r.top)/r.travel),target=p*r.maxLeft,delta=target-r.left;
       const onscreen=y+innerHeight>=r.start&&y<=r.start+r.travel+r.pinHeight;
       // Off-screen rails are put at their boundary without driving a frame loop.
-      r.left=(!onscreen||jump||p===0||p===1||Math.abs(delta)<.35)?target:r.left+delta*(1-Math.exp(-dt/18));
+      r.left=(touch.matches||!onscreen||jump||p===0||p===1||Math.abs(delta)<.35)?target:r.left+delta*(1-Math.exp(-dt/18));
       if(onscreen&&Math.abs(target-r.left)>.35)moving=true;
       const left=Math.round(r.left*10)/10;
       if(left===r.painted&&(!onscreen||r.livePaint))continue;
@@ -922,8 +923,11 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
         const m=all[i], slide=r.slides[i];
         if(near){
           near.add(slide);
+          const edge=Math.min(m.c-m.w/2-left,left+r.width-m.c-m.w/2);
+          const show=Math.round(clamp((edge-2)/9)*8)/8;
+          if(m.show!==show){m.show=show;slide.style.setProperty('--cl-feedback-visible',String(show));}
           const distance=clamp((mid-m.c)/(m.w*.94),-1,1);
-          const tilt=Math.round(distance*9)*2;
+          const tilt=touch.matches?Math.round(distance*4)*4:Math.round(distance*9)*2;
           if(m.angle!==tilt){
             m.angle=tilt;
             slide.style.setProperty('--cl-feedback-yaw',tilt+'deg');
@@ -938,7 +942,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
         if(r.kind==='clIconShowcase')slide.style.setProperty('--cl-item-scale',(1-Math.abs(angle)*.004).toFixed(3));
       }
       if(near){
-        for(const slide of r.near)if(!near.has(slide))slide.classList.remove('cl-idle-near');
+        for(const slide of r.near)if(!near.has(slide)){slide.classList.remove('cl-idle-near');slide.style.setProperty('--cl-feedback-visible','0');const m=r.metrics[r.slides.indexOf(slide)];if(m)m.show=0;}
         for(const slide of near)if(!r.near.has(slide))slide.classList.add('cl-idle-near');
         r.near=near;
       }
@@ -957,7 +961,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
       story.classList.toggle('cl-story-live',storyOn);
       if(storyOn){
         storyTop=parseFloat(getComputedStyle(scene).top)||58;
-        storyRun=innerWidth<=640?Math.round(Math.min(285,innerHeight*.36)):Math.max(320,Math.round(innerHeight*.58));
+        storyRun=innerWidth<=640?Math.round(Math.min(235,innerHeight*.30)):Math.max(320,Math.round(innerHeight*.58));
         story.style.setProperty('--cl-story-height',sh+'px');
         story.style.setProperty('--cl-story-run',storyRun+'px');
       }
@@ -974,12 +978,12 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
       if(r.active){
         r.track.removeAttribute('tabindex');
         r.maxLeft=Math.max(0,r.track.scrollWidth-r.track.clientWidth);
-        if(isContact(r)&&r.maxLeft<4){r.active=false;r.stage.classList.remove('cl-vertical');continue;}
+        if(isContact(r))r.maxLeft=28;
         if(isContact(r)){
           r.top=Math.max(64,Math.round(Math.min(innerHeight*.40,innerHeight-r.pin.offsetHeight-64)));
           r.stage.style.setProperty('--contact-pin-top',r.top+'px');
         }else r.top=parseFloat(getComputedStyle(r.pin).top)||58;
-        r.travel=isContact(r)?clamp(r.maxLeft*2.4,230,380):r.kind==='feedback'?clamp(r.maxLeft*.78,540,3500):r.kind==='clIconShowcase'?clamp(r.maxLeft*.68,450,1280):clamp(r.maxLeft*.42,650,2800);
+        r.travel=isContact(r)?155:r.kind==='feedback'?clamp(r.maxLeft*.78,540,3500):r.kind==='clIconShowcase'?clamp(r.maxLeft*.68,450,1280):clamp(r.maxLeft*.42,650,2800);
         r.pinHeight=r.pin.offsetHeight;
         r.stage.style.setProperty('--cl-travel',r.travel+'px');
         r.stage.style.setProperty('--cl-pin-size',r.pinHeight+'px');
@@ -1093,7 +1097,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
   },{passive:true});
   rail.addEventListener('pointerdown',e=>{
     const driven=deck.classList.contains('cl-vertical');
-    if(!e.isPrimary||e.button!==0||(!driven&&e.pointerType!=='mouse')||rail.scrollWidth<=rail.clientWidth)return;
+    if(!e.isPrimary||e.button!==0||(!driven&&(e.pointerType!=='mouse'||rail.scrollWidth<=rail.clientWidth)))return;
     pointer={id:e.pointerId,x:e.clientX,y:e.clientY,left:driven?-(parseFloat(rail.style.getPropertyValue('--rail-shift'))||0):rail.scrollLeft,drag:false,driven};
   });
   rail.addEventListener('pointermove',e=>{
@@ -1148,7 +1152,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
     ['.cl-top-menu nav a[href="#page-file"]','Free files'],
     ['.cl-top-menu nav a[href="#page-zalo"]','Zalo group'],
     ['.cl-top-menu nav a[href="#page-contact"]','Contact admin'],
-    ['.cl-quick-jump a[href="#page-file"]','Free files'],
+    ['.cl-quick-jump a[href="#page-file"]','Open library'],
     ['.cl-quick-jump a[href="#page-contact"]','Contact'],
     ['#page-zalo .sec-head','CriperLegend Zalo group'],
     ['#page-contact .sec-head','Contact admin'],
