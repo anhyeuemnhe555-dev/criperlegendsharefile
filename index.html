@@ -1009,6 +1009,23 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 .cl-feedback img { display:block; max-width:100%; max-height:174px; object-fit:contain; border-radius:8px; user-select:none; }
 .cl-feedback figcaption { font-size:.7rem; color:#bdcce0; letter-spacing:.08em; font-variant-numeric:tabular-nums; }
 
+
+/* Official reference artwork in the vertically driven rail. */
+#clIconShowcase .cl-slide-face {
+  min-height:clamp(204px,33vw,286px); gap:10px; padding:12px 12px 15px;
+  background:#f6f8fb; color:#101c2b; border:1px solid var(--studio-edge);
+}
+#clIconShowcase .cl-official-art {
+  display:block; width:100%; height:clamp(122px,22vw,196px);
+  object-fit:contain; object-position:center; user-select:none; border-radius:12px;
+}
+#clIconShowcase .cl-slide-face span { color:#4a596b; margin-top:3px; }
+#clIconShowcase .cl-photo-credit { display:block; color:#52647b; font-size:.67rem; margin-top:4px; }
+#clIconShowcase .cl-official-text { background:#322031; color:#fff; }
+#clIconShowcase .cl-official-text span { color:#e6cddc; }
+.cl-photo-sources { color:var(--studio-sub); font-size:.75rem; line-height:1.5; padding-block:1px 3px; }
+.cl-photo-sources a { color:var(--studio-blue); text-underline-offset:3px; }
+
     </style>
   </head>
   <body>
@@ -1079,65 +1096,65 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
         <ul class="cl-showcase-track" id="cl-showcase-track" tabindex="0" aria-label="Các mục trong thư viện">
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x='7' y='2.5' width='10' height='19' rx='2.2'/><path d='M10 5h4m-3 13h2'/></svg>
-                <div><strong>iOS</strong><span>Hệ điều hành</span></div>
+                <img class="cl-official-art" src="https://www.apple.com/newsroom/images/2025/06/apple-elevates-the-iphone-experience-with-ios-26/article/Apple-WWDC25-iOS-26-Home-Screen-customization-250609_big.jpg.large.jpg" alt="" decoding="async" referrerpolicy="no-referrer" draggable="false">
+                <div><strong>iOS</strong><span>Hệ điều hành</span><small class="cl-photo-credit">Apple Newsroom</small></div>
               </div>
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d='M12 7c0-2.4 1.5-4.1 4-4.5-.2 2.4-1.9 4.1-4 4.5ZM12 9c-2.3-2-6-1.5-7 1.5-1.1 3.4 1.5 9.5 4 10 1.1.2 2.1-.7 3-.7s1.9.9 3 .7c1.5-.3 3-2.7 3.8-4.8-3.1-1.3-3.2-4.9-.7-6.5-1.7-1.5-4.4-1.6-6.1-.2Z'/></svg>
-                <div><strong>Apple</strong><span>Thiết bị</span></div>
+                <img class="cl-official-art" src="https://www.apple.com/vn/iphone/home/images/overview/select/iphone_18_pro__feg8kpsix2ie_large.jpg" alt="" decoding="async" referrerpolicy="no-referrer" draggable="false">
+                <div><strong>Apple</strong><span>Thiết bị</span><small class="cl-photo-credit">Apple</small></div>
               </div>
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d='M9.5 4.5 10 2h4l.5 2.5 2 .9 2.2-.9 2.8 2.8-.9 2.2.9 2L24 12l-2.5.5-.9 2 .9 2.2-2.8 2.8-2.2-.9-2 .9L14 22h-4l-.5-2.5-2-.9-2.2.9-2.8-2.8.9-2.2-.9-2L0 12l2.5-.5.9-2-.9-2.2 2.8-2.8 2.2.9z' transform='translate(2 2) scale(.8333)'/><circle cx='12' cy='12' r='3'/></svg>
-                <div><strong>Cài đặt</strong><span>Thiết lập</span></div>
+                <img class="cl-official-art" src="https://cdsassets.apple.com/live/7WUAS350/images/ios/locale/vi-vn/ios-27-iphone-17-pro-settings-general-about-software-version.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false">
+                <div><strong>Cài đặt</strong><span>Thiết lập</span><small class="cl-photo-credit">Apple Support</small></div>
               </div>
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x='9' y='3' width='6' height='12' rx='3'/><path d='M5.5 11v1a6.5 6.5 0 0 0 13 0v-1M12 18.5V22m-3 0h6'/></svg>
-                <div><strong>Khẩu lệnh</strong><span>Điều khiển bằng giọng nói</span></div>
+                <img class="cl-official-art" src="https://cdsassets.apple.com/live/7WUAS350/images/ios/ios13-3-iphone-xs-voice-control-grid.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false">
+                <div><strong>Khẩu lệnh</strong><span>Điều khiển bằng giọng nói</span><small class="cl-photo-credit">Apple Support</small></div>
               </div>
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='10'/><circle cx='12' cy='7' r='1'/><path d='m7 10 5 1 5-1m-5 1v4m0 0-2.5 4m2.5-4 2.5 4'/></svg>
-                <div><strong>Trợ năng</strong><span>Công cụ iPhone</span></div>
+                <img class="cl-official-art" src="https://www.apple.com/v/accessibility/ae/images/overview/hero_01__ci6cejsi3m4i_large.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false">
+                <div><strong>Trợ năng</strong><span>Công cụ iPhone</span><small class="cl-photo-credit">Apple</small></div>
               </div>
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d='M3 10v4h4l4 4V6l-4 4Zm12 0a3 3 0 0 1 0 4m2-7a7 7 0 0 1 0 10m2-13a11 11 0 0 1 0 16'/></svg>
-                <div><strong>VoiceOver</strong><span>Đọc màn hình</span></div>
+                <img class="cl-official-art" src="https://www.apple.com/v/accessibility/ae/images/overview/feature_voiceover__ghl7jnq38day_large.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false">
+                <div><strong>VoiceOver</strong><span>Đọc màn hình</span><small class="cl-photo-credit">Apple</small></div>
               </div>
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d='M12 2c1 5-4 6-2 10 1-1 2-2 3-3 4 2 6 5 4 9a6 6 0 0 1-11-5c.5-2.5 2-4 3-5-.3 2 .2 3 1 4'/><path d='M11 20c-1.8-2 .1-4 1-5 .5 1.3 2 2.3 1 4.5'/></svg>
-                <div><strong>Free Fire VN</strong><span>Game</span></div>
+                <img class="cl-official-art" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f1/26/65/f1266532-9d14-c12b-af5b-9441829207c7/Placeholder.mill/400x400Icon.ApSiOS01-75.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false">
+                <div><strong>Free Fire VN</strong><span>Game</span><small class="cl-photo-credit">App Store</small></div>
               </div>
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d='M6 3h8l4 4v14H6zm8 0v5h4m-9 4h6m-6 4h6'/></svg>
-                <div><strong>.mobileconfig</strong><span>Tệp cấu hình</span></div>
+                <img class="cl-official-art" src="https://cdsassets.apple.com/live/7WUAS350/images/ios/ios15-iphone12-pro-settings-profile-downloaded-crop.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false">
+                <div><strong>.mobileconfig</strong><span>Tệp cấu hình</span><small class="cl-photo-credit">Apple Support</small></div>
               </div>
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='9' r='5.8'/><path d='m9.5 9 1.7 1.7L14.5 7m-6 6.6-2 7 5.5-2.5 5.5 2.5-2-7'/></svg>
-                <div><strong>Chứng nhận</strong><span>Tệp chứng chỉ</span></div>
+                <img class="cl-official-art" src="https://cdsassets.apple.com/live/7WUAS350/images/ios/ios15-iphone13-pro-settings-about-certificate-trust-settings.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" draggable="false">
+                <div><strong>Chứng nhận</strong><span>Tệp chứng chỉ</span><small class="cl-photo-credit">Apple Support</small></div>
               </div>
             </li>
             <li class="cl-slide">
-              <div class="cl-slide-face cl-slide-red">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d='M6 3h8l4 4v14H6zm8 0v5h4'/><path d='M12 11v6m-2-2 2 2 2-2'/></svg>
+              <div class="cl-slide-face cl-official-text">
                 <div><strong>File Hỗ Trợ Full Đỏ</strong><span>Thư viện file</span></div>
               </div>
             </li>
         </ul>
+        <p class="cl-photo-sources">Nguồn ảnh: <a href="https://www.apple.com/vn/iphone/" rel="noopener noreferrer" target="_blank">Apple</a> · <a href="https://support.apple.com/en-us/102400" rel="noopener noreferrer" target="_blank">Apple Support</a> · <a href="https://apps.apple.com/vn/app/free-fire-vn/id6788307486" rel="noopener noreferrer" target="_blank">App Store</a>. Ảnh minh họa, không phải xác nhận của Apple hay Garena.</p>
         </div>
       </section>
       <section id="feedback" class="cl-showcase cl-feedback" aria-labelledby="cl-feedback-title">
