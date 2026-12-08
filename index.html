@@ -1930,6 +1930,44 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
 }
 .cl-tiktok-visit {font-size:.7rem;font-weight:750;color:#e1f2ff;justify-self:center;white-space:nowrap;}
 :lang(vi) .cl-tiktok-visit [lang="en"],:lang(en) .cl-tiktok-visit [lang="vi"] {display:none;}
+
+/* Contact portraits: a finite wave, without taking over native touch scrolling. */
+@media (prefers-reduced-motion:no-preference) {
+  #page-contact .cl-contact-strip.is-contact-playing .cl-contact-surface {
+    animation:cl-contact-rise 740ms cubic-bezier(.22,.78,.27,1) var(--cl-contact-beat,0ms) both !important;
+  }
+  #page-contact .cl-contact-strip > :nth-child(2) {--cl-contact-beat:85ms;--cl-contact-lean:2deg;}
+  #page-contact .cl-contact-strip > :nth-child(3) {--cl-contact-beat:170ms;}
+  #page-contact .cl-contact-strip > :nth-child(4) {--cl-contact-beat:255ms;--cl-contact-lean:2deg;}
+  #page-contact .cl-contact-strip > :nth-child(5) {--cl-contact-beat:340ms;}
+  @keyframes cl-contact-rise {
+    0% {translate:0 11px;rotate:var(--cl-contact-lean,-2deg);scale:.96;opacity:.54;}
+    62% {translate:0 -5px;rotate:0deg;scale:1;opacity:1;}
+    100% {translate:0 0;rotate:0deg;scale:1;opacity:1;}
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  #page-contact .cl-contact-strip .cl-contact-portrait:not(:focus-visible) {transition:translate .25s ease-out;}
+  #page-contact .cl-contact-strip .cl-contact-portrait:hover {translate:0 -4px;}
+}
+
+/* Sea glass: broad white reflections, ocean blue depth, no added assets. */
+.cl-signoff {
+  isolation:isolate;
+  border-color:#9dc8f2;
+  background:
+    radial-gradient(ellipse 118% 132% at 17% -64%,#fff 57%,#dbefff 69%,transparent 70%),
+    radial-gradient(ellipse 105% 145% at 84% -83%,#eaf7ff 67%,#f8fcff 77%,transparent 78%),
+    linear-gradient(119deg,#edf8ff 2%,#d5edff 52%,#a8d6fb 100%);
+  box-shadow:0 23px 55px -32px #12579278,inset 0 1px 0 #fff;
+}
+.cl-signoff strong {color:#07376a;text-shadow:0 .045em 0 #ffffffc9;}
+.cl-signoff strong > span:nth-child(n+7) {color:#12579c;}
+.cl-signoff a {color:#174c82;}
+.cl-signoff a:focus-visible {outline:2px solid currentColor;outline-offset:2px;border-radius:5px;}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .cl-signoff strong > span:hover b {color:#0052a7;}
+}
 </style>
   </head>
   <body>
@@ -2926,6 +2964,27 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
       </div>
     </div>
     <div class="copy-toast" id="copyToast">✅ Đã sao chép!</div>
-    <script charset="UTF-8" defer src="script.js?v=20261208-emberburst"></script>
+    
+<script>
+(() => {
+  const rail = document.querySelector('#page-contact .cl-contact-strip');
+  if (!rail || !('IntersectionObserver' in window)) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || entry.intersectionRatio < .06 || motion.matches) {
+      rail.classList.remove('is-contact-playing');
+    } else if (entry.intersectionRatio >= .30) {
+      rail.classList.add('is-contact-playing');
+    }
+  }, {threshold:[0,.06,.30]});
+  observer.observe(rail);
+  if (motion.addEventListener) motion.addEventListener('change', () => {
+    rail.classList.remove('is-contact-playing');
+    observer.unobserve(rail);
+    observer.observe(rail);
+  });
+})();
+</script>
+<script charset="UTF-8" defer src="script.js?v=20261208-emberburst"></script>
   </body>
 </html>
