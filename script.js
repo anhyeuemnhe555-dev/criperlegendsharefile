@@ -880,7 +880,7 @@ const clSound=(()=>{
 (() => {
   const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)');
 
-  const trackQuery='.cl-showcase-track:not(#cl-file-track), #clContactRail .cl-social-portraits';
+  const trackQuery='.cl-showcase-track, #clContactRail .cl-social-portraits';
   const rails=[...document.querySelectorAll(trackQuery)].map(track=>{
     const stage=track.closest('.cl-showcase,#clContactRail'),pin=stage.querySelector('.cl-scroll-pin');
     return {track,stage,pin,slides:[...track.querySelectorAll('.cl-slide,.cl-contact-portrait')],kind:stage.id,active:false,left:0,first:0,end:0};
@@ -995,16 +995,29 @@ const clSound=(()=>{
     }
     if(moving)schedule();
   }
-  function schedule(){if(!frame&&!mobile.matches&&!reduced.matches&&!root.classList.contains("perf-lite")&&!document.hidden)frame=requestAnimationFrame(draw);}
+  function schedule(){if(!frame&&(!mobile.matches||rails.some(r=>r.active))&&!reduced.matches&&!root.classList.contains("perf-lite")&&!document.hidden)frame=requestAnimationFrame(draw);}
   function requestLayout(){if(!layoutFrame)layoutFrame=requestAnimationFrame(layout);}
   function layout(){
     layoutFrame=0;layoutWidth=innerWidth;layoutHeight=innerHeight;
-    const on=!mobile.matches&&!reduced.matches&&!root.classList.contains('perf-lite')&&CSS.supports('overflow','clip')&&CSS.supports('height','1svh');
+    const canPin=!reduced.matches&&!root.classList.contains('perf-lite')&&CSS.supports('overflow','clip')&&CSS.supports('height','1svh');
+    const on=canPin&&!mobile.matches;
     root.classList.toggle('cl-vertical-ready',on);
     for(const r of rails){
       const wasActive=r.active;
-      const fits=r.pin&&r.pin.offsetHeight+62<innerHeight;
-      r.active=on&&!!r.pin&&(!isContact(r)||fits);
+      if(r.kind==='clFileShowcase'){
+        // Measure the real single-row layout, never the stacked fallback.
+        r.stage.classList.toggle('cl-vertical',canPin&&!!r.pin);
+        r.track.style.removeProperty('--file-card-height');
+        if(canPin&&r.pin){
+          r.track.style.setProperty('--file-card-height',Math.max(0,...r.slides.map(slide=>slide.offsetHeight))+'px');
+          const stickyTop=parseFloat(getComputedStyle(r.pin).top)||64;
+          r.active=r.pin.offsetHeight+stickyTop+12<=innerHeight&&r.track.scrollWidth>r.track.clientWidth;
+          if(!r.active)r.track.style.removeProperty('--file-card-height');
+        }else r.active=false;
+      }else{
+        const fits=r.pin&&r.pin.offsetHeight+62<innerHeight;
+        r.active=on&&!!r.pin&&(!isContact(r)||fits);
+      }
       r.stage.classList.toggle('cl-vertical',r.active);
       if(r.active){
         r.track.removeAttribute('tabindex');
@@ -1186,7 +1199,7 @@ const clSound=(()=>{
     ['#cl-story-title span','iOS aim settings and files'],
     ['#cl-showcase-title','Aim settings'],
     ['#cl-file-title','Free files'],
-    ['.cl-file-note','Swipe or use the arrows to browse 17 files.'],
+    ['.cl-file-note','Scroll to browse 17 files.'],
     ['.cl-mobile-swipe','Swipe to see more →'],
     ['.cl-top-menu nav a[href="#clIconShowcase"]','Aim settings'],
     ['.cl-top-menu nav a[href="#page-file"]','Free files'],
@@ -1196,7 +1209,9 @@ const clSound=(()=>{
     ['.cl-quick-jump a[href="#page-contact"]','Contact'],
     ['#page-zalo .sec-head','CriperLegend Zalo group'],
     ['#page-contact .sec-head','Contact admin'],
-    ['#page-contact .sec-divider','Social media']
+    ['#page-contact .sec-divider','Social media'],
+    ['#clTikTok1 strong','TikTok Channel 1'],
+    ['#clTikTok2 strong','TikTok Channel 2']
   ].map(([selector,en])=>{
     const n=document.querySelector(selector);
     return [n&&[...n.childNodes].find(c=>c.nodeType===3&&c.textContent.trim()),en];
@@ -1221,77 +1236,47 @@ const clSound=(()=>{
   apply(en);
 })();
 
-// The file library moves by touch, keyboard, or arrows without owning vertical scroll.
-(() => {
-  const track=document.querySelector('#cl-file-track'), nav=document.querySelector('.cl-library-nav');
-  if(!track||!nav)return;
-  const cards=[...track.querySelectorAll('.cl-slide')];
-  if(cards.length<2)return;
-  const prev=nav.querySelector('[data-file-step="-1"]'),next=nav.querySelector('[data-file-step="1"]'),count=nav.querySelector('output');
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  let starts=[],index=0,max=0,frame=0,target=null;
-  const short=n=>String(n).padStart(2,'0');
-  function paint(){
-    frame=0;
-    const left=track.scrollLeft;
-    if(target!==null&&Math.abs(left-target)<2)target=null;
-    index=starts.reduce((best,n,i)=>Math.abs(n-left)<Math.abs(starts[best]-left)?i:best,0);
-    if(left>=max-2)index=cards.length-1;
-    count.textContent=short(index+1)+'/'+short(cards.length);
-    prev.disabled=left<=2;
-    next.disabled=left>=max-2;
-  }
-  function layout(){
-    const origin=cards[0].offsetLeft;
-    max=Math.max(0,track.scrollWidth-track.clientWidth);
-    starts=cards.map(card=>Math.min(max,card.offsetLeft-origin));
-    target=null;
-    nav.hidden=max<4;
-    paint();
-  }
-  function step(direction){
-    const at=target??track.scrollLeft;
-    const destination=direction>0?starts.find(n=>n>at+8):[...starts].reverse().find(n=>n<at-8);
-    target=destination??(direction>0?max:0);
-    track.scrollTo({left:target,behavior:motion.matches?'instant':'smooth'});
-  }
-  prev.addEventListener('click',()=>step(-1));
-  next.addEventListener('click',()=>step(1));
-  track.addEventListener('keydown',event=>{
-    if(event.target!==track||!['ArrowLeft','ArrowRight'].includes(event.key))return;
-    event.preventDefault();
-    step(event.key==='ArrowRight'?1:-1);
-  });
-  track.addEventListener('pointerdown',()=>{target=null;},{passive:true});
-  track.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(paint);},{passive:true});
-  const language=()=>{
-    const en=document.documentElement.lang==='en';
-    prev.setAttribute('aria-label',en?'Previous file':'File trước');
-    next.setAttribute('aria-label',en?'Next file':'File tiếp theo');
-    count.setAttribute('aria-label',en?'Library position':'Vị trí trong thư viện');
-  };
-  new MutationObserver(language).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  language();
-  if('ResizeObserver'in window)new ResizeObserver(layout).observe(track);
-  else addEventListener('resize',layout,{passive:true});
-  layout();
-})();
-
-// A single, viewport-triggered composition. No scroll polling or hidden static content.
+// Replay after a complete exit, but not while a scroll hovers at the trigger threshold.
 (() => {
   const card=document.querySelector('.cl-code-card');
   if(!card||!('IntersectionObserver' in window))return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  let done=false;
-  const clear=()=>card.classList.remove('is-assembling');
+  let armed=true, inView=false, cleanup;
+  const clear=()=>{clearTimeout(cleanup);card.classList.remove('is-assembling');};
+  const prime=()=>card.classList.toggle('is-queued',!reduce.matches);
+  const enter=.01;
+  prime();
   const watch=new IntersectionObserver(entries=>{
-    if(done||!entries.some(e=>e.isIntersecting))return;
-    done=true;watch.disconnect();
-    if(reduce.matches){card.dataset.composed='static';return;}
-    card.dataset.composed='animated';
-    card.classList.add('is-assembling');
-    setTimeout(clear,1260);
-  },{threshold:.30});
-  reduce.addEventListener?.('change',()=>{if(reduce.matches)clear();});
+    for(const e of entries) {
+      if(!e.isIntersecting) {
+        armed=true;inView=false;clear();prime();
+        continue;
+      }
+      inView=true;
+      if(e.intersectionRatio<enter||!armed)continue;
+      armed=false;
+      card.classList.remove('is-queued');
+      if(reduce.matches){card.dataset.composed='static';continue;}
+      card.dataset.composed='animated';
+      card.classList.add('is-assembling');
+      cleanup=setTimeout(clear,2860);
+    }
+  },{threshold:[0,enter]});
+  // Sync short synthesized sounds to the visual phases. clSound owns consent and volume.
+  card.addEventListener('animationstart',event=>{
+    if(!card.classList.contains('is-assembling')||reduce.matches)return;
+    if(event.animationName==='cl-line-dock'&&event.target.matches('.cl-assembly-code span:first-child'))clSound(360,595,.15);
+    if(event.animationName==='cl-build-frame')clSound(430,740,.20);
+    if(event.animationName==='cl-avatar-slash')clSound(680,155,.25);
+    if(event.animationName==='cl-avatar-impact')clSound(392,660,.19);
+  });
+  card.addEventListener('animationend',event=>{
+    if(event.animationName==='cl-orbit-arrive'&&event.pseudoElement==='::after')clear();
+  });
+  reduce.addEventListener?.('change',()=>{
+    clear();
+    if(reduce.matches){card.classList.remove('is-queued');card.dataset.composed='static';}
+    else if(!inView){armed=true;prime();}
+  });
   watch.observe(card);
 })();

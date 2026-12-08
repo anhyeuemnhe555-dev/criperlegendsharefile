@@ -1577,28 +1577,9 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 #clHome > .cl-quick-jump {margin:clamp(12px,2.3vw,28px) 0 clamp(36px,7vw,92px);gap:.4rem 1rem;}
 #clHome .cl-quick-jump a {min-height:44px;display:inline-flex;align-items:center;gap:8px;}
 #clHome .cl-quick-jump .cl-jump-primary {padding-inline:17px;box-shadow:0 8px 18px -8px #0286cb8c;}
-#clHome .cl-quick-jump :focus-visible,#clFileShowcase .cl-library-nav button:focus-visible {outline:2px solid var(--studio-blue);outline-offset:3px;}
+#clHome .cl-quick-jump :focus-visible {outline:2px solid var(--studio-blue);outline-offset:3px;}
 .cl-chapter {letter-spacing:-.035em;line-height:1.15;}
 .cl-chapter::before {align-self:center;border:1px solid var(--studio-edge);padding:.37em .52em;border-radius:8px;background:var(--studio-chip);}
-.cl-library-head {display:flex;gap:10px 20px;align-items:end;justify-content:space-between;margin:0 0 12px;}
-#clFileShowcase .cl-library-head .cl-file-note {margin-top:7px;}
-.cl-library-nav {display:flex;align-items:center;flex-shrink:0;gap:6px;color:var(--studio-ink);}
-.cl-library-nav[hidden] {display:none;}
-.cl-library-nav output {font:700 .76rem ui-monospace,monospace;min-width:5ch;text-align:center;color:var(--studio-sub);}
-.cl-library-nav button {display:grid;place-items:center;inline-size:44px;block-size:44px;border:1px solid var(--studio-edge);
-  background:var(--studio-bg);color:var(--studio-ink);border-radius:50%;font-size:1.15rem;cursor:pointer;touch-action:manipulation;}
-.cl-library-nav button:not(:disabled):hover {background:var(--studio-chip);}
-.cl-library-nav button:disabled {opacity:.38;cursor:default;}
-#page-file #clFileShowcase:not(.cl-vertical) #cl-file-track {
-  display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(78%,365px);
-  overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:inline proximity;scrollbar-width:thin;
-  padding:8px 6px 24px;gap:clamp(12px,2vw,24px);align-items:stretch;background:transparent;scroll-padding-inline:6px;
-}
-#page-file #cl-file-track .cl-slide {scroll-snap-align:start;min-width:0;min-height:0;}
-#page-file #cl-file-track .cl-slide > .card,#page-file #cl-file-track .recent-file-card {
-  height:100%;min-height:0;box-shadow:0 12px 30px -22px #0076aa80;border-top:1px solid var(--studio-edge);
-}
-#page-file #cl-file-track .newest-share-card > .card {box-shadow:0 14px 36px -18px #0076aa82;}
 @media (max-width:640px) {
   #clHome > .hero {grid-template-columns:minmax(0,1fr) clamp(66px,25%,107px);padding:23px 15px;margin-top:10px;}
   #clHome > .hero > .hero-title {font-size:clamp(1.88rem,8vw,3.8rem);}
@@ -1606,9 +1587,6 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
   #clHome .cl-quick-jump {gap:4px;margin-bottom:32px;}
   #clHome .cl-quick-jump a {padding-inline:9px;}
   #clHome .cl-quick-jump .cl-jump-primary {padding-inline:11px;}
-  .cl-library-head {align-items:start;}
-  .cl-library-nav {gap:4px;}
-  .cl-library-nav button {inline-size:44px;}
 }
 @media(prefers-reduced-motion:no-preference) {
   #clHome .hero-title > .cl-hero-line {animation:cl-chapter-up .78s cubic-bezier(.18,.78,.23,1) both;}
@@ -1616,8 +1594,8 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
   #clHome .hero-title > .cl-title-accent {animation-delay:.15s;}
   .cl-text-in {rotate:none;transform:none;translate:0 13px;transition:opacity .5s ease,translate .62s cubic-bezier(.18,.78,.23,1);}
   .cl-text-in.visible {translate:none;}
-  #clHome .cl-quick-jump .cl-jump-primary,.cl-library-nav button {transition:background-color .2s,color .2s,box-shadow .24s,scale .22s;}
-  #clHome .cl-quick-jump .cl-jump-primary:active,.cl-library-nav button:not(:disabled):active {scale:.96;}
+  #clHome .cl-quick-jump .cl-jump-primary {transition:background-color .2s,color .2s,box-shadow .24s,scale .22s;}
+  #clHome .cl-quick-jump .cl-jump-primary:active {scale:.96;}
 }
 @keyframes cl-chapter-up {from{opacity:0;translate:0 .28em;}to{opacity:1;translate:0 0;}}
 @media (prefers-reduced-motion:reduce) {
@@ -1651,15 +1629,47 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 .cl-assembly-code {position:absolute;z-index:1;inset:0;pointer-events:none;overflow:hidden;visibility:hidden;}
 .cl-assembly-code span {position:absolute;top:var(--row);left:var(--lane);color:#93efff;white-space:nowrap;font:700 clamp(.55rem,1.65vw,.92rem)/1.25 ui-monospace,monospace;text-shadow:0 0 14px #49e4ff7a;opacity:0;}
 .cl-assembly-code span:nth-child(even) {color:#c6b5ff;}
+/* One composition, replayed by viewport entry. Nothing animates while offscreen. */
+.cl-code-card .cl-assembly-frame,.cl-code-card .cl-assembly-slash,.cl-code-card .cl-assembly-impact {display:none;}
+.cl-code-card .cl-assembly-globe {position:absolute;inset:-25%;width:150%;height:150%;z-index:-1;opacity:.40;pointer-events:none;}
+.cl-code-card .cl-profile-check {width:21%;z-index:3;}
 @media(prefers-reduced-motion:no-preference) {
-  #clHome .cl-code-card.is-assembling .cl-story-panel {animation:cl-build-frame 1.12s cubic-bezier(.18,.75,.25,1) both;}
-  .cl-code-card.is-assembling .cl-assembly-code {visibility:visible;}
-  .cl-code-card.is-assembling .cl-assembly-code span {animation:cl-line-dock .90s cubic-bezier(.17,.75,.25,1) var(--start) both;}
-  .cl-code-card.is-assembling :is(.cl-story-copy,.cl-assembly-emblem) {animation:cl-build-content .49s cubic-bezier(.18,.8,.25,1) .59s both;}
+  .cl-code-card.is-assembling .cl-assembly-globe {animation:cl-globe-restore .68s ease-out 2.02s both;}
+  .cl-code-card.is-assembling .cl-profile-check {animation:cl-check-restore .43s cubic-bezier(.2,.84,.25,1) 2.31s both;}
 }
-@keyframes cl-line-dock {0%{opacity:0;transform:translate3d(var(--fly),var(--rise),0) scale(.84);}32%{opacity:.95;}68%{opacity:.78;transform:translate3d(0,0,0) scale(1);}100%{opacity:0;transform:translate3d(0,-6px,0) scale(.98);}}
-@keyframes cl-build-frame {0%{opacity:.4;transform:translate3d(0,14px,0) scale(.985);}49%{opacity:.86;}100%{opacity:1;transform:none;}}
-@keyframes cl-build-content {0%{opacity:0;transform:translate3d(0,15px,0);}100%{opacity:1;transform:none;}}
+@keyframes cl-globe-restore {0%{opacity:0;transform:rotate(-27deg) scale(.66);}54%{opacity:.81;}100%{opacity:.40;transform:none;}}
+@keyframes cl-check-restore {0%{opacity:0;transform:scale(.35);}61%{opacity:1;transform:scale(1.15);}100%{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:no-preference) {
+  /* Keep the layout and accessible text; only prime the scene before it enters view. */
+  #clHome .cl-code-card.is-queued .cl-story-panel {opacity:0;}
+  #clHome .cl-code-card.is-assembling .cl-story-panel {background:none;border-color:transparent;box-shadow:none;}
+  #clHome .cl-code-card.is-assembling .cl-story-panel::before {animation:cl-build-grid .62s ease .64s both;}
+  #clHome .cl-code-card.is-assembling .cl-assembly-frame {
+    display:block;position:absolute;inset:0;z-index:-2;pointer-events:none;border-radius:inherit;
+    border:1px solid #85bfff;
+    background:radial-gradient(ellipse at 89% 61%,#2262a8,transparent 58%),linear-gradient(128deg,#0c2b61,#16487f);
+    animation:cl-build-frame .67s cubic-bezier(.2,.80,.29,1) .60s both;
+  }
+  .cl-code-card.is-assembling .cl-assembly-code {visibility:visible;z-index:3;}
+  .cl-code-card.is-assembling .cl-assembly-code span {animation:cl-line-dock .82s cubic-bezier(.17,.75,.25,1) var(--start) both;}
+  .cl-code-card.is-assembling .cl-story-copy {animation:cl-build-content .46s cubic-bezier(.18,.8,.25,1) 1.20s both;}
+  .cl-code-card.is-assembling .cl-assembly-emblem > img {animation:cl-avatar-arrive .62s cubic-bezier(.17,.82,.27,1) 1.82s both;}
+  .cl-code-card.is-assembling .cl-assembly-emblem::before {animation:cl-orbit-arrive .59s ease-out 2.05s both;}
+  .cl-code-card.is-assembling .cl-assembly-emblem::after {animation:cl-orbit-arrive .59s ease-out 2.16s both;}
+  .cl-code-card.is-assembling .cl-assembly-slash,.cl-code-card.is-assembling .cl-assembly-impact {
+    display:block;position:absolute;pointer-events:none;inset:-14%;width:128%;height:auto;z-index:4;
+  }
+  .cl-code-card.is-assembling .cl-assembly-slash {animation:cl-avatar-slash .55s ease-out 1.61s both;}
+  .cl-code-card.is-assembling .cl-assembly-impact {animation:cl-avatar-impact .50s ease-out 1.95s both;}
+}
+@keyframes cl-line-dock {0%{opacity:0;transform:translate3d(var(--fly),var(--rise),0) scale(.84);}32%{opacity:.96;}68%{opacity:.84;transform:translate3d(0,0,0) scale(1);}100%{opacity:0;transform:translate3d(0,-8px,0) scale(.98);}}
+@keyframes cl-build-frame {0%{opacity:0;transform:scale(.67,.06);}34%{opacity:.87;transform:scale(.94,.40);}100%{opacity:1;transform:none;}}
+@keyframes cl-build-grid {from{opacity:0;}to{opacity:1;}}
+@keyframes cl-build-content {from{opacity:0;transform:translate3d(0,17px,0);}to{opacity:1;transform:none;}}
+@keyframes cl-avatar-slash {0%{opacity:0;transform:rotate(-6deg) scaleX(.14);}42%{opacity:1;transform:rotate(-2deg) scaleX(1);}100%{opacity:0;transform:rotate(2deg) scaleX(1.14);}}
+@keyframes cl-avatar-arrive {0%{opacity:0;transform:perspective(600px) translate3d(8%,18%,0) rotateY(-30deg) scale(.49);}63%{opacity:1;transform:perspective(600px) translate3d(0,-3%,0) rotateY(7deg) scale(1.06);}100%{opacity:1;transform:none;}}
+@keyframes cl-avatar-impact {0%{opacity:0;transform:scale(.60) rotate(-9deg);}29%{opacity:.95;}100%{opacity:0;transform:scale(1.18) rotate(5deg);}}
+@keyframes cl-orbit-arrive {0%{opacity:0;scale:.66;rotate:-21deg;}100%{opacity:1;scale:1;rotate:0deg;}}
 @media(max-width:450px) {
   #clHome .cl-code-card .cl-story-panel {padding:20px;gap:11px;min-height:190px;grid-template-columns:minmax(0,1fr) clamp(62px,24%,104px);}
   #clHome .cl-code-card .cl-story-copy > p {letter-spacing:.075em;}
@@ -1703,7 +1713,7 @@ html[data-theme] body > .bg-layer::before {
   #clIconShowcase #cl-showcase-track .cl-slide,#feedback #cl-feedback-track .cl-slide {scroll-snap-align:start;}
   #clIconShowcase .cl-slide-face,#feedback .cl-portrait,.cl-social-portraits .cl-contact-surface {transform:none!important;}
   .cl-mobile-swipe {display:block;color:var(--studio-sub);font-size:.75rem;margin:0 0 7px;}
-  .cl-assembly-code span:nth-child(even) {display:none;}
+  .cl-assembly-code span:nth-child(n+9) {display:none;}
   .fx-particles {display:none!important;}
 }
 @media (min-width:701px) and (pointer:fine) {.cl-mobile-swipe {display:none;}}
@@ -1747,6 +1757,26 @@ html[data-theme] body > .bg-layer::before {
 .cl-assembly-emblem::after {border-color:#a8e5d180;}
 .cl-assembly-code span {color:#eeffff;text-shadow:none;}
 .cl-assembly-code span:nth-child(even) {color:#a8f2d1;}
+
+/* Portrait TikTok profiles, aligned with the Zalo/Facebook contact cards. */
+#page-contact .cl-tiktok-portraits {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3.2vw,26px);
+  width:min(100%,540px);margin:0 auto;padding:14px 18px 24px;box-sizing:border-box;
+}
+#page-contact .cl-tiktok-portrait {text-align:center;min-width:0;overflow-wrap:anywhere;}
+#page-contact .cl-tiktok-portrait:focus-visible {outline:2px solid var(--studio-blue);outline-offset:5px;border-radius:20px;}
+#page-contact .cl-tiktok-surface {
+  isolation:isolate;aspect-ratio:812/1473;align-items:center;transform:none;animation:none;
+  background:linear-gradient(145deg,#183a57,#101d2d 69%);color:#f4f8fc;
+  box-shadow:0 16px 42px -25px #0717279c;
+}
+#page-contact .cl-tiktok-portrait:nth-child(2) .cl-tiktok-surface {background:linear-gradient(150deg,#1b4656,#10232f 69%);}
+.cl-tiktok-profile-placeholder {display:grid;justify-items:center;gap:.65rem;padding:10px;line-height:1.3;}
+.cl-tiktok-profile-placeholder svg {width:clamp(32px,10vw,59px);height:auto;}
+.cl-tiktok-profile-placeholder b {font-size:clamp(.78rem,1.8vw,1rem);}
+#page-contact .cl-tiktok-surface.has-profile > img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--studio-chip);}
+#page-contact .cl-tiktok-surface.has-profile .cl-tiktok-profile-placeholder {visibility:hidden;}
+@media (max-width:460px) {#page-contact .cl-tiktok-portraits {padding-inline:6px;}}
 </style>
   </head>
   <body>
@@ -1893,6 +1923,7 @@ html[data-theme] body > .bg-layer::before {
       </section>
       <section id="clCodeCard" class="cl-story cl-code-card" aria-labelledby="cl-story-title">
         <div class="cl-story-panel">
+          <div class="cl-assembly-frame" aria-hidden="true"></div>
           <div class="cl-assembly-code" aria-hidden="true">
               <span style="--row:8%;--lane:10%;--fly:-115%;--rise:-20px;--start:0ms">&lt;section class="criper"&gt;</span>
               <span style="--row:15%;--lane:53%;--fly:108%;--rise:13px;--start:26ms">const archive = [];</span>
@@ -1913,6 +1944,26 @@ html[data-theme] body > .bg-layer::before {
           </div>
           <div class="cl-assembly-emblem" aria-hidden="true">
             <img src="criperlegend-avatar.jpg" alt="" loading="lazy" decoding="async" width="235" height="235">
+            <svg class="cl-assembly-globe" viewBox="0 0 240 240" fill="none" focusable="false">
+              <circle cx="120" cy="120" r="88" stroke="#8be5ff"/>
+              <g stroke="#8ae9ff" stroke-opacity=".64">
+                <ellipse cx="120" cy="120" rx="57" ry="88"/><ellipse cx="120" cy="120" rx="24" ry="88"/>
+                <ellipse cx="120" cy="120" rx="88" ry="53"/><ellipse cx="120" cy="120" rx="88" ry="22"/>
+              </g>
+              <g stroke="#72dcff"><ellipse cx="120" cy="120" rx="116" ry="27" transform="rotate(-28 120 120)"/><ellipse cx="120" cy="120" rx="114" ry="19" transform="rotate(22 120 120)"/></g>
+            </svg>
+            <svg class="cl-profile-check" viewBox="0 0 32 32" focusable="false">
+              <path d="m16 1 4.5 3 5.3.6 1.6 5 3.6 4-1.7 5 .2 5.4-4.8 2.5-3.1 4.3-5.2-1.1-5.2 1.1-3.1-4.3-4.8-2.5.2-5.4L1 13.6l3.6-4 1.6-5 5.3-.6z" fill="#20d0ef" stroke="#08263f" stroke-width="1.6"/>
+              <path d="m10.3 15.7 3.9 3.9 7.6-7.7" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <svg class="cl-assembly-slash" viewBox="0 0 140 140" fill="none" focusable="false">
+              <path d="M2 110 42 88 49 89 76 69 90 66 139 29" stroke="#36baff" stroke-opacity=".62" stroke-width="7" stroke-linecap="round"/>
+              <path d="M2 110 42 88 49 89 76 69 90 66 139 29" stroke="#f7fdff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <svg class="cl-assembly-impact" viewBox="0 0 140 140" fill="none" focusable="false">
+              <path d="M25 25 17 16 M61 18 58 6 M108 28 122 13 M116 58 136 52 M117 103 130 112 M90 119 95 132 M46 116 39 132 M20 82 6 85" stroke="#9ee2ff" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="70" cy="70" rx="57" ry="46" transform="rotate(-23 70 70)" stroke="#a8f2d1" stroke-opacity=".74"/>
+            </svg>
           </div>
         </div>
       </section>
@@ -1958,17 +2009,8 @@ html[data-theme] body > .bg-layer::before {
 
         <section id="clFileShowcase" class="cl-showcase" aria-labelledby="cl-file-title">
           <div class="cl-scroll-pin">
-            <div class="cl-library-head">
-              <div>
-                <h2 class="sec-head cl-chapter" id="cl-file-title" data-chapter="03">File miễn phí</h2>
-                <p class="cl-file-note">Vuốt ngang hoặc dùng mũi tên để xem 17 file.</p>
-              </div>
-              <div class="cl-library-nav" hidden>
-                <button type="button" data-file-step="-1" aria-label="File trước" aria-controls="cl-file-track">←</button>
-                <output aria-label="Vị trí trong thư viện">01/17</output>
-                <button type="button" data-file-step="1" aria-label="File tiếp theo" aria-controls="cl-file-track">→</button>
-              </div>
-            </div>
+            <h2 class="sec-head cl-chapter" id="cl-file-title" data-chapter="03">File miễn phí</h2>
+            <p class="cl-file-note">Cuộn để xem 17 file.</p>
             <div class="cl-showcase-track" id="cl-file-track" tabindex="0" role="region" aria-label="Tất cả file">
         <div class="card-full newest-share-card cl-slide">
           <div class="card reveal vip-share-card aimcatalyst-card">
@@ -2607,84 +2649,32 @@ html[data-theme] body > .bg-layer::before {
           </div>
         </section>
         <div class="sec-divider reveal">Mạng Xã Hội</div>
-        <div class="contact-grid reveal">
-          <a
-            class="social-card tt-c"
-            href="https://www.tiktok.com/@criperlegendnew?_r=1&amp;_t=ZS-96AIxE2sW4f"
-            target="_blank"
-          >
-            <div
-              class="soc-ico"
-              style="
-                padding: 0;
-                overflow: hidden;
-                border-radius: 14px;
-                background: linear-gradient(135deg, #010101, #1a1a2e);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-              "
-            >
-              <svg fill="white" height="26" viewbox="0 0 24 24" width="26">
+        <div class="cl-tiktok-portraits reveal" role="group" aria-label="Hai kênh TikTok">
+          <a id="clTikTok1" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendnew?_r=1&amp;_t=ZS-96AIxE2sW4f" target="_blank" rel="noopener noreferrer">
+            <span class="cl-contact-surface cl-tiktok-surface">
+              <span class="cl-tiktok-profile-placeholder" aria-hidden="true">
+                <svg aria-hidden="true" focusable="false" fill="white" height="26" viewBox="0 0 24 24" width="26">
                 <path
                   d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"
                 ></path>
               </svg>
-            </div>
-            <div class="soc-info">
-              <div class="soc-name">TikTok Kênh 1</div>
-              <div class="soc-desc">@criperlegendios2</div>
-            </div>
-            <svg
-              class="soc-arrow"
-              fill="none"
-              height="14"
-              stroke="currentColor"
-              stroke-width="2.5"
-              viewbox="0 0 24 24"
-              width="14"
-            >
-              <path d="M9 18l6-6-6-6"></path>
-            </svg>
+                <b>@criperlegendios2</b>
+              </span>
+            </span>
+            <strong>TikTok Kênh 1</strong><small>@criperlegendios2</small>
           </a>
-          <a
-            class="social-card tt-c"
-            href="https://www.tiktok.com/@criperlegendios"
-            target="_blank"
-          >
-            <div
-              class="soc-ico"
-              style="
-                padding: 0;
-                overflow: hidden;
-                border-radius: 14px;
-                background: linear-gradient(135deg, #010101, #1a1a2e);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-              "
-            >
-              <svg fill="white" height="26" viewbox="0 0 24 24" width="26">
+          <a id="clTikTok2" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendios" target="_blank" rel="noopener noreferrer">
+            <span class="cl-contact-surface cl-tiktok-surface">
+              <span class="cl-tiktok-profile-placeholder" aria-hidden="true">
+                <svg aria-hidden="true" focusable="false" fill="white" height="26" viewBox="0 0 24 24" width="26">
                 <path
                   d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"
                 ></path>
               </svg>
-            </div>
-            <div class="soc-info">
-              <div class="soc-name">TikTok Kênh 2</div>
-              <div class="soc-desc">@criperlegendios</div>
-            </div>
-            <svg
-              class="soc-arrow"
-              fill="none"
-              height="14"
-              stroke="currentColor"
-              stroke-width="2.5"
-              viewbox="0 0 24 24"
-              width="14"
-            >
-              <path d="M9 18l6-6-6-6"></path>
-            </svg>
+                <b>@criperlegendios</b>
+              </span>
+            </span>
+            <strong>TikTok Kênh 2</strong><small>@criperlegendios</small>
           </a>
         </div>
       </div>
@@ -2798,6 +2788,6 @@ html[data-theme] body > .bg-layer::before {
       </div>
     </div>
     <div class="copy-toast" id="copyToast">✅ Đã sao chép!</div>
-    <script charset="UTF-8" defer src="script.js?v=20261208-zalo"></script>
+    <script charset="UTF-8" defer src="script.js?v=20261208-replay"></script>
   </body>
 </html>
