@@ -7,21 +7,86 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
       name="viewport"
     />
-    <meta content="#f7fbff" name="theme-color" />
+    <meta content="#fcfdff" name="theme-color" />
     <title>CriperLegend 🧩</title>
     <link href="https://i.ibb.co" rel="preconnect" crossorigin="" />
     <script>
       (function () {
-        // Reload the homepage at the top without overriding section links or Back.
-        if (!location.hash && performance.getEntriesByType("navigation")[0]?.type === "reload" && "scrollRestoration" in history) {
-          history.scrollRestoration = "manual";
-          addEventListener("pageshow", () => {
-            requestAnimationFrame(() => {
-              if (!location.hash && window.scrollY > 0) window.scrollTo({ top: 0, behavior: "instant" });
-              history.scrollRestoration = "auto";
-            });
+        // Keep initial/shared section links and Back intact, but reload the
+        // homepage itself at the top, including after an in-page section tap.
+        const sectionKey = "clSectionFromPage";
+        const nav = performance.getEntriesByType?.("navigation")[0];
+        const isReload = nav ? nav.type === "reload" : performance.navigation?.type === 1;
+        const internalSection = Boolean(location.hash && history.state?.[sectionKey] === location.hash);
+        if (isReload && (!location.hash || internalSection)) {
+          const canRestore = "scrollRestoration" in history;
+          const priorRestore = canRestore ? history.scrollRestoration : null;
+          if (canRestore) history.scrollRestoration = "manual";
+          if (internalSection) {
+            try {
+              const state = { ...history.state };
+              delete state[sectionKey];
+              history.replaceState(state, "", location.pathname + location.search);
+            } catch (_) { /* keep the visible URL if History access is denied */ }
+          }
+          const root = document.documentElement;
+          const oldAnchor = root.style.overflowAnchor;
+          root.style.overflowAnchor = "none";
+          let active = true;
+          let settle;
+          const keys = new Set(["PageDown", "PageUp", "Home", "End", "ArrowDown", "ArrowUp", " "]);
+          const toTop = () => {
+            if (!active || location.hash || !window.scrollY) return;
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+          };
+          const release = () => {
+            if (!active) return;
+            active = false;
+            clearTimeout(settle);
+            root.style.overflowAnchor = oldAnchor;
+            if (canRestore) history.scrollRestoration = priorRestore;
+            removeEventListener("pointerdown", release);
+            removeEventListener("touchstart", release);
+            removeEventListener("wheel", release);
+            removeEventListener("keydown", releaseOnScrollKey);
+            removeEventListener("pagehide", release);
+          };
+          const releaseOnScrollKey = event => { if (keys.has(event.key)) release(); };
+          addEventListener("pointerdown", release, { passive: true });
+          addEventListener("touchstart", release, { passive: true });
+          addEventListener("wheel", release, { passive: true });
+          addEventListener("keydown", releaseOnScrollKey);
+          addEventListener("pagehide", release, { once: true });
+          document.addEventListener("DOMContentLoaded", toTop, { once: true });
+          addEventListener("pageshow", event => {
+            if (event.persisted || !active) return;
+            toTop();
+            requestAnimationFrame(() => { toTop(); requestAnimationFrame(toTop); });
+            // WebKit can restore after pageshow and after rail sizing.
+            settle = setTimeout(() => { toTop(); release(); }, 220);
           }, { once: true });
         }
+        let sectionTap = "";
+        const markSection = () => {
+          if (!sectionTap || sectionTap !== location.hash) return;
+          sectionTap = "";
+          try {
+            history.replaceState({ ...history.state, [sectionKey]: location.hash }, "", location.href);
+          } catch (_) { /* browsers with limited History access still follow the anchor */ }
+        };
+        document.addEventListener("click", event => {
+          if (event.defaultPrevented || event.button !== 0 ||
+              event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const anchor = event.target.closest?.('a[href^="#"]');
+          const hash = anchor?.getAttribute("href");
+          if (!hash || hash.length < 2 || anchor.target || anchor.hasAttribute("download")) return;
+          sectionTap = hash;
+          if (hash === location.hash) markSection();
+        });
+        addEventListener("hashchange", () => {
+          markSection();
+          sectionTap = "";
+        });
         var d = document.documentElement,
           c = navigator.connection || {};
         if (
@@ -1603,7 +1668,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
   #clHome .cl-text-in,#clHome .reveal {opacity:1;transform:none;translate:none;transition:none;animation:none;}
 }
 
-/* Code assembles the brand card once; the content is static without JS. */
+/* Code assembles the brand card as the page scrolls; the content is static without JS. */
 #clHome > .cl-code-card {margin:clamp(30px,7vw,88px) 0 clamp(48px,9vw,110px);min-height:0;}
 #clHome .cl-code-card .cl-story-panel {
   position:relative; isolation:isolate; top:auto; overflow:hidden; margin:0;
@@ -1626,50 +1691,49 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 .cl-assembly-emblem::before,.cl-assembly-emblem::after {content:"";position:absolute;inset:-4%;border:1px solid #9bc7ff80;border-radius:32%;transform:rotate(13deg);pointer-events:none;}
 .cl-assembly-emblem::after {inset:-10%;border-color:#9c84ff77;transform:rotate(-12deg);}
 .cl-assembly-emblem img {width:100%;height:100%;object-fit:cover;border-radius:26%;border:1px solid #86e5ff9c;box-shadow:0 12px 40px #252155b0;}
-.cl-assembly-code {position:absolute;z-index:1;inset:0;pointer-events:none;overflow:hidden;visibility:hidden;}
-.cl-assembly-code span {position:absolute;top:var(--row);left:var(--lane);color:#93efff;white-space:nowrap;font:700 clamp(.55rem,1.65vw,.92rem)/1.25 ui-monospace,monospace;text-shadow:0 0 14px #49e4ff7a;opacity:0;}
-.cl-assembly-code span:nth-child(even) {color:#c6b5ff;}
-/* One composition, replayed by viewport entry. Nothing animates while offscreen. */
+.cl-assembly-code {display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;}
 .cl-code-card .cl-assembly-frame,.cl-code-card .cl-assembly-slash,.cl-code-card .cl-assembly-impact {display:none;}
 .cl-code-card .cl-assembly-globe {position:absolute;inset:-25%;width:150%;height:150%;z-index:-1;opacity:.40;pointer-events:none;}
 .cl-code-card .cl-profile-check {width:21%;z-index:3;}
 @media(prefers-reduced-motion:no-preference) {
-  .cl-code-card.is-assembling .cl-assembly-globe {animation:cl-globe-restore .68s ease-out 2.02s both;}
-  .cl-code-card.is-assembling .cl-profile-check {animation:cl-check-restore .43s cubic-bezier(.2,.84,.25,1) 2.31s both;}
-}
-@keyframes cl-globe-restore {0%{opacity:0;transform:rotate(-27deg) scale(.66);}54%{opacity:.81;}100%{opacity:.40;transform:none;}}
-@keyframes cl-check-restore {0%{opacity:0;transform:scale(.35);}61%{opacity:1;transform:scale(1.15);}100%{opacity:1;transform:none;}}
-@media(prefers-reduced-motion:no-preference) {
-  /* Keep the layout and accessible text; only prime the scene before it enters view. */
-  #clHome .cl-code-card.is-queued .cl-story-panel {opacity:0;}
-  #clHome .cl-code-card.is-assembling .cl-story-panel {background:none;border-color:transparent;box-shadow:none;}
-  #clHome .cl-code-card.is-assembling .cl-story-panel::before {animation:cl-build-grid .62s ease .64s both;}
-  #clHome .cl-code-card.is-assembling .cl-assembly-frame {
+  #clHome .cl-code-card.is-scrubbing .cl-story-panel {background:none;border-color:transparent;box-shadow:none;}
+  #clHome .cl-code-card.is-scrubbing .cl-assembly-frame {
     display:block;position:absolute;inset:0;z-index:-2;pointer-events:none;border-radius:inherit;
     border:1px solid #85bfff;
     background:radial-gradient(ellipse at 89% 61%,#2262a8,transparent 58%),linear-gradient(128deg,#0c2b61,#16487f);
-    animation:cl-build-frame .67s cubic-bezier(.2,.80,.29,1) .60s both;
+    box-shadow:inset 0 2px 0 #bee7ff59;
+    animation-name:cl-build-frame;
   }
-  .cl-code-card.is-assembling .cl-assembly-code {visibility:visible;z-index:3;}
-  .cl-code-card.is-assembling .cl-assembly-code span {animation:cl-line-dock .82s cubic-bezier(.17,.75,.25,1) var(--start) both;}
-  .cl-code-card.is-assembling .cl-story-copy {animation:cl-build-content .46s cubic-bezier(.18,.8,.25,1) 1.20s both;}
-  .cl-code-card.is-assembling .cl-assembly-emblem > img {animation:cl-avatar-arrive .62s cubic-bezier(.17,.82,.27,1) 1.82s both;}
-  .cl-code-card.is-assembling .cl-assembly-emblem::before {animation:cl-orbit-arrive .59s ease-out 2.05s both;}
-  .cl-code-card.is-assembling .cl-assembly-emblem::after {animation:cl-orbit-arrive .59s ease-out 2.16s both;}
-  .cl-code-card.is-assembling .cl-assembly-slash,.cl-code-card.is-assembling .cl-assembly-impact {
+  .cl-code-card.is-scrubbing .cl-assembly-code.is-drawing {display:block;}
+  #clHome .cl-code-card.is-scrubbing .cl-story-panel::before {animation-name:cl-build-grid;}
+  .cl-code-card.is-scrubbing .cl-story-copy {animation-name:cl-build-content;}
+  .cl-code-card.is-scrubbing .cl-assembly-emblem > img {animation-name:cl-avatar-arrive;}
+  .cl-code-card.is-scrubbing .cl-assembly-emblem::before {animation-name:cl-orbit-arrive;}
+  .cl-code-card.is-scrubbing .cl-assembly-emblem::after {animation-name:cl-orbit-arrive-late;}
+  .cl-code-card.is-scrubbing .cl-assembly-globe {animation-name:cl-globe-restore;}
+  .cl-code-card.is-scrubbing .cl-profile-check {animation-name:cl-check-restore;}
+  .cl-code-card.is-scrubbing .cl-assembly-slash,.cl-code-card.is-scrubbing .cl-assembly-impact {
     display:block;position:absolute;pointer-events:none;inset:-14%;width:128%;height:auto;z-index:4;
   }
-  .cl-code-card.is-assembling .cl-assembly-slash {animation:cl-avatar-slash .55s ease-out 1.61s both;}
-  .cl-code-card.is-assembling .cl-assembly-impact {animation:cl-avatar-impact .50s ease-out 1.95s both;}
+  .cl-code-card.is-scrubbing .cl-assembly-slash {animation-name:cl-avatar-slash;}
+  .cl-code-card.is-scrubbing .cl-assembly-impact {animation-name:cl-avatar-impact;}
+  #clHome .cl-code-card.is-scrubbing :is(.cl-story-panel,.cl-assembly-emblem)::before,
+  #clHome .cl-code-card.is-scrubbing .cl-assembly-emblem::after,
+  #clHome .cl-code-card.is-scrubbing :is(.cl-assembly-frame,.cl-story-copy,.cl-assembly-emblem > img,.cl-assembly-globe,.cl-profile-check,.cl-assembly-slash,.cl-assembly-impact) {
+    animation-duration:1000ms;animation-timing-function:linear;animation-fill-mode:both;
+    animation-delay:var(--cl-scene-time,0ms);animation-play-state:paused;
+  }
 }
-@keyframes cl-line-dock {0%{opacity:0;transform:translate3d(var(--fly),var(--rise),0) scale(.84);}32%{opacity:.96;}68%{opacity:.84;transform:translate3d(0,0,0) scale(1);}100%{opacity:0;transform:translate3d(0,-8px,0) scale(.98);}}
-@keyframes cl-build-frame {0%{opacity:0;transform:scale(.67,.06);}34%{opacity:.87;transform:scale(.94,.40);}100%{opacity:1;transform:none;}}
-@keyframes cl-build-grid {from{opacity:0;}to{opacity:1;}}
-@keyframes cl-build-content {from{opacity:0;transform:translate3d(0,17px,0);}to{opacity:1;transform:none;}}
-@keyframes cl-avatar-slash {0%{opacity:0;transform:rotate(-6deg) scaleX(.14);}42%{opacity:1;transform:rotate(-2deg) scaleX(1);}100%{opacity:0;transform:rotate(2deg) scaleX(1.14);}}
-@keyframes cl-avatar-arrive {0%{opacity:0;transform:perspective(600px) translate3d(8%,18%,0) rotateY(-30deg) scale(.49);}63%{opacity:1;transform:perspective(600px) translate3d(0,-3%,0) rotateY(7deg) scale(1.06);}100%{opacity:1;transform:none;}}
-@keyframes cl-avatar-impact {0%{opacity:0;transform:scale(.60) rotate(-9deg);}29%{opacity:.95;}100%{opacity:0;transform:scale(1.18) rotate(5deg);}}
-@keyframes cl-orbit-arrive {0%{opacity:0;scale:.66;rotate:-21deg;}100%{opacity:1;scale:1;rotate:0deg;}}
+@keyframes cl-build-frame {0%,55%{opacity:0;transform:scale(.025,.022);}60%{opacity:.92;transform:scale(.54,.086);}68%{opacity:1;transform:scale(.96,.74);}76%,100%{opacity:1;transform:none;}}
+@keyframes cl-build-grid {0%,64%{opacity:0;}79%,100%{opacity:1;}}
+@keyframes cl-build-content {0%,73%{opacity:0;transform:translate3d(0,14px,0);}84%,100%{opacity:1;transform:none;}}
+@keyframes cl-avatar-slash {0%,79%,94%,100%{opacity:0;}79%{transform:rotate(-6deg) scaleX(.14);}86%{opacity:1;transform:rotate(-2deg) scaleX(1);}94%{transform:rotate(2deg) scaleX(1.14);}}
+@keyframes cl-avatar-arrive {0%,84%{opacity:0;transform:perspective(600px) translate3d(8%,18%,0) rotateY(-30deg) scale(.49);}92%{opacity:1;transform:perspective(600px) rotateY(5deg) scale(1.05);}98%,100%{opacity:1;transform:none;}}
+@keyframes cl-avatar-impact {0%,90%,100%{opacity:0;}90%{transform:scale(.60) rotate(-9deg);}93%{opacity:.85;}100%{transform:scale(1.18) rotate(5deg);}}
+@keyframes cl-globe-restore {0%,90%{opacity:0;transform:rotate(-72deg) scale(.42);}96%{opacity:.82;transform:rotate(15deg) scale(1.10);}100%{opacity:.40;transform:none;}}
+@keyframes cl-check-restore {0%,91%{opacity:0;transform:scale(.35);}97%{opacity:1;transform:scale(1.15);}100%{opacity:1;transform:none;}}
+@keyframes cl-orbit-arrive {0%,88%{opacity:0;scale:.66;rotate:-21deg;}97%,100%{opacity:1;scale:1;rotate:0deg;}}
+@keyframes cl-orbit-arrive-late {0%,91%{opacity:0;scale:.66;rotate:21deg;}100%{opacity:1;scale:1;rotate:0deg;}}
 @media(max-width:450px) {
   #clHome .cl-code-card .cl-story-panel {padding:20px;gap:11px;min-height:190px;grid-template-columns:minmax(0,1fr) clamp(62px,24%,104px);}
   #clHome .cl-code-card .cl-story-copy > p {letter-spacing:.075em;}
@@ -1699,7 +1763,6 @@ html[data-theme] body > .bg-layer::before {
 #clHome .cl-code-card .cl-story-copy > p {color:#8ce2ff;}
 #clHome .cl-code-card .cl-story-copy h2 span {color:#acd4e8;}
 .cl-assembly-emblem::after {border-color:#d0a56c80;}
-.cl-assembly-code span:nth-child(even) {color:#e2b981;}
 @media (max-width:700px), (pointer:coarse) {
   html[data-theme] body > .bg-layer {position:absolute;inset:0 0 auto;height:min(830px,115svh);transform:none;animation:none;}
   html[data-theme] body > .bg-layer::before {background-size:42px 42px;}
@@ -1711,9 +1774,9 @@ html[data-theme] body > .bg-layer::before {
   #clIconShowcase:not(.cl-vertical) #cl-showcase-track {grid-auto-columns:min(70%,265px);}
   #feedback:not(.cl-vertical) #cl-feedback-track {grid-auto-columns:min(45%,185px);}
   #clIconShowcase #cl-showcase-track .cl-slide,#feedback #cl-feedback-track .cl-slide {scroll-snap-align:start;}
-  #clIconShowcase .cl-slide-face,#feedback .cl-portrait,.cl-social-portraits .cl-contact-surface {transform:none!important;}
+  #clIconShowcase:not(.cl-vertical) .cl-slide-face,#feedback:not(.cl-vertical) .cl-portrait,.cl-social-portraits .cl-contact-surface {transform:none!important;}
   .cl-mobile-swipe {display:block;color:var(--studio-sub);font-size:.75rem;margin:0 0 7px;}
-  .cl-assembly-code span:nth-child(n+9) {display:none;}
+  #clIconShowcase.cl-vertical .cl-mobile-swipe,#feedback.cl-vertical .cl-mobile-swipe {display:none;}
   .fx-particles {display:none!important;}
 }
 @media (min-width:701px) and (pointer:fine) {.cl-mobile-swipe {display:none;}}
@@ -1721,8 +1784,8 @@ html[data-theme] body > .bg-layer::before {
 
 /* White and cobalt, with a little green reserved for useful cues. */
 html[data-theme="light"] {
-  --studio-bg:#f7fbff;--studio-wash:#e6f1ff;--studio-grid:#266dc619;--studio-ink:#0d2240;
-  --studio-sub:#405772;--studio-edge:#c8def4;--studio-chip:#e7f2ff;--studio-blue:#075ac1;
+  --studio-bg:#fcfdff;--studio-wash:#eaf3ff;--studio-grid:#0874e810;--studio-ink:#102843;
+  --studio-sub:#405a75;--studio-edge:#cde2fa;--studio-chip:#ebf5ff;--studio-blue:#0866dc;
 }
 html[data-theme="dark"] {
   --studio-bg:#0a1626;--studio-wash:#122947;--studio-grid:#68b1ff21;--studio-ink:#f3f8ff;
@@ -1755,28 +1818,103 @@ html[data-theme] body > .bg-layer::before {
 #clHome .cl-code-card .cl-story-copy h2 span {color:#d5ebff;}
 .cl-assembly-emblem::before {border-color:#b8e2ff9c;}
 .cl-assembly-emblem::after {border-color:#a8e5d180;}
-.cl-assembly-code span {color:#eeffff;text-shadow:none;}
-.cl-assembly-code span:nth-child(even) {color:#a8f2d1;}
 
-/* Portrait TikTok profiles, aligned with the Zalo/Facebook contact cards. */
-#page-contact .cl-tiktok-portraits {
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3.2vw,26px);
-  width:min(100%,540px);margin:0 auto;padding:14px 18px 24px;box-sizing:border-box;
+/* A solid toolbar masks the content beneath it without a costly live backdrop. */
+#clTop.cl-top {
+  background:#0c1b2e;border-block-end:1px solid #2f4b6a;box-shadow:0 8px 22px #06122626;
+  padding-block-start:max(8px,env(safe-area-inset-top));opacity:1;
+  transition:transform .21s cubic-bezier(.22,.72,.33,1);
 }
-#page-contact .cl-tiktok-portrait {text-align:center;min-width:0;overflow-wrap:anywhere;}
-#page-contact .cl-tiktok-portrait:focus-visible {outline:2px solid var(--studio-blue);outline-offset:5px;border-radius:20px;}
+html[data-theme="light"] #clTop.cl-top {
+  background:#f9fcff;border-block-end-color:#d5e6fa;box-shadow:0 8px 22px #18497a13;
+}
+#clTop.cl-top-away:not(:has(:focus-visible)) {transform:translateY(-115%);opacity:1;transition:transform .21s cubic-bezier(.22,.72,.33,1);}
+#clTop .cl-top-actions #themeToggle.theme-toggle {
+  min-width:44px;width:44px;height:44px;min-height:44px;color:#ffde82;background:#1b3554;border-color:#456e9a;
+}
+html[data-theme="light"] #clTop .cl-top-actions #themeToggle.theme-toggle {color:#064ead;background:#e8f3ff;border-color:#accdf4;}
+#clTop #themeToggle::before,#clTop #themeToggle::after {content:none;}
+#clTop #themeToggle svg {width:20px;height:20px;}
+#clTop #themeToggle .cl-theme-moon,html[data-theme="light"] #clTop #themeToggle .cl-theme-sun {display:none;}
+html[data-theme="light"] #clTop #themeToggle .cl-theme-moon {display:block;}
+#clTop #themeToggle:focus-visible {outline:2px solid var(--studio-blue);outline-offset:3px;}
+@media(max-width:425px) {#clTop .cl-top-brand span {display:none;}}
+@media(prefers-reduced-motion:reduce) {#clTop.cl-top,#clTop.cl-top-away:not(:has(:focus-visible)){transition:none;}}
+
+/* Clean Zalo-inspired light surfaces; keep the dark theme available. */
+html[data-theme="light"] body > .bg-layer {
+  background:radial-gradient(ellipse 42% 31% at 94% 8%,#d6eaff,transparent 90%),
+    radial-gradient(ellipse 24% 18% at 5% 26%,#daf5e9,transparent 84%),linear-gradient(#f3f8ff,#fcfdff 78%);
+}
+html[data-theme="light"] #clHome :is(.cl-code-card .cl-story-panel,.cl-code-card .cl-assembly-frame) {
+  border-color:#a8cef9;background:radial-gradient(ellipse at 90% 55%,#d3e9ff,transparent 55%),
+    linear-gradient(125deg,#fff 25%,#f2f8ff 61%,#eaf4ff);
+  box-shadow:0 20px 52px -32px #176ece8a,inset 0 1px 0 #fff;
+}
+html[data-theme="light"] #clHome .cl-code-card.is-scrubbing .cl-story-panel {background:none;border-color:transparent;box-shadow:none;}
+html[data-theme="light"] #clHome .cl-code-card .cl-story-panel::before {
+  background:repeating-linear-gradient(115deg,transparent 0 25px,#1972da20 26px 27px);
+}
+html[data-theme="light"] #clHome .cl-code-card .cl-story-copy > p {color:#127455;}
+html[data-theme="light"] #clHome .cl-code-card .cl-story-copy > h2 {color:#074da9;}
+html[data-theme="light"] #clHome .cl-code-card .cl-story-copy h2 span {color:#1c527d;}
+html[data-theme="light"] .cl-assembly-emblem::before {border-color:#167eea81;}
+html[data-theme="light"] .cl-assembly-emblem::after {border-color:#20987566;}
+html[data-theme="light"] .cl-assembly-globe :is(circle,g) {stroke:#1786df;}
+html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;}
+@media(prefers-reduced-motion:no-preference) {
+  .cl-code-card.is-orbiting .cl-assembly-orbits {
+    transform-box:view-box;transform-origin:center;animation:cl-globe-orbit 14s linear infinite;
+  }
+}
+@keyframes cl-globe-orbit {to {transform:rotate(360deg);}}
+
+/* Five equal portrait cards, always in one row. Native swipes on narrow screens. */
+#page-contact .cl-contact-strip {
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(144px,1fr);gap:clamp(12px,2.2vw,24px);
+  width:min(100%,920px);margin:0 auto 12px;padding:12px 7px 18px;box-sizing:border-box;
+  overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:inline proximity;
+  scroll-padding-inline:7px;scrollbar-width:thin;align-items:start;
+}
+#page-contact .cl-contact-strip > .cl-contact-portrait {
+  scroll-snap-align:start;overflow-wrap:anywhere;min-width:0;line-height:1.3;
+}
+#page-contact .cl-contact-strip .cl-contact-surface {
+  box-sizing:border-box;width:100%;aspect-ratio:812/1473;transform:none;animation:none!important;
+}
+#page-contact .cl-contact-strip :is(.cl-contact-portrait,.cl-contact-surface) {border-radius:20px;}
+#page-contact .cl-contact-strip:focus-visible,#page-contact .cl-contact-strip .cl-contact-portrait:focus-visible {
+  outline:2px solid var(--studio-blue);outline-offset:3px;
+}
+#page-contact .cl-contact-strip .cl-contact-fb {padding:clamp(10px,2vw,18px);gap:clamp(8px,1.7vw,16px);}
+#page-contact .cl-contact-strip .cl-contact-fb img {width:clamp(68px,54%,112px);height:auto;}
+#page-contact .cl-contact-strip .cl-contact-fb b {font-size:clamp(.78rem,1.45vw,1rem);}
+#page-contact .cl-contact-swipe {display:none;color:var(--studio-sub);font-size:.8rem;margin:0 7px 2px;}
+:lang(vi) .cl-contact-swipe [lang="en"],:lang(en) .cl-contact-swipe [lang="vi"] {display:none;}
+@media (max-width:880px) {
+  #page-contact .cl-contact-swipe {display:block;}
+}
 #page-contact .cl-tiktok-surface {
   isolation:isolate;aspect-ratio:812/1473;align-items:center;transform:none;animation:none;
   background:linear-gradient(145deg,#183a57,#101d2d 69%);color:#f4f8fc;
   box-shadow:0 16px 42px -25px #0717279c;
 }
-#page-contact .cl-tiktok-portrait:nth-child(2) .cl-tiktok-surface {background:linear-gradient(150deg,#1b4656,#10232f 69%);}
-.cl-tiktok-profile-placeholder {display:grid;justify-items:center;gap:.65rem;padding:10px;line-height:1.3;}
-.cl-tiktok-profile-placeholder svg {width:clamp(32px,10vw,59px);height:auto;}
-.cl-tiktok-profile-placeholder b {font-size:clamp(.78rem,1.8vw,1rem);}
-#page-contact .cl-tiktok-surface.has-profile > img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--studio-chip);}
-#page-contact .cl-tiktok-surface.has-profile .cl-tiktok-profile-placeholder {visibility:hidden;}
-@media (max-width:460px) {#page-contact .cl-tiktok-portraits {padding-inline:6px;}}
+#page-contact #clTikTok2 .cl-tiktok-surface {background:linear-gradient(150deg,#1b4656,#10232f 69%);}
+#page-contact #clTikTok3 .cl-tiktok-surface {background:linear-gradient(145deg,#21344f,#101c2f 73%);}
+#page-contact .cl-tiktok-surface.has-profile {
+  display:grid;grid-template-rows:auto 1fr auto auto;gap:8px;padding:clamp(10px,1.7vw,17px);
+}
+.cl-tiktok-profile-top {display:flex;align-items:center;gap:.35em;justify-self:start;font-size:.75rem;}
+.cl-tiktok-profile-top svg {width:16px;height:16px;}
+#page-contact .cl-tiktok-surface .cl-tiktok-avatar {
+  width:min(64%,88px);height:auto;aspect-ratio:1;align-self:center;border-radius:50%;object-fit:cover;
+  border:1px solid #72bcfbad;box-shadow:0 7px 20px #06142498;
+}
+#page-contact .cl-tiktok-surface .cl-tiktok-profile-name {
+  box-sizing:border-box;width:100%;height:auto;background:#000;border:1px solid #ffffff27;border-radius:7px;
+}
+.cl-tiktok-visit {font-size:.7rem;font-weight:750;color:#e1f2ff;justify-self:center;white-space:nowrap;}
+:lang(vi) .cl-tiktok-visit [lang="en"],:lang(en) .cl-tiktok-visit [lang="vi"] {display:none;}
 </style>
   </head>
   <body>
@@ -1785,13 +1923,10 @@ html[data-theme] body > .bg-layer::before {
       <div class="cl-top-inner">
         <a class="cl-top-brand" href="#clHome" aria-label="CriperLegend, về đầu trang"><img src="criperlegend-avatar.jpg" width="34" height="34" alt=""><span>CriperLegend</span></a>
         <div class="cl-top-actions">
-    <button type="button" aria-label="Đổi theme" class="theme-toggle" id="themeToggle">
-      <div class="knob">
-        <div class="rays"></div>
-      </div>
-      <span class="star1"> </span>
-      <span class="star2"> </span>
-    </button>
+          <button type="button" aria-label="Giao diện sáng" class="theme-toggle" id="themeToggle">
+            <svg class="cl-theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 15.2A8.6 8.6 0 0 1 8.8 3.3a8.9 8.9 0 1 0 12 11.9Z"/></svg>
+            <svg class="cl-theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+          </button>
           <button type="button" class="cl-language" aria-label="Switch to English">EN</button>
           <button type="button" class="cl-sound" aria-label="Âm thanh" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path data-muted d="m16 10 5 5m0-5-5 5"/><path data-wave d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button>
           <a class="cl-top-contact" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer" aria-label="Zalo"><img class="cl-top-zalo-logo" src="zalo-header-logo.png" alt="" width="22" height="22" decoding="async">Zalo</a>
@@ -1924,20 +2059,7 @@ html[data-theme] body > .bg-layer::before {
       <section id="clCodeCard" class="cl-story cl-code-card" aria-labelledby="cl-story-title">
         <div class="cl-story-panel">
           <div class="cl-assembly-frame" aria-hidden="true"></div>
-          <div class="cl-assembly-code" aria-hidden="true">
-              <span style="--row:8%;--lane:10%;--fly:-115%;--rise:-20px;--start:0ms">&lt;section class="criper"&gt;</span>
-              <span style="--row:15%;--lane:53%;--fly:108%;--rise:13px;--start:26ms">const archive = [];</span>
-              <span style="--row:22%;--lane:19%;--fly:-115%;--rise:13px;--start:52ms">await assets.ready();</span>
-              <span style="--row:29%;--lane:57%;--fly:108%;--rise:-20px;--start:78ms">theme: "aurora";</span>
-              <span style="--row:36%;--lane:10%;--fly:-115%;--rise:13px;--start:104ms">render(&amp;library);</span>
-              <span style="--row:43%;--lane:53%;--fly:108%;--rise:13px;--start:130ms">frame.compose();</span>
-              <span style="--row:50%;--lane:19%;--fly:-115%;--rise:-20px;--start:156ms">const title = "CriperLegend";</span>
-              <span style="--row:57%;--lane:57%;--fly:108%;--rise:13px;--start:182ms">layout.snap("ready");</span>
-              <span style="--row:64%;--lane:10%;--fly:-115%;--rise:13px;--start:208ms">color.mix(cyan, violet);</span>
-              <span style="--row:71%;--lane:53%;--fly:108%;--rise:-20px;--start:234ms">mount(archive);</span>
-              <span style="--row:78%;--lane:19%;--fly:-115%;--rise:13px;--start:260ms">status = "READY";</span>
-              <span style="--row:85%;--lane:57%;--fly:108%;--rise:13px;--start:286ms">&lt;/section&gt;</span>
-          </div>
+          <canvas class="cl-assembly-code" aria-hidden="true"></canvas>
           <div class="cl-story-copy">
             <p>CRIPERLEGEND / THƯ VIỆN iOS</p>
             <h2 id="cl-story-title">CRIPERLEGEND<span>Chuyên Cung Cấp Hỗ Trợ Kéo Tâm</span></h2>
@@ -1950,7 +2072,7 @@ html[data-theme] body > .bg-layer::before {
                 <ellipse cx="120" cy="120" rx="57" ry="88"/><ellipse cx="120" cy="120" rx="24" ry="88"/>
                 <ellipse cx="120" cy="120" rx="88" ry="53"/><ellipse cx="120" cy="120" rx="88" ry="22"/>
               </g>
-              <g stroke="#72dcff"><ellipse cx="120" cy="120" rx="116" ry="27" transform="rotate(-28 120 120)"/><ellipse cx="120" cy="120" rx="114" ry="19" transform="rotate(22 120 120)"/></g>
+              <g class="cl-assembly-orbits" stroke="#72dcff"><ellipse cx="120" cy="120" rx="116" ry="27" transform="rotate(-28 120 120)"/><ellipse cx="120" cy="120" rx="114" ry="19" transform="rotate(22 120 120)"/></g>
             </svg>
             <svg class="cl-profile-check" viewBox="0 0 32 32" focusable="false">
               <path d="m16 1 4.5 3 5.3.6 1.6 5 3.6 4-1.7 5 .2 5.4-4.8 2.5-3.1 4.3-5.2-1.1-5.2 1.1-3.1-4.3-4.8-2.5.2-5.4L1 13.6l3.6-4 1.6-5 5.3-.6z" fill="#20d0ef" stroke="#08263f" stroke-width="1.6"/>
@@ -2630,8 +2752,8 @@ html[data-theme] body > .bg-layer::before {
           <div class="cl-contact-head">
             <div class="sec-head" style="margin-top: 8px">Liên Hệ Admin 👤</div>
           </div>
-          <div class="cl-rail-window cl-contact-window">
-           <div class="cl-social-portraits" aria-label="Zalo và Facebook của Admin">
+          <p class="cl-contact-swipe"><span lang="vi">Vuốt ngang để xem tất cả kênh</span><span lang="en">Swipe to see all channels</span> <span aria-hidden="true">→</span></p>
+          <div class="cl-contact-strip" role="region" aria-label="Zalo, Facebook và TikTok" tabindex="0">
             <a class="cl-contact-portrait" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer">
               <span class="cl-contact-surface"><img src="zalo-admin-profile.png" alt="Hồ sơ Zalo Tự Quang" width="812" height="1473" loading="lazy" draggable="false"></span>
               <strong>Zalo · Tự Quang</strong><small>Chạm vào ảnh để mở Zalo</small>
@@ -2644,39 +2766,36 @@ html[data-theme] body > .bg-layer::before {
               </span>
               <strong>Facebook · TuQuang</strong><small>Chạm vào ảnh để mở Facebook</small>
             </a>
-          </div>
+            <a id="clTikTok1" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegend204" target="_blank" rel="noopener noreferrer">
+              <span class="cl-contact-surface cl-tiktok-surface has-profile" aria-hidden="true">
+                <span class="cl-tiktok-profile-top"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg><b>TikTok</b></span>
+                <img class="cl-tiktok-avatar" src="criperlegend-avatar.jpg" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false">
+                <img class="cl-tiktok-profile-name" src="tiktok-profile-1.webp" alt="" width="465" height="108" loading="lazy" decoding="async" draggable="false">
+                <span class="cl-tiktok-visit"><span lang="vi">Mở TikTok</span><span lang="en">Open TikTok</span> ↗</span>
+              </span>
+              <strong>TikTok Kênh 1</strong><small>@criperlegend204</small>
+            </a>
+            <a id="clTikTok2" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendios" target="_blank" rel="noopener noreferrer">
+              <span class="cl-contact-surface cl-tiktok-surface has-profile" aria-hidden="true">
+                <span class="cl-tiktok-profile-top"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg><b>TikTok</b></span>
+                <img class="cl-tiktok-avatar" src="criperlegend-avatar.jpg" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false">
+                <img class="cl-tiktok-profile-name" src="tiktok-profile-2.webp" alt="" width="465" height="108" loading="lazy" decoding="async" draggable="false">
+                <span class="cl-tiktok-visit"><span lang="vi">Mở TikTok</span><span lang="en">Open TikTok</span> ↗</span>
+              </span>
+              <strong>TikTok Kênh 2</strong><small>@criperlegendios</small>
+            </a>
+            <a id="clTikTok3" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendver2.0" target="_blank" rel="noopener noreferrer">
+              <span class="cl-contact-surface cl-tiktok-surface has-profile" aria-hidden="true">
+                <span class="cl-tiktok-profile-top"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg><b>TikTok</b></span>
+                <img class="cl-tiktok-avatar" src="criperlegend-avatar.jpg" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false">
+                <img class="cl-tiktok-profile-name" src="tiktok-profile-3.webp" alt="" width="465" height="108" loading="lazy" decoding="async" draggable="false">
+                <span class="cl-tiktok-visit"><span lang="vi">Mở TikTok</span><span lang="en">Open TikTok</span> ↗</span>
+              </span>
+              <strong>TikTok Kênh 3</strong><small>@criperlegendver2.0</small>
+            </a>
           </div>
           </div>
         </section>
-        <div class="sec-divider reveal">Mạng Xã Hội</div>
-        <div class="cl-tiktok-portraits reveal" role="group" aria-label="Hai kênh TikTok">
-          <a id="clTikTok1" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendnew?_r=1&amp;_t=ZS-96AIxE2sW4f" target="_blank" rel="noopener noreferrer">
-            <span class="cl-contact-surface cl-tiktok-surface">
-              <span class="cl-tiktok-profile-placeholder" aria-hidden="true">
-                <svg aria-hidden="true" focusable="false" fill="white" height="26" viewBox="0 0 24 24" width="26">
-                <path
-                  d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"
-                ></path>
-              </svg>
-                <b>@criperlegendios2</b>
-              </span>
-            </span>
-            <strong>TikTok Kênh 1</strong><small>@criperlegendios2</small>
-          </a>
-          <a id="clTikTok2" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendios" target="_blank" rel="noopener noreferrer">
-            <span class="cl-contact-surface cl-tiktok-surface">
-              <span class="cl-tiktok-profile-placeholder" aria-hidden="true">
-                <svg aria-hidden="true" focusable="false" fill="white" height="26" viewBox="0 0 24 24" width="26">
-                <path
-                  d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"
-                ></path>
-              </svg>
-                <b>@criperlegendios</b>
-              </span>
-            </span>
-            <strong>TikTok Kênh 2</strong><small>@criperlegendios</small>
-          </a>
-        </div>
       </div>
     </div>
     <footer class="cl-signoff"><strong aria-label="CriperLegend"><span aria-hidden="true"><b>C</b></span><span aria-hidden="true"><b>r</b></span><span aria-hidden="true"><b>i</b></span><span aria-hidden="true"><b>p</b></span><span aria-hidden="true"><b>e</b></span><span aria-hidden="true"><b>r</b></span><span aria-hidden="true"><b>L</b></span><span aria-hidden="true"><b>e</b></span><span aria-hidden="true"><b>g</b></span><span aria-hidden="true"><b>e</b></span><span aria-hidden="true"><b>n</b></span><span aria-hidden="true"><b>d</b></span></strong><a href="#clHome" aria-label="Back to top">Top ↑</a></footer>
@@ -2788,6 +2907,6 @@ html[data-theme] body > .bg-layer::before {
       </div>
     </div>
     <div class="copy-toast" id="copyToast">✅ Đã sao chép!</div>
-    <script charset="UTF-8" defer src="script.js?v=20261208-replay"></script>
+    <script charset="UTF-8" defer src="script.js?v=20261208-burst"></script>
   </body>
 </html>
