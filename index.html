@@ -12,81 +12,62 @@
     <link href="https://i.ibb.co" rel="preconnect" crossorigin="" />
     <script>
       (function () {
-        // Keep initial/shared section links and Back intact, but reload the
-        // homepage itself at the top, including after an in-page section tap.
-        const sectionKey = "clSectionFromPage";
+        // A native Reload always opens at the top. A first visit with a
+        // shared section link, and native Back/Forward, keep their position.
         const nav = performance.getEntriesByType?.("navigation")[0];
-        const isReload = nav ? nav.type === "reload" : performance.navigation?.type === 1;
-        const internalSection = Boolean(location.hash && history.state?.[sectionKey] === location.hash);
-        if (isReload && (!location.hash || internalSection)) {
+        const isReload = nav?.type === "reload" || (!nav && performance.navigation?.type === 1);
+        if (isReload) {
           const canRestore = "scrollRestoration" in history;
           const priorRestore = canRestore ? history.scrollRestoration : null;
           if (canRestore) history.scrollRestoration = "manual";
-          if (internalSection) {
+          if (location.hash) {
             try {
               const state = { ...history.state };
-              delete state[sectionKey];
+              delete state.clSectionFromPage;
               history.replaceState(state, "", location.pathname + location.search);
-            } catch (_) { /* keep the visible URL if History access is denied */ }
+            } catch (_) { /* the positioning guard still runs */ }
           }
           const root = document.documentElement;
-          const oldAnchor = root.style.overflowAnchor;
+          const previousAnchor = root.style.overflowAnchor;
           root.style.overflowAnchor = "none";
           let active = true;
           let settle;
           const keys = new Set(["PageDown", "PageUp", "Home", "End", "ArrowDown", "ArrowUp", " "]);
           const toTop = () => {
-            if (!active || location.hash || !window.scrollY) return;
-            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            if (active && (window.scrollY || window.scrollX)) {
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            }
           };
           const release = () => {
             if (!active) return;
             active = false;
             clearTimeout(settle);
-            root.style.overflowAnchor = oldAnchor;
+            root.style.overflowAnchor = previousAnchor;
             if (canRestore) history.scrollRestoration = priorRestore;
-            removeEventListener("pointerdown", release);
-            removeEventListener("touchstart", release);
-            removeEventListener("wheel", release);
-            removeEventListener("keydown", releaseOnScrollKey);
+            for (const name of ["pointerdown", "touchstart", "wheel", "click"])
+              removeEventListener(name, releaseOnInput, true);
+            removeEventListener("keydown", releaseOnScrollKey, true);
+            removeEventListener("scroll", toTop);
             removeEventListener("pagehide", release);
           };
-          const releaseOnScrollKey = event => { if (keys.has(event.key)) release(); };
-          addEventListener("pointerdown", release, { passive: true });
-          addEventListener("touchstart", release, { passive: true });
-          addEventListener("wheel", release, { passive: true });
-          addEventListener("keydown", releaseOnScrollKey);
+          const releaseOnInput = event => { if (event.isTrusted) release(); };
+          const releaseOnScrollKey = event => { if (event.isTrusted && keys.has(event.key)) release(); };
+          for (const name of ["pointerdown", "touchstart", "wheel", "click"])
+            addEventListener(name, releaseOnInput, { capture: true, passive: true });
+          addEventListener("keydown", releaseOnScrollKey, true);
+          // Catch delayed WebKit restoration and late layout adjustments,
+          // but stop before the first actual touch, click or scroll gesture.
+          addEventListener("scroll", toTop, { passive: true });
           addEventListener("pagehide", release, { once: true });
+          toTop();
           document.addEventListener("DOMContentLoaded", toTop, { once: true });
           addEventListener("pageshow", event => {
             if (event.persisted || !active) return;
             toTop();
             requestAnimationFrame(() => { toTop(); requestAnimationFrame(toTop); });
-            // WebKit can restore after pageshow and after rail sizing.
-            settle = setTimeout(() => { toTop(); release(); }, 220);
+            settle = setTimeout(() => { toTop(); release(); }, 500);
           }, { once: true });
         }
-        let sectionTap = "";
-        const markSection = () => {
-          if (!sectionTap || sectionTap !== location.hash) return;
-          sectionTap = "";
-          try {
-            history.replaceState({ ...history.state, [sectionKey]: location.hash }, "", location.href);
-          } catch (_) { /* browsers with limited History access still follow the anchor */ }
-        };
-        document.addEventListener("click", event => {
-          if (event.defaultPrevented || event.button !== 0 ||
-              event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          const anchor = event.target.closest?.('a[href^="#"]');
-          const hash = anchor?.getAttribute("href");
-          if (!hash || hash.length < 2 || anchor.target || anchor.hasAttribute("download")) return;
-          sectionTap = hash;
-          if (hash === location.hash) markSection();
-        });
-        addEventListener("hashchange", () => {
-          markSection();
-          sectionTap = "";
-        });
         var d = document.documentElement,
           c = navigator.connection || {};
         if (
@@ -1691,7 +1672,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
 .cl-assembly-emblem::before,.cl-assembly-emblem::after {content:"";position:absolute;inset:-4%;border:1px solid #9bc7ff80;border-radius:32%;transform:rotate(13deg);pointer-events:none;}
 .cl-assembly-emblem::after {inset:-10%;border-color:#9c84ff77;transform:rotate(-12deg);}
 .cl-assembly-emblem img {width:100%;height:100%;object-fit:cover;border-radius:26%;border:1px solid #86e5ff9c;box-shadow:0 12px 40px #252155b0;}
-.cl-assembly-code {display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;}
+.cl-assembly-code {position:absolute;display:block;visibility:hidden;pointer-events:none;z-index:4;inset-block:calc(-1 * clamp(90px,17vh,170px));inset-inline-start:50%;transform:translateX(-50%);width:min(calc(100% + 180px),calc(100vw - 12px));height:calc(100% + 2 * clamp(90px,17vh,170px));}
 .cl-code-card .cl-assembly-frame,.cl-code-card .cl-assembly-slash,.cl-code-card .cl-assembly-impact {display:none;}
 .cl-code-card .cl-assembly-globe {position:absolute;inset:-25%;width:150%;height:150%;z-index:-1;opacity:.40;pointer-events:none;}
 .cl-code-card .cl-profile-check {width:21%;z-index:3;}
@@ -1704,7 +1685,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
     box-shadow:inset 0 2px 0 #bee7ff59;
     animation-name:cl-build-frame;
   }
-  .cl-code-card.is-scrubbing .cl-assembly-code.is-drawing {display:block;}
+  .cl-code-card.is-scrubbing .cl-assembly-code.is-drawing {visibility:visible;}
   #clHome .cl-code-card.is-scrubbing .cl-story-panel::before {animation-name:cl-build-grid;}
   .cl-code-card.is-scrubbing .cl-story-copy {animation-name:cl-build-content;}
   .cl-code-card.is-scrubbing .cl-assembly-emblem > img {animation-name:cl-avatar-arrive;}
@@ -2057,9 +2038,9 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
         </div>
       </section>
       <section id="clCodeCard" class="cl-story cl-code-card" aria-labelledby="cl-story-title">
+        <canvas class="cl-assembly-code" aria-hidden="true"></canvas>
         <div class="cl-story-panel">
           <div class="cl-assembly-frame" aria-hidden="true"></div>
-          <canvas class="cl-assembly-code" aria-hidden="true"></canvas>
           <div class="cl-story-copy">
             <p>CRIPERLEGEND / THƯ VIỆN iOS</p>
             <h2 id="cl-story-title">CRIPERLEGEND<span>Chuyên Cung Cấp Hỗ Trợ Kéo Tâm</span></h2>
@@ -2907,6 +2888,6 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
       </div>
     </div>
     <div class="copy-toast" id="copyToast">✅ Đã sao chép!</div>
-    <script charset="UTF-8" defer src="script.js?v=20261208-burst"></script>
+    <script charset="UTF-8" defer src="script.js?v=20261208-wideburst"></script>
   </body>
 </html>
