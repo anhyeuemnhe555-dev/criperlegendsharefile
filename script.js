@@ -1,5 +1,6 @@
 const html=document.documentElement;
-const saved=localStorage.getItem('cl-theme')||'light';
+let saved='light';
+try{if(localStorage.getItem('cl-theme')==='dark')saved='dark';}catch{}
 html.setAttribute('data-theme',saved);
 const themeToggle=document.getElementById('themeToggle');
 if(themeToggle){
@@ -8,7 +9,7 @@ if(themeToggle){
     try{localStorage.setItem('cl-theme',n)}catch(e){}
     themeToggle.setAttribute('aria-checked',n==='light'?'true':'false');
     const m=document.querySelector('meta[name="theme-color"]');
-    if(m)m.setAttribute('content',n==='dark'?'#0a1626':'#f7fbff');
+    if(m)m.setAttribute('content',n==='dark'?'#0a1626':'#fcfdff');
   };
   themeToggle.setAttribute('role','switch');
   applyTheme(saved);
@@ -1014,6 +1015,15 @@ const clSound=(()=>{
           r.active=r.pin.offsetHeight+stickyTop+12<=innerHeight&&r.track.scrollWidth>r.track.clientWidth;
           if(!r.active)r.track.style.removeProperty('--file-card-height');
         }else r.active=false;
+      }else if(mobile.matches&&(r.kind==='clIconShowcase'||r.kind==='feedback')){
+        // Restore native vertical scroll progress on touch. Measure the pinned
+        // layout (not its swipe fallback), but don't pin a too-tall panel.
+        const candidate=canPin&&!!r.pin;
+        r.stage.classList.toggle('cl-vertical',candidate);
+        if(candidate){
+          const top=parseFloat(getComputedStyle(r.pin).top)||64;
+          r.active=r.pin.offsetHeight+top+12<=innerHeight&&r.track.scrollWidth>r.track.clientWidth+1;
+        }else r.active=false;
       }else{
         const fits=r.pin&&r.pin.offsetHeight+62<innerHeight;
         r.active=on&&!!r.pin&&(!isContact(r)||fits);
@@ -1184,7 +1194,8 @@ const clSound=(()=>{
     ticket=0;
     const y=Math.max(0,scrollY), d=y-anchor;
     if(y<32||menu.open){header.classList.remove('cl-top-away');anchor=y;return;}
-    if(Math.abs(d)<18)return;
+    // Hide after a deliberate downward scroll; reveal promptly on return.
+    if(d>-7&&d<24)return;
     header.classList.toggle('cl-top-away',d>0);
     anchor=y;
   };
@@ -1236,47 +1247,174 @@ const clSound=(()=>{
   apply(en);
 })();
 
-// Replay after a complete exit, but not while a scroll hovers at the trigger threshold.
+// Scroll-linked assembly: the same timeline plays in either direction.
 (() => {
   const card=document.querySelector('.cl-code-card');
-  if(!card||!('IntersectionObserver' in window))return;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  let armed=true, inView=false, cleanup;
-  const clear=()=>{clearTimeout(cleanup);card.classList.remove('is-assembling');};
-  const prime=()=>card.classList.toggle('is-queued',!reduce.matches);
-  const enter=.01;
-  prime();
-  const watch=new IntersectionObserver(entries=>{
-    for(const e of entries) {
-      if(!e.isIntersecting) {
-        armed=true;inView=false;clear();prime();
-        continue;
-      }
-      inView=true;
-      if(e.intersectionRatio<enter||!armed)continue;
-      armed=false;
-      card.classList.remove('is-queued');
-      if(reduce.matches){card.dataset.composed='static';continue;}
-      card.dataset.composed='animated';
-      card.classList.add('is-assembling');
-      cleanup=setTimeout(clear,2860);
+  if(!card||!('IntersectionObserver' in window)||!('ResizeObserver' in window)||!CSS.supports('animation-play-state','paused'))return;
+  const canvas=card.querySelector('.cl-assembly-code'),ctx=canvas?.getContext('2d');
+  if(!ctx)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const compact=matchMedia('(max-width:700px), (pointer:coarse)');
+  const clamp=n=>Math.max(0,Math.min(1,n));
+  const soft=n=>{n=clamp(n);return n*n*(3-2*n);};
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const code=['const archive = [];','await assets.ready();','frame.compose();','layout.snap("ready");',
+    '<section class="criper">','mount(archive);','status = "READY";','render(&library);',
+    'theme = "blue";','avatar.decode();','compose({ glow });','const title = "CriperLegend";',
+    'import { motion }','scene.connect();','write(buffer);','</section>'];
+  let width=1,height=1,dpr=1,near=false,visible=false,raf=0,last=0,progress=null,lines=[],themeIsLight;
+  let quietUntil=0;
+  function seed(value) {
+    let n=value;
+    return ()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);
+  }
+  function setup(light) {
+    themeIsLight=light;
+    const rand=seed(14037),count=compact.matches?34:58;
+    const colors=light?['#084eb7','#0759c7','#06694e','#164886']:['#baf2ff','#8acbff','#a8f2d1','#d9efff'];
+    const font=compact.matches?10:13, lineHeight=font+4;
+    // Cache both identical glyphs and their color variants; only draw images while scrolling.
+    const glyphs=code.map((label,i)=>{
+      const sprite=document.createElement('canvas');
+      const ink=sprite.getContext('2d');
+      ink.font='700 '+font+'px ui-monospace, monospace';
+      const w=Math.ceil(ink.measureText(label).width)+3;
+      sprite.width=Math.ceil(w*dpr);sprite.height=Math.ceil(lineHeight*dpr);
+      ink.scale(dpr,dpr);ink.font='700 '+font+'px ui-monospace, monospace';
+      ink.textBaseline='middle';ink.fillStyle=colors[i%colors.length];
+      ink.fillText(label,1,lineHeight*.5);
+      return {sprite,w,h:lineHeight};
+    });
+    lines=Array.from({length:count},(_,i)=>({
+      glyph:glyphs[i%glyphs.length], angle:(i/count+rand()*.085)*Math.PI*2,
+      radius:.61+rand()*.72, curve:(rand()-.5)*1.85,
+      start:rand()*.24, end:.462+rand()*.035, slant:(rand()-.5)*1.9, gain:.65+rand()*.35
+    }));
+  }
+  const sparks=Array.from({length:compact.matches?24:36},(_,i)=>{
+    const rand=seed(6217+i*11719);
+    return {angle:i*2.39996,range:.38+rand()*.57,phase:rand()*.1,light:i%5===0};
+  });
+  function draw(p) {
+    const drawing=visible&&p>.005&&p<.79;
+    canvas.classList.toggle('is-drawing',drawing);
+    if(!drawing)return;
+    const light=document.documentElement.dataset.theme!=='dark';
+    if(light!==themeIsLight||!lines.length)setup(light);
+    ctx.clearRect(0,0,width,height);
+    const x0=width*.5,y0=height*.51;
+    for(const line of lines) {
+      const t=(p-line.start)/(line.end-line.start);
+      if(t<=0||t>=1)continue;
+      const angle=line.angle+Math.sin(t*2.7)*line.curve;
+      const r=(1-t*t)*line.radius;
+      const x=x0+Math.cos(angle)*r*width*.58,y=y0+Math.sin(angle)*r*height*.72;
+      const scale=mix(1.12,.24,Math.pow(t,2.3));
+      ctx.globalAlpha=soft(t/.14)*(1-soft((t-.78)/.22))*line.gain;
+      ctx.setTransform(dpr,0,0,dpr,x*dpr,y*dpr);
+      ctx.rotate(line.slant*(1-t)+Math.sin(t*10+line.angle)*.19);
+      const g=line.glyph;
+      ctx.drawImage(g.sprite,-g.w*scale*.5,-g.h*scale*.5,g.w*scale,g.h*scale);
     }
-  },{threshold:[0,enter]});
-  // Sync short synthesized sounds to the visual phases. clSound owns consent and volume.
-  card.addEventListener('animationstart',event=>{
-    if(!card.classList.contains('is-assembling')||reduce.matches)return;
-    if(event.animationName==='cl-line-dock'&&event.target.matches('.cl-assembly-code span:first-child'))clSound(360,595,.15);
-    if(event.animationName==='cl-build-frame')clSound(430,740,.20);
-    if(event.animationName==='cl-avatar-slash')clSound(680,155,.25);
-    if(event.animationName==='cl-avatar-impact')clSound(392,660,.19);
-  });
-  card.addEventListener('animationend',event=>{
-    if(event.animationName==='cl-orbit-arrive'&&event.pseudoElement==='::after')clear();
-  });
-  reduce.addEventListener?.('change',()=>{
-    clear();
-    if(reduce.matches){card.classList.remove('is-queued');card.dataset.composed='static';}
-    else if(!inView){armed=true;prime();}
-  });
-  watch.observe(card);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const energy=soft((p-.38)/.133)*(1-soft((p-.535)/.14));
+    if(energy>0) {
+      const boom=soft((p-.49)/.085),r=4+Math.min(width,height)*(.075+.38*boom);
+      const core=ctx.createRadialGradient(x0,y0,0,x0,y0,r);
+      core.addColorStop(0,light?'#fff':'#f6ffff');
+      core.addColorStop(.16,light?'#ecfcff':'#dcffff');
+      core.addColorStop(.29,light?'#128cff':'#6defff');
+      core.addColorStop(.55,light?'#3baeff90':'#3abfff8c');
+      core.addColorStop(1,'#1da9ff00');
+      ctx.globalAlpha=energy;ctx.fillStyle=core;
+      ctx.fillRect(x0-r,y0-r,r*2,r*2);
+    }
+    if(p>.49&&p<.79) {
+      const t=clamp((p-.49)/.3), spread=1-Math.pow(1-t,4), scale=Math.min(width,height);
+      for(let i=0;i<3;i++) {
+        const u=clamp((t-i*.105)/(1-i*.105));
+        if(!u||u===1)continue;
+        const r=3+scale*(.32+i*.043)*(1-Math.pow(1-u,2.5));
+        ctx.globalAlpha=(1-u)*(.78-i*.17);
+        ctx.strokeStyle=i===1?(light?'#0b845e':'#93f6d7'):(light?'#076cea':'#8edfff');
+        ctx.lineWidth=i===0?2:1;
+        ctx.beginPath();ctx.ellipse(x0,y0,r*1.65,r,-.12,0,Math.PI*2);ctx.stroke();
+      }
+      for(const s of sparks) {
+        const d=spread*s.range,tail=Math.max(0,d-(1-t)*.18),dx=Math.cos(s.angle)*width*.57,dy=Math.sin(s.angle)*height*.65;
+        ctx.globalAlpha=(1-t)*(1-s.phase*5);
+        ctx.strokeStyle=s.light?(light?'#0e9366':'#a1f5d9'):(light?'#0a67e6':'#98dcff');
+        ctx.lineWidth=s.light?2:1.35;
+        ctx.beginPath();ctx.moveTo(x0+dx*tail,y0+dy*tail);ctx.lineTo(x0+dx*d,y0+dy*d);ctx.stroke();
+      }
+    }
+    ctx.globalAlpha=1;
+  }
+  function layout() {
+    const box=card.querySelector('.cl-story-panel').getBoundingClientRect();
+    width=Math.max(1,box.width);height=Math.max(1,box.height);
+    dpr=Math.min(devicePixelRatio||1,compact.matches?1.35:1.5);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);lines=[];
+  }
+  function position() {
+    const rect=card.getBoundingClientRect(),h=window.innerHeight||document.documentElement.clientHeight;
+    visible=rect.bottom>0&&rect.top<h;
+    const travel=Math.min(h*.66,Math.max(210,rect.height*.56+h*.34));
+    return clamp((h*.98-(rect.top+Math.min(rect.height*.30,h*.25)))/travel);
+  }
+  function render(p) {
+    // At each end restore normal styling or keep the start primed; the globe runs only onscreen.
+    card.classList.toggle('is-scrubbing',p<1);
+    card.classList.toggle('is-orbiting',p>=.985&&visible);
+    if(p<1)card.style.setProperty('--cl-scene-time',(-1000*p).toFixed(2)+'ms');
+    else card.style.removeProperty('--cl-scene-time');
+    draw(p);
+  }
+  function tick(now) {
+    raf=0;
+    if(reduced.matches)return;
+    const goal=position(),prev=progress,ms=last?Math.min(50,now-last):17;
+    last=now;
+    const delta=prev===null?0:goal-prev;
+    // Brief catch-up makes touch scroll smooth without swallowing the burst on a quick flick.
+    const step=Math.sign(delta)*Math.min(Math.abs(delta), Math.max(Math.abs(delta)*Math.min(1,ms/78),.002),ms/350);
+    progress=prev===null||!visible||Math.abs(delta-step)<.002?goal:clamp(prev+step);
+    if(prev!==null&&visible&&now>=quietUntil) {
+      if(prev<.496&&progress>=.496){clSound(290,74,.3);clSound(680,260,.19);quietUntil=now+155;}
+      else if(prev>=.496&&progress<.496){clSound(132,460,.18);quietUntil=now+155;}
+      else if(prev<.11&&progress>=.11){clSound(215,520,.16);quietUntil=now+95;}
+      else if(prev<.91&&progress>=.91){clSound(515,780,.17);quietUntil=now+95;}
+    }
+    render(progress);
+    if(visible&&Math.abs(goal-progress)>.002)raf=requestAnimationFrame(tick);
+    else last=0;
+  }
+  const schedule=()=>{if(near&&!reduced.matches&&!raf)raf=requestAnimationFrame(tick);};
+  const watch=new IntersectionObserver(entries=>{
+    near=entries[entries.length-1].isIntersecting;
+    if(near)schedule();
+    else {
+      if(raf)cancelAnimationFrame(raf);
+      raf=0;last=0;visible=false;progress=position();render(progress);
+    }
+  },{rootMargin:'160px 0px'});
+  const onResize=()=>{layout();schedule();};
+  function configure(){
+    if(reduced.matches) {
+      watch.disconnect();if(raf)cancelAnimationFrame(raf);
+      raf=0;last=0;progress=null;near=false;
+      card.classList.remove('is-scrubbing','is-orbiting');
+      card.style.removeProperty('--cl-scene-time');canvas.classList.remove('is-drawing');
+      return;
+    }
+    layout();progress=position();render(progress);watch.observe(card);
+  }
+  new ResizeObserver(onResize).observe(card);
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',onResize,{passive:true});
+  new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  reduced.addEventListener?.('change',configure);
+  compact.addEventListener?.('change',onResize);
+  configure();
 })();
