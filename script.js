@@ -8,7 +8,7 @@ if(themeToggle){
     try{localStorage.setItem('cl-theme',n)}catch(e){}
     themeToggle.setAttribute('aria-checked',n==='light'?'true':'false');
     const m=document.querySelector('meta[name="theme-color"]');
-    if(m)m.setAttribute('content',n==='dark'?'#081522':'#f5fafc');
+    if(m)m.setAttribute('content',n==='dark'?'#0a1626':'#f7fbff');
   };
   themeToggle.setAttribute('role','switch');
   applyTheme(saved);
@@ -35,7 +35,7 @@ document.addEventListener('pointerdown',function(e){
 });
 
 function initReveal(){
-  document.querySelectorAll('.cl-story-copy > p,.cl-story-copy > h2,.cl-showcase-head > h2,#page-contact .sec-head,#page-zalo .sec-head,.cl-signoff > *').forEach(el=>el.classList.add('reveal','cl-text-in'));
+  document.querySelectorAll('.cl-showcase-head > h2,#page-contact .sec-head,#page-zalo .sec-head,.cl-signoff > *').forEach(el=>el.classList.add('reveal','cl-text-in'));
   if('IntersectionObserver' in window){
     obs=new IntersectionObserver(entries=>{
       entries.forEach(e=>{
@@ -830,7 +830,7 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
 /* ===== V4: thanh tiến trình cuộn + hạt sáng nổi ===== */
 (function(){
   const root=document.documentElement;
-  const calm=root.classList.contains('perf-lite')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const calm=root.classList.contains('perf-lite')||matchMedia('(prefers-reduced-motion:reduce), (max-width:700px), (pointer:coarse)').matches;
   const layer=document.querySelector('.bg-layer');
   if(calm||!layer)return;
   const box=document.createElement('div');
@@ -879,22 +879,21 @@ const clSound=(()=>{
 /* One native vertical scroll moves each scene. No wheel interception or drag. */
 (() => {
   const root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const story=document.querySelector('.cl-story'), scene=story?.querySelector('.cl-story-panel');
 
-  const trackQuery='.cl-showcase-track, #clContactRail .cl-social-portraits';
+  const trackQuery='.cl-showcase-track:not(#cl-file-track), #clContactRail .cl-social-portraits';
   const rails=[...document.querySelectorAll(trackQuery)].map(track=>{
     const stage=track.closest('.cl-showcase,#clContactRail'),pin=stage.querySelector('.cl-scroll-pin');
     return {track,stage,pin,slides:[...track.querySelectorAll('.cl-slide,.cl-contact-portrait')],kind:stage.id,active:false,left:0,first:0,end:0};
   });
-  let frame=0,layoutFrame=0,storyRun=0,storyTop=0,storyOn=false,storyStart=0,storyProgress=-1,lastY=null,lastTime=0;
+  let frame=0,layoutFrame=0,lastY=null,lastTime=0;
   const clamp=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n));
-  const curve=n=>{n=clamp(n);return n*n*(3-2*n);};
   const isContact=r=>r.kind==='clContactRail';
   const usesTransform=r=>r.kind!=='clFileShowcase';
   const center=(r,left)=>left+r.width/2;
   const feedbackRail=rails.find(r=>r.kind==='feedback');
   const hero=document.querySelector('#clHome .hero');
   let heroTop=0,heroHeight=0,heroLast=-1;
+  const mobile=matchMedia('(max-width:700px), (pointer:coarse)');
   const touch=matchMedia('(pointer:coarse)');
   let layoutWidth=0,layoutHeight=0,viewportResizeTimer=0;
   function viewportResize(){
@@ -905,39 +904,6 @@ const clSound=(()=>{
       viewportResizeTimer=setTimeout(()=>{if(Math.abs(innerHeight-layoutHeight)>112)requestLayout();},240);
     }
   }
-  const renderRift=p=>{
-    if(p>storyProgress && storyProgress>=0 && p-storyProgress<.25){
-      if(storyProgress<.24 && p>=.24)clSound(680,155,.25);
-      if(storyProgress<.55 && p>=.55)clSound(392,660,.19);
-    }
-    if(p===storyProgress)return;
-    storyProgress=p;
-    const t=(from,to)=>curve((p-from)/(to-from));
-    const reveal=t(.40,.76),cut=t(.025,.22),voidOpen=t(.16,.39);
-    const seam=t(.02,.09)*(1-t(.24,.36));
-    const flicker=[0,1,-2,0,2,-1,0][Math.floor(p*96)%7];
-    const styles={
-      '--rift-stroke':(1-cut).toFixed(3),
-      '--rift-alpha':(1-t(.60,.81)).toFixed(3),
-      '--rift-seam':seam.toFixed(3),
-      '--rift-depth':t(.12,.28).toFixed(3),
-      '--rift-tear':(.018+.982*voidOpen).toFixed(3),
-      '--rift-code':(t(.26,.40)*(1-t(.50,.72))).toFixed(3),
-      '--impact-travel':t(.19,.44).toFixed(3),
-      '--impact-opacity':(t(.17,.27)*(1-t(.37,.58))).toFixed(3),
-      '--impact-heat':(.85*t(.40,.54)*(1-t(.57,.76))).toFixed(3),
-      '--impact-size':(.55+.62*t(.40,.62)).toFixed(3),
-      '--rift-glitch':(p>.27&&p<.57?flicker:0)+'px',
-      '--rift-avatar':t(.39,.53).toFixed(3),
-      '--rift-scale':(.20+.8*reveal).toFixed(3),
-      '--rift-rise':(27*(1-reveal)).toFixed(1)+'px',
-      '--rift-turn':(-29*(1-reveal)).toFixed(1)+'deg',
-      '--rift-beat1':t(.68,.8).toFixed(3),
-      '--rift-beat2':t(.77,.89).toFixed(3),
-      '--rift-beat3':t(.86,1).toFixed(3)
-    };
-    for(const [name,value] of Object.entries(styles))story.style.setProperty(name,value);
-  };
   function draw(now){
     frame=0;
     const y=Math.max(0,scrollY),dy=lastY===null?Infinity:y-lastY;
@@ -955,14 +921,13 @@ const clSound=(()=>{
         hero.style.setProperty('--hero-angle',(progress*(touch.matches?3:7)).toFixed(1)+'deg');
       }
     }
-    if(storyOn)renderRift(clamp((y-storyStart+storyTop)/storyRun));
     for(const r of rails){
       if(!r.active||!r.metrics?.length)continue;
       const p=clamp((y-r.start+r.top)/r.travel),target=p*r.maxLeft;
       const onscreen=y+innerHeight>=r.start&&y<=r.start+r.travel+r.pinHeight;
       if(r===feedbackRail&&onscreen){
         if(dy&&r.auto){r.auto=false;r.rejoin=!jump;}
-        if(!dy&&r.maxLeft>0&&root.classList.contains('cl-at-rest')&&r.stage.matches('.cl-motion-visible:not(.cl-motion-paused):not(:focus-within)')&&!r.hover){
+        if(!dy&&!touch.matches&&!document.hidden&&r.maxLeft>0&&root.classList.contains('cl-at-rest')&&r.stage.matches('.cl-motion-visible:not(.cl-motion-paused):not(:focus-within)')&&!r.hover){
           if(r.left<=0)r.dir=1;
           if(r.left>=r.maxLeft)r.dir=-1;
           r.left=clamp(r.left+(r.dir||1)*dt*.020,0,r.maxLeft);
@@ -1030,31 +995,16 @@ const clSound=(()=>{
     }
     if(moving)schedule();
   }
-  function schedule(){if(!frame)frame=requestAnimationFrame(draw);}
+  function schedule(){if(!frame&&!mobile.matches&&!reduced.matches&&!root.classList.contains("perf-lite")&&!document.hidden)frame=requestAnimationFrame(draw);}
   function requestLayout(){if(!layoutFrame)layoutFrame=requestAnimationFrame(layout);}
   function layout(){
     layoutFrame=0;layoutWidth=innerWidth;layoutHeight=innerHeight;
-    const on=!reduced.matches&&CSS.supports('overflow','clip')&&CSS.supports('height','1svh');
+    const on=!mobile.matches&&!reduced.matches&&!root.classList.contains('perf-lite')&&CSS.supports('overflow','clip')&&CSS.supports('height','1svh');
     root.classList.toggle('cl-vertical-ready',on);
-    if(scene){
-      const sh=scene.offsetHeight;
-      storyOn=on&&innerHeight>sh+95;
-      story.classList.toggle('cl-story-live',storyOn);
-      if(storyOn){
-        storyTop=parseFloat(getComputedStyle(scene).top)||58;
-        storyRun=innerWidth<=640?Math.round(Math.min(235,innerHeight*.30)):Math.max(320,Math.round(innerHeight*.58));
-        story.style.setProperty('--cl-story-height',sh+'px');
-        story.style.setProperty('--cl-story-run',storyRun+'px');
-      }
-    }
     for(const r of rails){
-      if(r.kind==='clFileShowcase'){
-        r.track.style.removeProperty('--file-card-height');
-        r.track.style.setProperty('--file-card-height',Math.max(...r.slides.map(slide=>slide.offsetHeight),0)+'px');
-      }
-      const compact=r.kind==='clFileShowcase'&&!r.active?(r.pin.firstElementChild?.offsetHeight||0)+Math.max(...r.slides.map(s=>s.offsetHeight),0)+85:r.pin?.offsetHeight||Infinity;
-      const fits=r.pin&&compact+62<innerHeight;
-      r.active=on&&!!r.pin&&((!isContact(r)&&r.kind!=='clFileShowcase')||fits);
+      const wasActive=r.active;
+      const fits=r.pin&&r.pin.offsetHeight+62<innerHeight;
+      r.active=on&&!!r.pin&&(!isContact(r)||fits);
       r.stage.classList.toggle('cl-vertical',r.active);
       if(r.active){
         r.track.removeAttribute('tabindex');
@@ -1068,15 +1018,16 @@ const clSound=(()=>{
         r.pinHeight=r.pin.offsetHeight;
         r.stage.style.setProperty('--cl-travel',r.travel+'px');
         r.stage.style.setProperty('--cl-pin-size',r.pinHeight+'px');
-      }else{
+      }else if(wasActive){
         r.left=0;
         r.track.style.removeProperty('--rail-shift');
-        if(!isContact(r))r.track.scrollLeft=0;
+        if(!isContact(r))r.track.tabIndex=0;
+        r.stage.style.removeProperty('--cl-travel');
       }
     }
     const y=scrollY;
-    if(hero){heroTop=y+hero.getBoundingClientRect().top;heroHeight=hero.offsetHeight;heroLast=-1;}
-    if(storyOn)storyStart=y+story.getBoundingClientRect().top;
+    if(hero&&on){heroTop=y+hero.getBoundingClientRect().top;heroHeight=hero.offsetHeight;heroLast=-1;}
+    else if(hero){heroHeight=0;for(const p of ['--hero-rise','--hero-fall','--hero-angle'])hero.style.removeProperty(p);}
     for(const r of rails){
       if(!r.active)continue;
       const b=r.track.getBoundingClientRect(),base=usesTransform(r)?0:r.track.scrollLeft;
@@ -1117,11 +1068,11 @@ const clSound=(()=>{
   addEventListener('cl-layout',requestLayout);
   addEventListener('load',requestLayout,{once:true});
   reduced.addEventListener?.('change',requestLayout);
+  mobile.addEventListener?.('change',requestLayout);
   if('ResizeObserver' in window){
     const obs=new ResizeObserver(requestLayout);
     const wrap=document.querySelector('#clHome');
     if(wrap)obs.observe(wrap);
-    if(scene)obs.observe(scene);
     for(const r of rails)if(r.pin)obs.observe(r.pin);
   }
   layout();
@@ -1235,7 +1186,8 @@ const clSound=(()=>{
     ['#cl-story-title span','iOS aim settings and files'],
     ['#cl-showcase-title','Aim settings'],
     ['#cl-file-title','Free files'],
-    ['.cl-file-note','Scroll to browse 17 files.'],
+    ['.cl-file-note','Swipe or use the arrows to browse 17 files.'],
+    ['.cl-mobile-swipe','Swipe to see more →'],
     ['.cl-top-menu nav a[href="#clIconShowcase"]','Aim settings'],
     ['.cl-top-menu nav a[href="#page-file"]','Free files'],
     ['.cl-top-menu nav a[href="#page-zalo"]','Zalo group'],
@@ -1267,4 +1219,79 @@ const clSound=(()=>{
   try{en=localStorage.getItem('cl-language')==='en';}catch{}
   button.addEventListener('click',()=>{en=!en;try{localStorage.setItem('cl-language',en?'en':'vi');}catch{}apply(en);});
   apply(en);
+})();
+
+// The file library moves by touch, keyboard, or arrows without owning vertical scroll.
+(() => {
+  const track=document.querySelector('#cl-file-track'), nav=document.querySelector('.cl-library-nav');
+  if(!track||!nav)return;
+  const cards=[...track.querySelectorAll('.cl-slide')];
+  if(cards.length<2)return;
+  const prev=nav.querySelector('[data-file-step="-1"]'),next=nav.querySelector('[data-file-step="1"]'),count=nav.querySelector('output');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let starts=[],index=0,max=0,frame=0,target=null;
+  const short=n=>String(n).padStart(2,'0');
+  function paint(){
+    frame=0;
+    const left=track.scrollLeft;
+    if(target!==null&&Math.abs(left-target)<2)target=null;
+    index=starts.reduce((best,n,i)=>Math.abs(n-left)<Math.abs(starts[best]-left)?i:best,0);
+    if(left>=max-2)index=cards.length-1;
+    count.textContent=short(index+1)+'/'+short(cards.length);
+    prev.disabled=left<=2;
+    next.disabled=left>=max-2;
+  }
+  function layout(){
+    const origin=cards[0].offsetLeft;
+    max=Math.max(0,track.scrollWidth-track.clientWidth);
+    starts=cards.map(card=>Math.min(max,card.offsetLeft-origin));
+    target=null;
+    nav.hidden=max<4;
+    paint();
+  }
+  function step(direction){
+    const at=target??track.scrollLeft;
+    const destination=direction>0?starts.find(n=>n>at+8):[...starts].reverse().find(n=>n<at-8);
+    target=destination??(direction>0?max:0);
+    track.scrollTo({left:target,behavior:motion.matches?'instant':'smooth'});
+  }
+  prev.addEventListener('click',()=>step(-1));
+  next.addEventListener('click',()=>step(1));
+  track.addEventListener('keydown',event=>{
+    if(event.target!==track||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();
+    step(event.key==='ArrowRight'?1:-1);
+  });
+  track.addEventListener('pointerdown',()=>{target=null;},{passive:true});
+  track.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(paint);},{passive:true});
+  const language=()=>{
+    const en=document.documentElement.lang==='en';
+    prev.setAttribute('aria-label',en?'Previous file':'File trước');
+    next.setAttribute('aria-label',en?'Next file':'File tiếp theo');
+    count.setAttribute('aria-label',en?'Library position':'Vị trí trong thư viện');
+  };
+  new MutationObserver(language).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  language();
+  if('ResizeObserver'in window)new ResizeObserver(layout).observe(track);
+  else addEventListener('resize',layout,{passive:true});
+  layout();
+})();
+
+// A single, viewport-triggered composition. No scroll polling or hidden static content.
+(() => {
+  const card=document.querySelector('.cl-code-card');
+  if(!card||!('IntersectionObserver' in window))return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let done=false;
+  const clear=()=>card.classList.remove('is-assembling');
+  const watch=new IntersectionObserver(entries=>{
+    if(done||!entries.some(e=>e.isIntersecting))return;
+    done=true;watch.disconnect();
+    if(reduce.matches){card.dataset.composed='static';return;}
+    card.dataset.composed='animated';
+    card.classList.add('is-assembling');
+    setTimeout(clear,1260);
+  },{threshold:.30});
+  reduce.addEventListener?.('change',()=>{if(reduce.matches)clear();});
+  watch.observe(card);
 })();
