@@ -1280,14 +1280,14 @@ const clSound=(()=>{
     'import { motion }','scene.connect();','write(buffer);','</section>',
     'const orbit = 360;','pack(node);','let spark = true;','ctx.restore();','view.commit();',
     'emit("burst");','return frame;','sync(timeline);','rotate(-45);','nextFrame();'];
-  let width=1,height=1,dpr=1,near=false,visible=false,raf=0,last=0,progress=null,lines=[],streaks=[],themeIsLight;
+  let width=1,height=1,dpr=1,near=false,visible=false,raf=0,last=0,progress=null,lines=[],streaks=[],blast=null,themeIsLight;
   let quietUntil=0;
   function seed(value) {
     let n=value;
     return ()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);
   }
   function setup(light) {
-    themeIsLight=light;
+    themeIsLight=light;blast=null;
     const rand=seed(14037),count=compact.matches?64:98;
     const font=compact.matches?17:22,lineHeight=font+6;
     const color=i=>'hsl('+((i*137.508+208)%360).toFixed(1)+' '+(light?78:86)+'% '+(light?30:74)+'%)';
@@ -1313,16 +1313,109 @@ const clSound=(()=>{
     }));
   }
   const flyRadius=t=>1-Math.pow(t,1.47);
-  const sparks=Array.from({length:compact.matches?33:47},(_,i)=>{
-    const rand=seed(6217+i*11719);
-    return {angle:i*2.39996,range:.38+rand()*.57,phase:rand()*.1,light:i%5===0};
-  });
+  // Draw an irregular flash, then turbulent smoke and short ballistic embers.
+  // All positions are functions of scroll progress, so reverse scroll retraces the blast.
+  function makeBurstSprite(rand, palette, count) {
+    const tile=document.createElement('canvas');tile.width=tile.height=128;
+    const brush=tile.getContext('2d');
+    for(let i=0;i<count;i++){
+      const a=rand()*Math.PI*2, spread=i===0?0:Math.sqrt(rand())*31;
+      const x=64+Math.cos(a)*spread,y=64+Math.sin(a)*spread;
+      const r=i===0?38:12+rand()*17, g=brush.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,palette[i%palette.length][0]);
+      g.addColorStop(.45,palette[i%palette.length][1]);g.addColorStop(1,'#0000');
+      brush.fillStyle=g;brush.fillRect(x-r,y-r,r*2,r*2);
+    }
+    return tile;
+  }
+  function setupBlast(light) {
+    const rand=seed(212627),mobile=compact.matches;
+    const flame=[
+      makeBurstSprite(rand,[['#fffdf0','#ffdc7ac2'],['#ffc050dd','#c9411745'],['#ffed81ee','#ff8d366d']],12),
+      makeBurstSprite(rand,[['#fff8cf','#ffad4ba6'],['#eb742edb','#94372a42'],['#ffc36cdf','#ec582040']],11)
+    ];
+    const soot=light?[['#323544a7','#4c596742'],['#665752a0','#74625a30'],['#252e416f','#6c707a32']]:
+      [['#383b54aa','#69718440'],['#6a5248ac','#68495530'],['#283651a9','#a49b9640']];
+    const smoke=[makeBurstSprite(rand,soot,14),makeBurstSprite(rand,soot,16)];
+    const lobes=Array.from({length:mobile?10:17},(_,i)=>{
+      const a=(i+rand()*.8)*2.399963;
+      return {x:Math.cos(a)*(.22+rand()*.75),y:Math.sin(a)*(.25+rand()*.68),
+        delay:rand()*.18, size:.47+rand()*.69, spin:(rand()-.5)*1.6,
+        bias:(rand()-.5)*.13, gain:.42+rand()*.43};
+    });
+    const debris=Array.from({length:mobile?53:82},(_,i)=>{
+      // Clumps of particles share rough directions, but distances and lifetimes vary.
+      const a=i%4===0?rand()*Math.PI*2:lobes[i%lobes.length].spin*1.6+i*2.399963;
+      const v=.17+rand()*.78;
+      return {x:Math.cos(a)*v,y:Math.sin(a)*v*(.66+rand()*.26),delay:rand()*.21,
+        life:.34+rand()*.66,flicker:rand()*6.28,gain:.62+rand()*.38,
+        size:.65+rand()*2.7,tail:.027+rand()*.095,kind:i%7};
+    });
+    return {flame,smoke,lobes,debris};
+  }
+  function drawBlast(p,x0,y0,scale,light) {
+    const t=(p-.486)/.302;
+    if(t<=0||t>=1)return;
+    if(!blast)blast=setupBlast(light);
+    const {flame,smoke,lobes,debris}=blast;
+    const place=(tile,x,y,w,h,angle,alpha)=>{
+      if(alpha<.012)return;
+      ctx.globalAlpha=alpha;
+      ctx.setTransform(dpr,0,0,dpr,x*dpr,y*dpr);ctx.rotate(angle);
+      ctx.drawImage(tile,-w*.5,-h*.5,w,h);
+    };
+    const smokeEnd=1-soft((t-.51)/.49);
+    for(let i=0;i<lobes.length;i++){
+      const l=lobes[i],u=clamp((t-l.delay*.62)/.87);
+      if(!u||u>=1)continue;
+      const r=1-Math.pow(1-u,2.25),w=scale*l.size*(.16+.29*r);
+      const x=x0+scale*(l.x*r*.43+l.bias*u),y=y0+scale*(l.y*r*.27-.12*u);
+      place(smoke[i%2],x,y,w*1.06,w*.91,l.spin*u,soft((u-.075)/.27)*smokeEnd*l.gain*.85);
+    }
+    for(let i=0;i<lobes.length;i++){
+      const l=lobes[i],u=(t-l.delay*.62)/.55;
+      if(u<=0||u>=1)continue;
+      const r=1-Math.pow(1-u,3.0),w=scale*l.size*(.10+.33*r);
+      const x=x0+scale*l.x*r*.29,y=y0+scale*(l.y*r*.20-.04*u);
+      place(flame[i%2],x,y,w,w*(.82+.17*(i%3)),l.spin*u,
+        soft(u/.16)*(1-soft((u-.21)/.79))*l.gain*.95);
+    }
+    // Short, soft flash with no enclosing edge, star, orbit or full-screen whiteout.
+    const flash=soft(t/.037)*(1-soft((t-.075)/.18));
+    place(flame[1],x0+scale*.018,y0-scale*.013,scale*(.21+.66*t),scale*(.20+.50*t),-.27,flash*.81);
+    place(flame[0],x0-scale*.016,y0+scale*.005,scale*(.19+.54*t),scale*(.15+.51*t),.19,flash);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const ink=light?['#a83916','#ba5009','#663b2c','#cf6614','#f18c17','#bd481c','#4c5262']:
+      ['#ffa353','#ffe2ac','#ff7532','#fff0c5','#ffc477','#ff8b43','#a0b3c7'];
+    ctx.lineCap='round';
+    for(const s of debris){
+      const u=(t-s.delay)/s.life;
+      if(u<=0||u>=1)continue;
+      const drag=z=>1-Math.pow(1-z,2.15);
+      const z=Math.max(0,u-s.tail*(1-u));
+      const r=drag(u),q=drag(z);
+      const dx=s.x*width*.54,dy=s.y*height*.62;
+      const x=x0+dx*r,y=y0+dy*r+height*.21*u*u;
+      const tx=x0+dx*q,ty=y0+dy*q+height*.21*z*z;
+      const fade=soft(u/.08)*Math.pow(1-u,.79)*s.gain;
+      const blink=.78+.22*Math.sin(s.flicker+u*19);
+      ctx.globalAlpha=fade*.89*blink;ctx.strokeStyle=ink[s.kind];
+      ctx.lineWidth=s.size*(1-u*.64);
+      ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(x,y);ctx.stroke();
+      if(s.kind===2||s.kind===3){
+        const k=s.size*(1-u*.62);
+        ctx.globalAlpha=fade;ctx.fillStyle=ink[s.kind];
+        ctx.fillRect(x-k*.5,y-k*.5,k*1.45,k);
+      }
+    }
+  }
   function draw(p) {
     const drawing=visible&&p>.005&&p<.79;
     canvas.classList.toggle('is-drawing',drawing);
     if(!drawing)return;
     const light=document.documentElement.dataset.theme!=='dark';
     if(light!==themeIsLight||!lines.length)setup(light);
+    if(!blast&&p>.09&&p<.43)blast=setupBlast(light);
     ctx.clearRect(0,0,width,height);
     const x0=width*.5,y0=height*.51;
     for(const s of streaks) {
@@ -1350,57 +1443,7 @@ const clSound=(()=>{
       ctx.drawImage(line.sprite,-line.w*scale*.5,-line.h*scale*.5,line.w*scale,line.h*scale);
     }
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    const scale=Math.min(width,height), pulse=soft((p-.40)/.117)*(1-soft((p-.57)/.19));
-    if(pulse>0) {
-      const boom=soft((p-.486)/.108),r=scale*(.15+.41*boom);
-      // A saturated, dark-edged iris gives the shockwave contrast on the white page.
-      const iris=ctx.createRadialGradient(x0,y0,0,x0,y0,r*1.12);
-      iris.addColorStop(0,'#092851');iris.addColorStop(.48,light?'#124c90':'#035688');
-      iris.addColorStop(.77,light?'#1b65b3b8':'#08528ab8');iris.addColorStop(1,'#0e488600');
-      ctx.globalAlpha=pulse*.59;ctx.fillStyle=iris;ctx.fillRect(x0-r*1.12,y0-r*1.12,r*2.24,r*2.24);
-      const core=ctx.createRadialGradient(x0,y0,0,x0,y0,r);
-      core.addColorStop(0,light?'#073568':'#e7ffff');
-      core.addColorStop(.24,light?'#064ccf':'#76ebff');
-      core.addColorStop(.46,light?'#0f7cfeda':'#0898fceb');
-      core.addColorStop(.70,light?'#1e9bff55':'#22b7ff85');
-      core.addColorStop(1,'#1da9ff00');
-      ctx.globalAlpha=pulse;ctx.fillStyle=core;ctx.fillRect(x0-r,y0-r,r*2,r*2);
-      // One sharp four-point light fracture, not a full-screen flash.
-      const q=scale*(.046+.27*boom);
-      ctx.beginPath();
-      ctx.moveTo(x0-q*3.1,y0+q*.1);ctx.lineTo(x0-q*.34,y0-q*.17);
-      ctx.lineTo(x0+q*.24,y0-q*1.7);ctx.lineTo(x0+q*.32,y0-q*.12);
-      ctx.lineTo(x0+q*2.8,y0-q*.1);ctx.lineTo(x0+q*.32,y0+q*.20);
-      ctx.lineTo(x0-q*.18,y0+q*1.45);ctx.lineTo(x0-q*.31,y0+q*.20);
-      ctx.closePath();
-      ctx.fillStyle=light?'#d9f7ff':'#ebffff';ctx.fill();
-      ctx.strokeStyle=light?'#063ba1':'#49b7ff';ctx.lineWidth=2;ctx.stroke();
-    }
-    if(p>.488&&p<.80) {
-      const t=clamp((p-.488)/.312),spread=1-Math.pow(1-t,3.5);
-      for(let i=0;i<4;i++) {
-        const u=clamp((t-i*.083)/(1-i*.083));
-        if(!u||u===1)continue;
-        const r=3+scale*(.38+i*.035)*(1-Math.pow(1-u,2.55));
-        ctx.globalAlpha=soft(u/.09)*(1-u)*(.98-i*.12);
-        ctx.strokeStyle=light?['#0945b8','#007a6d','#056eed','#4d2b9c'][i]:['#a2edff','#66ffcc','#3aa6ff','#bea3ff'][i];
-        ctx.lineWidth=i===0?5:i===1?3.2:1.85;
-        ctx.beginPath();ctx.ellipse(x0,y0,r*1.72,r,-.16+i*.12,0,Math.PI*2);ctx.stroke();
-      }
-      for(const [i,s] of sparks.entries()) {
-        const d=spread*s.range,tail=Math.max(0,d-(1-t)*(.35+s.phase));
-        const dx=Math.cos(s.angle)*width*.64,dy=Math.sin(s.angle)*height*.60;
-        const x=x0+dx*d,y=y0+dy*d,tx=x0+dx*tail,ty=y0+dy*tail;
-        const q=(s.light?5:2.5)*(1-t),a=s.angle+Math.PI*.5;
-        const ink=light?['#0366da','#08755e','#d23911','#6630a6','#0055a5'][i%5]:
-          ['#94f4ff','#63ffc8','#ffc350','#d0a0ff','#74bdff'][i%5];
-        ctx.globalAlpha=(1-t)*(.78+Math.min(.2,s.phase*2));
-        ctx.fillStyle=ink;ctx.beginPath();ctx.moveTo(tx,ty);
-        ctx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q);ctx.lineTo(x+dx*.018,y+dy*.018);
-        ctx.lineTo(x-Math.cos(a)*q,y-Math.sin(a)*q);ctx.closePath();ctx.fill();
-        if(i%3===0)ctx.fillRect(x+dx*.045-q*.5,y+dy*.045-q*.5,q,q);
-      }
-    }
+    drawBlast(p,x0,y0,Math.min(width,height),light);
     ctx.globalAlpha=1;
   }
   function layout() {
