@@ -1969,20 +1969,29 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
   .cl-signoff strong > span:hover b {color:#0052a7;}
 }
 
-/* Mouse tracks the cards directly; touch keeps the browser's native swipe. */
-.cl-contact-swipe .cl-mouse-hint {display:none;}
+/* Native vertical scroll advances admin portraits when the sticky panel fits. */
 @media (any-pointer:fine) {
   #page-contact .cl-contact-strip {grid-auto-columns:clamp(172px,21vw,216px);}
-  #page-contact .cl-contact-swipe {display:block;}
-  #page-contact .cl-contact-swipe .cl-mouse-hint {display:inline;}
-  #page-contact .cl-contact-swipe .cl-touch-hint {display:none;}
 }
-#page-contact .cl-contact-strip.is-draggable,
-#page-contact .cl-contact-strip.is-draggable * {cursor:grab;}
-#page-contact .cl-contact-strip.is-draggable {user-select:none;-webkit-user-select:none;}
-#page-contact .cl-contact-strip.is-dragging,
-#page-contact .cl-contact-strip.is-dragging * {cursor:grabbing;}
-#page-contact .cl-contact-strip.is-mouse-scrolled {scroll-snap-type:none;scroll-behavior:auto;}
+#clContactRail .cl-contact-wheel-hint {display:none;}
+#clContactRail.cl-vertical .cl-contact-swipe {display:block;}
+#clContactRail.cl-vertical .cl-contact-wheel-hint {display:inline;}
+#clContactRail.cl-vertical .cl-contact-touch-hint {display:none;}
+#clContactRail:not(.cl-vertical):has(.cl-contact-strip.is-draggable) .cl-contact-swipe {display:block;}
+#clContactRail.cl-vertical .cl-scroll-pin {top:clamp(58px,10svh,90px);}
+#clContactRail.cl-vertical .cl-contact-strip {
+  overflow-x:hidden;scroll-snap-type:none;scroll-behavior:auto;
+}
+#clContactRail.cl-vertical .cl-contact-strip .cl-contact-surface {
+  transform:perspective(780px) rotateY(var(--cl-admin-yaw,0deg)) scale(var(--cl-admin-scale,1));
+}
+#clContactRail.cl-vertical .cl-contact-strip .cl-contact-portrait:focus-visible .cl-contact-surface {transform:none;}
+#clContactRail:not(.cl-vertical) .cl-contact-strip.is-draggable,
+#clContactRail:not(.cl-vertical) .cl-contact-strip.is-draggable * {cursor:grab;}
+#clContactRail:not(.cl-vertical) .cl-contact-strip.is-draggable {user-select:none;-webkit-user-select:none;}
+#clContactRail:not(.cl-vertical) .cl-contact-strip.is-dragging,
+#clContactRail:not(.cl-vertical) .cl-contact-strip.is-dragging * {cursor:grabbing;}
+#clContactRail:not(.cl-vertical) .cl-contact-strip.is-mouse-scrolled {scroll-snap-type:none;scroll-behavior:auto;}
 </style>
   </head>
   <body>
@@ -2781,7 +2790,7 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
           <div class="cl-contact-head">
             <div class="sec-head" style="margin-top: 8px">Liên Hệ Admin 👤</div>
           </div>
-          <p class="cl-contact-swipe"><span class="cl-touch-hint"><span lang="vi">Vuốt ngang để xem tất cả kênh</span><span lang="en">Swipe to see all channels</span></span><span class="cl-mouse-hint"><span lang="vi">Giữ chuột trái ngay trên thẻ rồi kéo ngang</span><span lang="en">Drag the cards left or right</span></span> <span aria-hidden="true">↔</span></p>
+          <p class="cl-contact-swipe"><span class="cl-contact-wheel-hint"><span lang="vi">Cuộn xuống để xem các kênh</span><span lang="en">Scroll down to see all channels</span> <span aria-hidden="true">↓</span></span><span class="cl-contact-touch-hint"><span lang="vi">Vuốt ngang hoặc dùng phím mũi tên để xem các kênh</span><span lang="en">Swipe or use the arrow keys to see all channels</span> <span aria-hidden="true">↔</span></span></p>
           <div class="cl-contact-strip" role="region" aria-label="Zalo, Facebook và TikTok" tabindex="0">
             <a draggable="false" class="cl-contact-portrait" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer">
               <span class="cl-contact-surface"><img src="criper-zalo-profile.webp" alt="Hồ sơ Zalo Tự Quang" width="812" height="1473" loading="lazy" draggable="false"></span>
@@ -3050,7 +3059,7 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
   rail.addEventListener('mousedown', e => {
     if (e.button !== 0) return;
     suppressClick = false;
-    if (!canDrag() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (rail.closest('#clContactRail').classList.contains('cl-vertical') || !canDrag() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     // Keep the native scrollbar usable, and don't cancel ordinary link clicks.
     if (e.target === rail && e.clientY - rail.getBoundingClientRect().top >= rail.clientHeight) return;
     end();
@@ -3061,6 +3070,6 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
   }, true);
 })();
 </script>
-<script charset="UTF-8" defer src="script.js?v=20261209-scroll-sound"></script>
+<script charset="UTF-8" defer src="script.js?v=20261209-soft-glide"></script>
   </body>
 </html>
