@@ -1969,21 +1969,20 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
   .cl-signoff strong > span:hover b {color:#0052a7;}
 }
 
-/* Contact rail: mouse drag, while touch / wheel keep using native scroll. */
+/* Mouse tracks the cards directly; touch keeps the browser's native swipe. */
 .cl-contact-swipe .cl-mouse-hint {display:none;}
 @media (any-pointer:fine) {
   #page-contact .cl-contact-strip {grid-auto-columns:clamp(172px,21vw,216px);}
   #page-contact .cl-contact-swipe {display:block;}
   #page-contact .cl-contact-swipe .cl-mouse-hint {display:inline;}
   #page-contact .cl-contact-swipe .cl-touch-hint {display:none;}
-  #page-contact .cl-contact-strip.is-draggable,
-  #page-contact .cl-contact-strip.is-draggable a {cursor:grab;}
-  #page-contact .cl-contact-strip.is-dragging,
-  #page-contact .cl-contact-strip.is-dragging a {cursor:grabbing;}
-  #page-contact .cl-contact-strip.is-dragging {
-    user-select:none;scroll-snap-type:none;scroll-behavior:auto;
-  }
 }
+#page-contact .cl-contact-strip.is-draggable,
+#page-contact .cl-contact-strip.is-draggable * {cursor:grab;}
+#page-contact .cl-contact-strip.is-draggable {user-select:none;-webkit-user-select:none;}
+#page-contact .cl-contact-strip.is-dragging,
+#page-contact .cl-contact-strip.is-dragging * {cursor:grabbing;}
+#page-contact .cl-contact-strip.is-mouse-scrolled {scroll-snap-type:none;scroll-behavior:auto;}
 </style>
   </head>
   <body>
@@ -2782,13 +2781,13 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
           <div class="cl-contact-head">
             <div class="sec-head" style="margin-top: 8px">Liên Hệ Admin 👤</div>
           </div>
-          <p class="cl-contact-swipe"><span class="cl-touch-hint"><span lang="vi">Vuốt ngang để xem tất cả kênh</span><span lang="en">Swipe to see all channels</span></span><span class="cl-mouse-hint"><span lang="vi">Giữ chuột và kéo ngang để xem tất cả kênh</span><span lang="en">Click and drag to see all channels</span></span> <span aria-hidden="true">↔</span></p>
+          <p class="cl-contact-swipe"><span class="cl-touch-hint"><span lang="vi">Vuốt ngang để xem tất cả kênh</span><span lang="en">Swipe to see all channels</span></span><span class="cl-mouse-hint"><span lang="vi">Giữ chuột trái ngay trên thẻ rồi kéo ngang</span><span lang="en">Drag the cards left or right</span></span> <span aria-hidden="true">↔</span></p>
           <div class="cl-contact-strip" role="region" aria-label="Zalo, Facebook và TikTok" tabindex="0">
-            <a class="cl-contact-portrait" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer">
+            <a draggable="false" class="cl-contact-portrait" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer">
               <span class="cl-contact-surface"><img src="criper-zalo-profile.webp" alt="Hồ sơ Zalo Tự Quang" width="812" height="1473" loading="lazy" draggable="false"></span>
               <strong>Zalo · Tự Quang</strong><small>Chạm vào ảnh để mở Zalo</small>
             </a>
-            <a class="cl-contact-portrait" href="https://www.facebook.com/share/1FvJkn9qDA/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+            <a draggable="false" class="cl-contact-portrait" href="https://www.facebook.com/share/1FvJkn9qDA/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
               <span class="cl-contact-surface cl-contact-fb">
                 <span class="cl-fb-mark" aria-hidden="true">f</span>
                 <img src="facebook-admin-avatar.jpg" alt="" width="114" height="114" loading="lazy" decoding="async" draggable="false">
@@ -2796,7 +2795,7 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
               </span>
               <strong>Facebook · TuQuang</strong><small>Chạm vào ảnh để mở Facebook</small>
             </a>
-            <a id="clTikTok1" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegend204" target="_blank" rel="noopener noreferrer">
+            <a draggable="false" id="clTikTok1" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegend204" target="_blank" rel="noopener noreferrer">
               <span class="cl-contact-surface cl-tiktok-surface has-profile" aria-hidden="true">
                 <span class="cl-tiktok-profile-top"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg><b>TikTok</b></span>
                 <img class="cl-tiktok-avatar" src="criper-avatar-704.webp" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false">
@@ -2805,7 +2804,7 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
               </span>
               <strong>TikTok Kênh 1</strong><small>@criperlegend204</small>
             </a>
-            <a id="clTikTok2" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendios" target="_blank" rel="noopener noreferrer">
+            <a draggable="false" id="clTikTok2" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendios" target="_blank" rel="noopener noreferrer">
               <span class="cl-contact-surface cl-tiktok-surface has-profile" aria-hidden="true">
                 <span class="cl-tiktok-profile-top"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg><b>TikTok</b></span>
                 <img class="cl-tiktok-avatar" src="criper-avatar-704.webp" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false">
@@ -2814,7 +2813,7 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
               </span>
               <strong>TikTok Kênh 2</strong><small>@criperlegendios</small>
             </a>
-            <a id="clTikTok3" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendver2.0" target="_blank" rel="noopener noreferrer">
+            <a draggable="false" id="clTikTok3" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendver2.0" target="_blank" rel="noopener noreferrer">
               <span class="cl-contact-surface cl-tiktok-surface has-profile" aria-hidden="true">
                 <span class="cl-tiktok-profile-top"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg><b>TikTok</b></span>
                 <img class="cl-tiktok-avatar" src="criper-avatar-704.webp" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false">
@@ -3004,57 +3003,62 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
 <script>
 (() => {
   const rail = document.querySelector('#page-contact .cl-contact-strip');
-  if (!rail || !('PointerEvent' in window)) return;
-  const canDrag = () => rail.scrollWidth - rail.clientWidth > 8;
+  if (!rail) return;
+  const canDrag = () => rail.scrollWidth - rail.clientWidth > 4;
   const update = () => rail.classList.toggle('is-draggable', canDrag());
   if ('ResizeObserver' in window) new ResizeObserver(update).observe(rail);
   else window.addEventListener('resize', update, {passive:true});
   update();
-  let swallowUntil = 0;
-  rail.addEventListener('dragstart', e => { if (canDrag()) e.preventDefault(); });
+
+  let drag = null;
+  let suppressClick = false;
+  rail.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+      suppressClick = false;
+      rail.classList.remove('is-mouse-scrolled');
+    }
+  }, {passive:true});
+  rail.addEventListener('dragstart', e => e.preventDefault());
   rail.addEventListener('click', e => {
-    if (!e.detail || e.pointerType === 'touch' || performance.now() >= swallowUntil) return;
+    if (!suppressClick || !e.detail || e.pointerType === 'touch') return;
+    suppressClick = false;
     e.preventDefault();
     e.stopImmediatePropagation();
-    swallowUntil = 0;
   }, true);
-  rail.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.pointerType !== 'mouse' || e.button !== 0) return;
-    swallowUntil = 0;
-    if (!canDrag() || e.target === rail && e.offsetY >= rail.clientHeight) return;
-    const x0 = e.clientX, y0 = e.clientY, left0 = rail.scrollLeft, id = e.pointerId;
-    const active = new AbortController();
-    const options = {signal:active.signal};
-    let dragging = false;
-    function end(e) {
-      if ('pointerId' in e && e.pointerId !== id) return;
-      active.abort();
-      if (!dragging) return;
-      swallowUntil = performance.now() + 400;
-      const left = rail.scrollLeft;
-      rail.classList.remove('is-dragging');
-      rail.scrollTo({left,behavior:'instant'});
+
+  function end() {
+    if (!drag) return;
+    drag = null;
+    rail.classList.remove('is-dragging');
+    window.removeEventListener('mousemove', move, true);
+    window.removeEventListener('mouseup', end, true);
+    window.removeEventListener('blur', end);
+  }
+  function move(e) {
+    if (!drag) return;
+    if (!(e.buttons & 1)) { end(); return; }
+    const dx = e.clientX - drag.x;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 4) return;
+      drag.moved = true;
+      suppressClick = true;
+      rail.classList.add('is-dragging','is-mouse-scrolled');
     }
-    window.addEventListener('pointermove', e => {
-      if (e.pointerId !== id) return;
-      if (!(e.buttons & 1)) return end(e);
-      const dx = e.clientX - x0, dy = Math.abs(e.clientY - y0);
-      if (!dragging) {
-        if (dy > 8 && dy > Math.abs(dx)) return end(e);
-        if (Math.abs(dx) < 7) return;
-        dragging = true;
-        rail.classList.add('is-dragging');
-        try { rail.setPointerCapture(id); } catch {}
-        window.getSelection()?.removeAllRanges();
-      }
-      e.preventDefault();
-      rail.scrollLeft = left0 - dx;
-    }, options);
-    window.addEventListener('pointerup', end, options);
-    window.addEventListener('pointercancel', end, options);
-    window.addEventListener('blur', end, options);
-    rail.addEventListener('lostpointercapture', end, options);
-  });
+    if (e.cancelable) e.preventDefault();
+    rail.scrollLeft = drag.left - dx;
+  }
+  rail.addEventListener('mousedown', e => {
+    if (e.button !== 0) return;
+    suppressClick = false;
+    if (!canDrag() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    // Keep the native scrollbar usable, and don't cancel ordinary link clicks.
+    if (e.target === rail && e.clientY - rail.getBoundingClientRect().top >= rail.clientHeight) return;
+    end();
+    drag = {x:e.clientX,left:rail.scrollLeft,moved:false};
+    window.addEventListener('mousemove', move, true);
+    window.addEventListener('mouseup', end, true);
+    window.addEventListener('blur', end);
+  }, true);
 })();
 </script>
 <script charset="UTF-8" defer src="script.js?v=20261208-emberburst"></script>
