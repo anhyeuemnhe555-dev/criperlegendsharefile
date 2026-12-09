@@ -867,8 +867,8 @@ document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
 /* Optional synthesized cues: no audio downloads and silent until enabled. */
 const clSound=(()=>{
   const button=document.querySelector(".cl-sound"), Audio=window.AudioContext||window.webkitAudioContext;
-  if(!button||!Audio)return ()=>{};
-  let context, output, enabled=false;
+  if(!button||!Audio)return Object.assign(()=>{}, {swirl:()=>{}});
+  let context, output, noise, enabled=false;
   const play=(from,to,duration)=>{
     if(!enabled||context.state!=="running"||document.hidden)return;
     const now=context.currentTime, end=now+duration;
@@ -876,6 +876,35 @@ const clSound=(()=>{
     osc.type="sine";osc.frequency.setValueAtTime(from,now);osc.frequency.exponentialRampToValueAtTime(to,end);
     gain.gain.setValueAtTime(.001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.038);gain.gain.exponentialRampToValueAtTime(.001,end);
     osc.connect(gain).connect(output);osc.start(now);osc.stop(end);
+  };
+  // Short filtered-air cue rather than a continuous scroll loop.
+  play.swirl=(kind,speed,pan)=>{
+    if(!enabled||context?.state!=="running"||document.hidden)return;
+    if(!noise){
+      const size=Math.ceil(context.sampleRate*.36);
+      noise=context.createBuffer(1,size,context.sampleRate);
+      const samples=noise.getChannelData(0);
+      let seed=23911;
+      for(let i=0;i<size;i++){
+        seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+        samples[i]=seed/2147483648-1;
+      }
+    }
+    const feedback=kind==="feedback",t=context.currentTime;
+    const start=feedback?1510:1200,down=feedback?460:315;
+    const end=t+(feedback ? .165 : .245),amp=(feedback ? .106 : .156)*(.65+speed*.35);
+    const src=context.createBufferSource(),band=context.createBiquadFilter(),g=context.createGain();
+    src.buffer=noise;band.type="bandpass";band.Q.value=.86;
+    band.frequency.setValueAtTime(start,t);
+    band.frequency.exponentialRampToValueAtTime(down,end);
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(amp,t+.04);
+    g.gain.exponentialRampToValueAtTime(.0001,end);
+    src.connect(band).connect(g);
+    if(context.createStereoPanner){
+      const stereo=context.createStereoPanner();stereo.pan.value=pan;g.connect(stereo).connect(output);
+    }else g.connect(output);
+    src.start(t,feedback ? .06 : 0);src.stop(end);
   };
   button.hidden=false;
   button.addEventListener("click",async()=>{
@@ -900,7 +929,11 @@ const clSound=(()=>{
     const stage=track.closest('.cl-showcase,#clContactRail'),pin=stage.querySelector('.cl-scroll-pin');
     return {track,stage,pin,slides:[...track.querySelectorAll('.cl-slide,.cl-contact-portrait')],kind:stage.id,active:false,left:0,first:0,end:0};
   });
-  let frame=0,layoutFrame=0,lastY=null,lastTime=0;
+  let frame=0,layoutFrame=0,lastY=null,lastTime=0,lastScrollGesture=-Infinity,lastSwirl=-Infinity;
+  const railGesture=e=>{if(e.isTrusted&&!e.ctrlKey)lastScrollGesture=performance.now();};
+  addEventListener('wheel',e=>{if(e.deltaY>0)railGesture(e);else lastScrollGesture=-Infinity;},{passive:true});
+  addEventListener('touchmove',railGesture,{passive:true});
+  addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key)&&!e.target.closest?.('input,textarea,button,[contenteditable]'))railGesture(e);});
   const clamp=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n));
   const isContact=r=>r.kind==='clContactRail';
   const usesTransform=r=>r.kind!=='clFileShowcase';
@@ -940,6 +973,16 @@ const clSound=(()=>{
       if(!r.active||!r.metrics?.length)continue;
       const p=clamp((y-r.start+r.top)/r.travel),target=p*r.maxLeft;
       const onscreen=y+innerHeight>=r.start&&y<=r.start+r.travel+r.pinHeight;
+      if(r.kind==='clIconShowcase'||r.kind==='feedback'){
+        const feedback=r.kind==='feedback',step=feedback?146:118;
+        const tick=target===0?0:1+Math.floor(target/step);
+        if(onscreen&&dy>0&&!jump&&now-lastScrollGesture<450&&
+           tick>(r.soundTick??tick)&&now-lastSwirl>210){
+          clSound.swirl(r.kind,clamp(dy/Math.max(1,dt)/2),tick%2 ? .19 : -.19);
+          lastSwirl=now;
+        }
+        r.soundTick=tick;
+      }
       if(r===feedbackRail&&onscreen){
         if(dy&&r.auto){r.auto=false;r.rejoin=!jump;}
         if(!dy&&!touch.matches&&!document.hidden&&r.maxLeft>0&&root.classList.contains('cl-at-rest')&&r.stage.matches('.cl-motion-visible:not(.cl-motion-paused):not(:focus-within)')&&!r.hover){
@@ -1069,7 +1112,7 @@ const clSound=(()=>{
       if(!r.active)continue;
       const b=r.track.getBoundingClientRect(),base=usesTransform(r)?0:r.track.scrollLeft;
       r.start=y+r.stage.getBoundingClientRect().top;
-      r.width=r.track.clientWidth;r.painted=NaN;
+      r.width=r.track.clientWidth;r.painted=NaN;r.soundTick=undefined;
       r.metrics=r.slides.map(s=>{const d=s.getBoundingClientRect();return {c:d.left-b.left+base+d.width/2,w:d.width};});
     }
     lastY=null;
