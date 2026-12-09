@@ -1968,6 +1968,22 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
   .cl-signoff strong > span:hover b {color:#0052a7;}
 }
+
+/* Contact rail: mouse drag, while touch / wheel keep using native scroll. */
+.cl-contact-swipe .cl-mouse-hint {display:none;}
+@media (any-pointer:fine) {
+  #page-contact .cl-contact-strip {grid-auto-columns:clamp(172px,21vw,216px);}
+  #page-contact .cl-contact-swipe {display:block;}
+  #page-contact .cl-contact-swipe .cl-mouse-hint {display:inline;}
+  #page-contact .cl-contact-swipe .cl-touch-hint {display:none;}
+  #page-contact .cl-contact-strip.is-draggable,
+  #page-contact .cl-contact-strip.is-draggable a {cursor:grab;}
+  #page-contact .cl-contact-strip.is-dragging,
+  #page-contact .cl-contact-strip.is-dragging a {cursor:grabbing;}
+  #page-contact .cl-contact-strip.is-dragging {
+    user-select:none;scroll-snap-type:none;scroll-behavior:auto;
+  }
+}
 </style>
   </head>
   <body>
@@ -2760,56 +2776,13 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
           </div>
         </section>
       </div>
-      <div class="page active" id="page-zalo">
-        <div class="sec-head" style="margin-top: 8px">
-          Box Chat 𝐂𝐫𝐢𝐩𝐞𝐫𝐋𝐞𝐠𝐞𝐧𝐝🧩 💬
-        </div>
-        <div class="zalo-list">
-          <a
-            class="zalo-row reveal"
-            href="https://zalo.me/g/mutewvweflzc24ajneph"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <div class="zalo-ico" style="overflow: hidden; padding: 0">
-              <img
-                alt="Zalo"
-                onerror="
-                  this.parentElement.style.background =
-                    'linear-gradient(135deg,#0068ff,#00a8ff)';
-                  this.parentElement.innerHTML =
-                    '&lt;span style=font-size:1.4rem&gt;💬&lt;/span&gt;';
-                "
-                loading="lazy" decoding="async"
-                src="https://i.ibb.co/kVZ2pskY/H-nh-nh-PNG.png"
-                style="width: 100%; height: 100%; object-fit: cover"
-              />
-            </div>
-            <div class="zalo-info">
-              <div class="zalo-name">Box Zalo CriperLegend</div>
-              <div class="zalo-desc">Nhóm chia sẻ file · Hỗ trợ 24/7</div>
-            </div>
-            <svg
-              class="zalo-arrow"
-              fill="none"
-              height="16"
-              stroke="currentColor"
-              stroke-width="2.5"
-              viewbox="0 0 24 24"
-              width="16"
-            >
-              <path d="M9 18l6-6-6-6"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
       <div class="page active" id="page-contact">
         <section class="cl-contact-deck" id="clContactRail" aria-label="Liên hệ Admin">
           <div class="cl-scroll-pin">
           <div class="cl-contact-head">
             <div class="sec-head" style="margin-top: 8px">Liên Hệ Admin 👤</div>
           </div>
-          <p class="cl-contact-swipe"><span lang="vi">Vuốt ngang để xem tất cả kênh</span><span lang="en">Swipe to see all channels</span> <span aria-hidden="true">→</span></p>
+          <p class="cl-contact-swipe"><span class="cl-touch-hint"><span lang="vi">Vuốt ngang để xem tất cả kênh</span><span lang="en">Swipe to see all channels</span></span><span class="cl-mouse-hint"><span lang="vi">Giữ chuột và kéo ngang để xem tất cả kênh</span><span lang="en">Click and drag to see all channels</span></span> <span aria-hidden="true">↔</span></p>
           <div class="cl-contact-strip" role="region" aria-label="Zalo, Facebook và TikTok" tabindex="0">
             <a class="cl-contact-portrait" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer">
               <span class="cl-contact-surface"><img src="criper-zalo-profile.webp" alt="Hồ sơ Zalo Tự Quang" width="812" height="1473" loading="lazy" draggable="false"></span>
@@ -2853,6 +2826,49 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
           </div>
           </div>
         </section>
+      </div>
+      <div class="page active" id="page-zalo">
+        <div class="sec-head" style="margin-top: 8px">
+          Box Chat 𝐂𝐫𝐢𝐩𝐞𝐫𝐋𝐞𝐠𝐞𝐧𝐝🧩 💬
+        </div>
+        <div class="zalo-list">
+          <a
+            class="zalo-row reveal"
+            href="https://zalo.me/g/mutewvweflzc24ajneph"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <div class="zalo-ico" style="overflow: hidden; padding: 0">
+              <img
+                alt="Zalo"
+                onerror="
+                  this.parentElement.style.background =
+                    'linear-gradient(135deg,#0068ff,#00a8ff)';
+                  this.parentElement.innerHTML =
+                    '&lt;span style=font-size:1.4rem&gt;💬&lt;/span&gt;';
+                "
+                loading="lazy" decoding="async"
+                src="https://i.ibb.co/kVZ2pskY/H-nh-nh-PNG.png"
+                style="width: 100%; height: 100%; object-fit: cover"
+              />
+            </div>
+            <div class="zalo-info">
+              <div class="zalo-name">Box Zalo CriperLegend</div>
+              <div class="zalo-desc">Nhóm chia sẻ file · Hỗ trợ 24/7</div>
+            </div>
+            <svg
+              class="zalo-arrow"
+              fill="none"
+              height="16"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewbox="0 0 24 24"
+              width="16"
+            >
+              <path d="M9 18l6-6-6-6"></path>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
     <footer class="cl-signoff"><strong aria-label="CriperLegend"><span aria-hidden="true"><b>C</b></span><span aria-hidden="true"><b>r</b></span><span aria-hidden="true"><b>i</b></span><span aria-hidden="true"><b>p</b></span><span aria-hidden="true"><b>e</b></span><span aria-hidden="true"><b>r</b></span><span aria-hidden="true"><b>L</b></span><span aria-hidden="true"><b>e</b></span><span aria-hidden="true"><b>g</b></span><span aria-hidden="true"><b>e</b></span><span aria-hidden="true"><b>n</b></span><span aria-hidden="true"><b>d</b></span></strong><a href="#clHome" aria-label="Back to top">Top ↑</a></footer>
@@ -2982,6 +2998,62 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
     rail.classList.remove('is-contact-playing');
     observer.unobserve(rail);
     observer.observe(rail);
+  });
+})();
+</script>
+<script>
+(() => {
+  const rail = document.querySelector('#page-contact .cl-contact-strip');
+  if (!rail || !('PointerEvent' in window)) return;
+  const canDrag = () => rail.scrollWidth - rail.clientWidth > 8;
+  const update = () => rail.classList.toggle('is-draggable', canDrag());
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(rail);
+  else window.addEventListener('resize', update, {passive:true});
+  update();
+  let swallowUntil = 0;
+  rail.addEventListener('dragstart', e => { if (canDrag()) e.preventDefault(); });
+  rail.addEventListener('click', e => {
+    if (!e.detail || e.pointerType === 'touch' || performance.now() >= swallowUntil) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    swallowUntil = 0;
+  }, true);
+  rail.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.pointerType !== 'mouse' || e.button !== 0) return;
+    swallowUntil = 0;
+    if (!canDrag() || e.target === rail && e.offsetY >= rail.clientHeight) return;
+    const x0 = e.clientX, y0 = e.clientY, left0 = rail.scrollLeft, id = e.pointerId;
+    const active = new AbortController();
+    const options = {signal:active.signal};
+    let dragging = false;
+    function end(e) {
+      if ('pointerId' in e && e.pointerId !== id) return;
+      active.abort();
+      if (!dragging) return;
+      swallowUntil = performance.now() + 400;
+      const left = rail.scrollLeft;
+      rail.classList.remove('is-dragging');
+      rail.scrollTo({left,behavior:'instant'});
+    }
+    window.addEventListener('pointermove', e => {
+      if (e.pointerId !== id) return;
+      if (!(e.buttons & 1)) return end(e);
+      const dx = e.clientX - x0, dy = Math.abs(e.clientY - y0);
+      if (!dragging) {
+        if (dy > 8 && dy > Math.abs(dx)) return end(e);
+        if (Math.abs(dx) < 7) return;
+        dragging = true;
+        rail.classList.add('is-dragging');
+        try { rail.setPointerCapture(id); } catch {}
+        window.getSelection()?.removeAllRanges();
+      }
+      e.preventDefault();
+      rail.scrollLeft = left0 - dx;
+    }, options);
+    window.addEventListener('pointerup', end, options);
+    window.addEventListener('pointercancel', end, options);
+    window.addEventListener('blur', end, options);
+    rail.addEventListener('lostpointercapture', end, options);
   });
 })();
 </script>
