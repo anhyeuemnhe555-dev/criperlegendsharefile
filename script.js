@@ -910,7 +910,7 @@ const clSound=(()=>{
         samples[k]=low;
       }
     }
-    const t=context.currentTime,feedback=kind==="feedback";
+    const t=context.currentTime,feedback=kind==="feedback",files=kind==="clFileShowcase";
     if(!glider){
       const source=context.createBufferSource(),high=context.createBiquadFilter();
       const tone=context.createBiquadFilter(),level=context.createGain();
@@ -926,8 +926,8 @@ const clSound=(()=>{
     }
     const waking=performance.now()-lastGlide>135;
     lastGlide=performance.now();
-    slideParam(glider.tone.frequency,(feedback?960:765)+speed*510,t,.13);
-    slideParam(glider.level.gain,(feedback?.037:.045)+speed*.032,t,.105);
+    slideParam(glider.tone.frequency,(files?610:feedback?800:680)+speed*320,t,.155);
+    slideParam(glider.level.gain,(files?.023:feedback?.027:.031)+speed*.023,t,.145);
     if(glider.stereo)slideParam(glider.stereo.pan,pan,t,.16);
     if(waking){clearTimeout(quietTimer);quietTimer=0;}
     if(!quietTimer)quietTimer=setTimeout(scheduleQuiet,145);
@@ -958,7 +958,7 @@ const clSound=(()=>{
   });
   let frame=0,layoutFrame=0,lastY=null,lastTime=0,lastScrollGesture=-Infinity;
   const railGesture=e=>{if(e.isTrusted&&!e.ctrlKey)lastScrollGesture=performance.now();};
-  addEventListener('wheel',e=>{if(e.deltaY>0)railGesture(e);else lastScrollGesture=-Infinity;},{passive:true});
+  addEventListener('wheel',e=>{if(e.deltaY)railGesture(e);},{passive:true});
   addEventListener('touchmove',railGesture,{passive:true});
   addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key)&&!e.target.closest?.('input,textarea,button,[contenteditable]'))railGesture(e);});
   const clamp=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n));
@@ -1000,10 +1000,11 @@ const clSound=(()=>{
       if(!r.active||!r.metrics?.length)continue;
       const p=clamp((y-r.start+r.top)/r.travel),target=p*r.maxLeft;
       const onscreen=y+innerHeight>=r.start&&y<=r.start+r.travel+r.pinHeight;
-      if(r.kind==='clIconShowcase'||r.kind==='feedback'){
-        const advanced=target>(r.audioLeft??target)+.35;
-        if(onscreen&&advanced&&dy>0&&!jump&&now-lastScrollGesture<450){
-          clSound.glide(r.kind,clamp(dy/Math.max(1,dt)/2),clamp(p*2-1,-1,1)*.34);
+      if(r.kind==='clIconShowcase'||r.kind==='feedback'||r.kind==='clFileShowcase'){
+        const files=r.kind==='clFileShowcase',dx=target-(r.audioLeft??target);
+        const advanced=files?Math.abs(dx)>.35:dx>.35;
+        if(onscreen&&advanced&&(files?dy!==0:dy>0)&&!jump&&now-lastScrollGesture<450){
+          clSound.glide(r.kind,clamp(Math.abs(dy)/Math.max(1,dt)/2),clamp(p*2-1,-1,1)*.34);
         }
         r.audioLeft=target;
       }
@@ -1165,6 +1166,24 @@ const clSound=(()=>{
       window.scrollTo({top:r.start-r.top+p*r.travel,behavior:'instant'});
       schedule();
     };
+    if(r.kind==='clFileShowcase'){
+      // Very short screens can use the native horizontal fallback instead of pinning.
+      let lastFileX=r.track.scrollLeft,lastFileMove=-Infinity,fileInput=-Infinity;
+      function fileGesture(event){
+        if(event.isTrusted&&!event.ctrlKey)fileInput=performance.now();
+      }
+      r.track.addEventListener('wheel',e=>{if(e.deltaX||e.shiftKey)fileGesture(e);},{passive:true});
+      r.track.addEventListener('touchmove',fileGesture,{passive:true});
+      r.track.addEventListener('pointerdown',fileGesture,{passive:true});
+      r.track.addEventListener('scroll',()=>{
+        const now=performance.now(),x=r.track.scrollLeft,dx=x-lastFileX;
+        const dt=Math.max(12,now-lastFileMove);
+        lastFileX=x;lastFileMove=now;
+        if(r.active||reduced.matches||now-fileInput>450||Math.abs(dx)<.5)return;
+        const max=r.track.scrollWidth-r.track.clientWidth;
+        if(max>0)clSound.glide(r.kind,clamp(Math.abs(dx)/dt),clamp(x/max*2-1,-1,1)*.24);
+      },{passive:true});
+    }
     r.track.addEventListener('focusin',event=>{
       if(!r.active||!r.maxLeft||!event.target.matches(':focus-visible'))return;
       const slide=event.target.closest('.cl-slide,.cl-contact-portrait'), i=r.slides.indexOf(slide);
