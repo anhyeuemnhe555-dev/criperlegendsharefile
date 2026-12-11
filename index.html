@@ -1994,12 +1994,17 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
 #clContactRail:not(.cl-vertical) .cl-contact-strip.is-mouse-scrolled {scroll-snap-type:none;scroll-behavior:auto;}
 </style>
       <style>
+      #page-file .neuro-featured { width:min(100%,640px); margin:0 auto 24px; padding-inline:12px; box-sizing:border-box; }
+      #neuro-legend { width:100%; box-sizing:border-box; opacity:1; border-left:3px solid var(--studio-blue); }
       #neuro-mission fieldset { min-width:0; padding:0; border:0; margin:0; width:100%; }
       #neuro-mission .aimcatalyst-note { margin:8px 0 12px; }
       #neuro-mission label { display:flex; gap:10px; align-items:center; padding:8px 0; min-height:40px; font-size:.94rem; cursor:pointer; text-align:left; }
       #neuro-mission input { width:18px; height:18px; flex:none; accent-color:#006fcb; }
       #neuro-progress { margin:0; font-weight:700; font-variant-numeric:tabular-nums; }
       #neuro-mission button:disabled { opacity:.52; cursor:not-allowed; }
+      #neuro-download .neuro-done { flex:0 0 100%; color:var(--studio-blue); }
+      #neuro-download .key-badge { width:auto; max-width:100%; min-width:0; }
+      #neuro-download .key-badge span, #neuro-download .key-badge b { max-width:none; overflow:visible; text-overflow:clip; white-space:normal; overflow-wrap:anywhere; }
       #neuro-mission[hidden], #neuro-download[hidden] { display:none !important; }
     </style>
 </head>
@@ -2218,13 +2223,8 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
       </section>
       <div class="page active" id="page-file">
 
-        <section id="clFileShowcase" class="cl-showcase" aria-labelledby="cl-file-title">
-          <div class="cl-scroll-pin">
-            <h2 class="sec-head cl-chapter" id="cl-file-title" data-chapter="03">File miễn phí</h2>
-            <p class="cl-file-note">Cuộn để xem 18 file.</p>
-            <div class="cl-showcase-track" id="cl-file-track" tabindex="0" role="region" aria-label="Tất cả file">
-        <div class="card-full newest-share-card cl-slide">
-          <div class="card reveal vip-share-card aimcatalyst-card" id="neuro-legend">
+        <div class="card-full newest-share-card neuro-featured">
+          <div class="card vip-share-card aimcatalyst-card" id="neuro-legend">
             <div class="card-sub">FILE SHARE · NEURO LEGEND</div>
             <div class="card-title">𝙉𝙚𝙪𝙧𝙤 メ 𝙇𝙚𝙜𝙚𝙣𝙙🪽</div>
             <div class="card-tags">
@@ -2244,6 +2244,7 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
               <button class="aimcatalyst-task-btn" type="submit" disabled>Hiện mật khẩu</button>
             </form>
             <div class="aimcatalyst-unlocked" id="neuro-download" hidden>
+              <strong class="neuro-done" role="status">✓ Đã đủ 4/4 bước</strong>
               <a class="dl-btn" href="https://www.mediafire.com/file/rse6zno9kbawa1p/%F0%9D%99%89%F0%9D%99%9A%F0%9D%99%AA%F0%9D%99%A7%F0%9D%99%A4+%E3%83%A1+%F0%9D%99%87%F0%9D%99%9A%F0%9D%99%9C%F0%9D%99%9A%F0%9D%99%A3%F0%9D%99%99%F0%9F%AA%BD.zip/file" rel="noopener noreferrer" target="_blank">⬇️ Tải file</a>
               <div class="key-badge"><span>🔑 Pass: <b>configsignersuper</b></span>
                 <button class="copy-btn" onclick="copyKey('configsignersuper', this)" type="button">📋 Copy</button>
@@ -2251,6 +2252,11 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
             </div>
           </div>
         </div>
+        <section id="clFileShowcase" class="cl-showcase" aria-labelledby="cl-file-title">
+          <div class="cl-scroll-pin">
+            <h2 class="sec-head cl-chapter" id="cl-file-title" data-chapter="03">File miễn phí</h2>
+            <p class="cl-file-note">File mới ở trên. Cuộn để xem 17 file còn lại.</p>
+            <div class="cl-showcase-track" id="cl-file-track" tabindex="0" role="region" aria-label="Tất cả file">
         <div class="card-full cl-slide">
           <div class="card reveal vip-share-card aimcatalyst-card">
             <div class="card-sub">FILE SHARE · CRIPER REGVOICEOVER</div>
