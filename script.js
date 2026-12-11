@@ -819,7 +819,10 @@ document.addEventListener('keydown',e=>{
   const form=document.getElementById('neuro-mission');
   const download=document.getElementById('neuro-download');
   const progress=document.getElementById('neuro-progress');
-  if(!form||!download||!progress)return;
+  const trigger=document.getElementById('neuro-open');
+  const dialog=document.getElementById('neuro-dialog');
+  const close=document.getElementById('neuro-close');
+  if(!form||!download||!progress||!trigger||!dialog||!close)return;
   const checks=[...form.querySelectorAll('input[type="checkbox"]')];
   const submit=form.querySelector('button[type="submit"]');
   if(!submit||checks.length!==4)return;
@@ -829,12 +832,19 @@ document.addEventListener('keydown',e=>{
     submit.disabled=done!==checks.length;
     return !submit.disabled;
   };
+  trigger.addEventListener('click',()=>{
+    if(dialog.open)return;
+    refresh();
+    dialog.showModal();
+  });
+  close.addEventListener('click',()=>dialog.close());
   form.addEventListener('change',refresh);
   window.addEventListener('pageshow',refresh);
   form.addEventListener('submit',event=>{
     event.preventDefault();
     if(!refresh())return;
-    form.hidden=true;
+    dialog.close();
+    trigger.hidden=true;
     download.hidden=false;
     download.querySelector('a')?.focus();
   });
