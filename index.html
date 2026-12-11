@@ -1994,11 +1994,11 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
 #clContactRail:not(.cl-vertical) .cl-contact-strip.is-mouse-scrolled {scroll-snap-type:none;scroll-behavior:auto;}
 </style>
       <style>
-      #page-file .neuro-featured { width:min(100%,640px); margin:0 auto 24px; padding-inline:12px; box-sizing:border-box; }
-      #neuro-legend { width:100%; box-sizing:border-box; opacity:1; border-left:3px solid var(--studio-blue); }
+      #page-file #cl-file-track .newest-share-card > #neuro-legend { transform:none; transition:none; }
       #neuro-open { margin-block:8px 0; width:max-content; max-width:100%; min-height:44px; }
       #neuro-open[hidden] { display:none !important; }
       #neuro-dialog { box-sizing:border-box; inset:0; width:min(92vw,480px); max-height:calc(100dvh - 32px); margin:auto; padding:clamp(14px,4vw,22px); overflow:auto; border:1px solid var(--studio-edge); border-radius:18px; background:var(--studio-chip); color:var(--studio-ink); box-shadow:0 24px 68px #07183566; text-align:left; }
+      #neuro-dialog:not([open]) { display:none !important; }
       #neuro-dialog::backdrop { background:#081c39a6; }
       #neuro-dialog .neuro-dialog-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
       #neuro-dialog h2 { font-size:1.12rem; margin:0; }
@@ -2232,7 +2232,12 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
       </section>
       <div class="page active" id="page-file">
 
-        <div class="card-full newest-share-card neuro-featured">
+        <section id="clFileShowcase" class="cl-showcase" aria-labelledby="cl-file-title">
+          <div class="cl-scroll-pin">
+            <h2 class="sec-head cl-chapter" id="cl-file-title" data-chapter="03">File miễn phí</h2>
+            <p class="cl-file-note">Cuộn để xem 18 file.</p>
+            <div class="cl-showcase-track" id="cl-file-track" tabindex="0" role="region" aria-label="Tất cả file">
+        <div class="card-full newest-share-card cl-slide">
           <div class="card vip-share-card aimcatalyst-card" id="neuro-legend">
             <div class="card-sub">FILE SHARE · NEURO LEGEND</div>
             <div class="card-title">𝙉𝙚𝙪𝙧𝙤 メ 𝙇𝙚𝙜𝙚𝙣𝙙🪽</div>
@@ -2269,11 +2274,6 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
             </div>
           </div>
         </div>
-        <section id="clFileShowcase" class="cl-showcase" aria-labelledby="cl-file-title">
-          <div class="cl-scroll-pin">
-            <h2 class="sec-head cl-chapter" id="cl-file-title" data-chapter="03">File miễn phí</h2>
-            <p class="cl-file-note">File mới ở trên. Cuộn để xem 17 file còn lại.</p>
-            <div class="cl-showcase-track" id="cl-file-track" tabindex="0" role="region" aria-label="Tất cả file">
         <div class="card-full cl-slide">
           <div class="card reveal vip-share-card aimcatalyst-card">
             <div class="card-sub">FILE SHARE · CRIPER REGVOICEOVER</div>
