@@ -814,33 +814,32 @@ document.addEventListener('keydown',e=>{
   });
 })();
 
-/* ===== AimCatalyst TikTok Gate (CriperRegVoiceOver - 1 link) ===== */
-const AIMCATALYST_TIKTOK_LIST=['https://vt.tiktok.com/ZSsMjnFek/'];
-const AIMCATALYST_PENDING='cl-regvoice-pending';
-const AIMCATALYST_UNLOCK='cl-regvoice-unlocked';
-function renderAimCatalystGate(){
-  const unlocked=sessionStorage.getItem(AIMCATALYST_UNLOCK)==='1';
-  const gate=document.getElementById('aimCatalystGate');
-  const file=document.getElementById('aimCatalystUnlocked');
-  if(gate) gate.style.display=unlocked?'none':'flex';
-  if(file) file.hidden=!unlocked;
-}
-function openAimCatalystTask(){
-  sessionStorage.setItem(AIMCATALYST_PENDING,'1');
-  const pick=AIMCATALYST_TIKTOK_LIST[Math.floor(Math.random()*AIMCATALYST_TIKTOK_LIST.length)];
-  window.location.href=pick;
-}
-function unlockAimCatalystAfterReturn(){
-  if(sessionStorage.getItem(AIMCATALYST_PENDING)==='1'){
-    sessionStorage.removeItem(AIMCATALYST_PENDING);
-    sessionStorage.setItem(AIMCATALYST_UNLOCK,'1');
-    renderAimCatalystGate();
-    if(typeof showToast==='function'){try{showToast('✅ Đã mở file và mật khẩu!','info')}catch(e){}}
-  }
-}
-window.addEventListener('pageshow',unlockAimCatalystAfterReturn);
-window.addEventListener('focus',unlockAimCatalystAfterReturn);
-document.addEventListener('DOMContentLoaded',renderAimCatalystGate);
+/* ===== Neuro Legend: self-confirmed TikTok checklist ===== */
+(function(){
+  const form=document.getElementById('neuro-mission');
+  const download=document.getElementById('neuro-download');
+  const progress=document.getElementById('neuro-progress');
+  if(!form||!download||!progress)return;
+  const checks=[...form.querySelectorAll('input[type="checkbox"]')];
+  const submit=form.querySelector('button[type="submit"]');
+  if(!submit||checks.length!==4)return;
+  const refresh=()=>{
+    const done=checks.filter(box=>box.checked).length;
+    progress.textContent=done+'/'+checks.length+' bước';
+    submit.disabled=done!==checks.length;
+    return !submit.disabled;
+  };
+  form.addEventListener('change',refresh);
+  window.addEventListener('pageshow',refresh);
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!refresh())return;
+    form.hidden=true;
+    download.hidden=false;
+    download.querySelector('a')?.focus();
+  });
+  refresh();
+})();
 
 /* ===== V4: thanh tiến trình cuộn + hạt sáng nổi ===== */
 (function(){

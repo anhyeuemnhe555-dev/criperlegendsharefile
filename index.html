@@ -1993,7 +1993,16 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
 #clContactRail:not(.cl-vertical) .cl-contact-strip.is-dragging * {cursor:grabbing;}
 #clContactRail:not(.cl-vertical) .cl-contact-strip.is-mouse-scrolled {scroll-snap-type:none;scroll-behavior:auto;}
 </style>
-  </head>
+      <style>
+      #neuro-mission fieldset { min-width:0; padding:0; border:0; margin:0; width:100%; }
+      #neuro-mission .aimcatalyst-note { margin:8px 0 12px; }
+      #neuro-mission label { display:flex; gap:10px; align-items:center; padding:8px 0; min-height:40px; font-size:.94rem; cursor:pointer; text-align:left; }
+      #neuro-mission input { width:18px; height:18px; flex:none; accent-color:#006fcb; }
+      #neuro-progress { margin:0; font-weight:700; font-variant-numeric:tabular-nums; }
+      #neuro-mission button:disabled { opacity:.52; cursor:not-allowed; }
+      #neuro-mission[hidden], #neuro-download[hidden] { display:none !important; }
+    </style>
+</head>
   <body>
     <div class="bg-layer"></div>
     <header class="cl-top" id="clTop" aria-label="Đầu trang">
@@ -2212,42 +2221,45 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
         <section id="clFileShowcase" class="cl-showcase" aria-labelledby="cl-file-title">
           <div class="cl-scroll-pin">
             <h2 class="sec-head cl-chapter" id="cl-file-title" data-chapter="03">File miễn phí</h2>
-            <p class="cl-file-note">Cuộn để xem 17 file.</p>
+            <p class="cl-file-note">Cuộn để xem 18 file.</p>
             <div class="cl-showcase-track" id="cl-file-track" tabindex="0" role="region" aria-label="Tất cả file">
         <div class="card-full newest-share-card cl-slide">
+          <div class="card reveal vip-share-card aimcatalyst-card" id="neuro-legend">
+            <div class="card-sub">FILE SHARE · NEURO LEGEND</div>
+            <div class="card-title">𝙉𝙚𝙪𝙧𝙤 メ 𝙇𝙚𝙜𝙚𝙣𝙙🪽</div>
+            <div class="card-tags">
+              <span class="tag tag-blue">ZIP</span>
+              <span class="tag tag-red">MỚI</span>
+            </div>
+            <form id="neuro-mission" class="aimcatalyst-gate">
+              <fieldset>
+                <legend class="aimcatalyst-lock-title">4 bước để hiện mật khẩu</legend>
+                <p class="aimcatalyst-note">Tự đánh dấu sau khi làm xong trên TikTok. Trang không tự xác minh các thao tác.</p>
+                <label><input type="checkbox" required> <span>Thả tim video</span></label>
+                <label><input type="checkbox" required> <span>Đăng lại video</span></label>
+                <label><input type="checkbox" required> <span>Follow tài khoản</span></label>
+                <label><input type="checkbox" required> <span>Chia sẻ video cho 5 người bạn</span></label>
+              </fieldset>
+              <p id="neuro-progress" aria-live="polite">0/4 bước</p>
+              <button class="aimcatalyst-task-btn" type="submit" disabled>Hiện mật khẩu</button>
+            </form>
+            <div class="aimcatalyst-unlocked" id="neuro-download" hidden>
+              <a class="dl-btn" href="https://www.mediafire.com/file/rse6zno9kbawa1p/%F0%9D%99%89%F0%9D%99%9A%F0%9D%99%AA%F0%9D%99%A7%F0%9D%99%A4+%E3%83%A1+%F0%9D%99%87%F0%9D%99%9A%F0%9D%99%9C%F0%9D%99%9A%F0%9D%99%A3%F0%9D%99%99%F0%9F%AA%BD.zip/file" rel="noopener noreferrer" target="_blank">⬇️ Tải file</a>
+              <div class="key-badge"><span>🔑 Pass: <b>configsignersuper</b></span>
+                <button class="copy-btn" onclick="copyKey('configsignersuper', this)" type="button">📋 Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-full cl-slide">
           <div class="card reveal vip-share-card aimcatalyst-card">
-            <div class="card-sub">FILE SHARE · CRIPER REGVOICEOVER · NEW</div>
+            <div class="card-sub">FILE SHARE · CRIPER REGVOICEOVER</div>
             <div class="card-title">𝑪𝑹𝑰𝑷𝑬𝑹 乂 𝑹𝒆𝒈𝑽𝒐𝒊𝒄𝒆𝑶𝒗𝒆𝒓⚙️</div>
             <div class="card-tags">
               <span class="tag tag-blue"> RegVoiceOver ⚙️ </span>
               <span class="tag tag-green"> Full Đồ 🧩 </span>
-              <span class="tag tag-red"> NEW 🔥 </span>
             </div>
-            <div class="aimcatalyst-gate" id="aimCatalystGate">
-              <div class="aimcatalyst-lock-title">
-                🔒 LÀM NHIỆM VỤ ĐỂ LẤY FILE + MẬT KHẨU
-              </div>
-              <div class="aimcatalyst-missions">
-                <span> 👤 Follow </span>
-                <span> ❤️ Tim </span>
-                <span> 🔁 Đăng lại </span>
-              </div>
-              <button
-                class="aimcatalyst-task-btn"
-                onclick="openAimCatalystTask()"
-                type="button"
-              >
-                🎵 Mở TikTok làm nhiệm vụ
-              </button>
-              <div class="aimcatalyst-note">
-                Hoàn thành nhiệm vụ rồi quay lại web để mở file.
-              </div>
-            </div>
-            <div
-              class="aimcatalyst-unlocked"
-              hidden=""
-              id="aimCatalystUnlocked"
-            >
+            <div class="aimcatalyst-unlocked">
               <a
                 class="dl-btn"
                 href="https://www.mediafire.com/file/lndyrujuvdsfu9f/𝑪𝑹𝑰𝑷𝑬𝑹+乂+𝑹𝒆𝒈𝑽𝒐𝒊𝒄𝒆𝑶𝒗𝒆𝒓⚙️.zip/file"
@@ -3070,6 +3082,6 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
   }, true);
 })();
 </script>
-<script charset="UTF-8" defer src="script.js?v=20261209-files-glide"></script>
+<script charset="UTF-8" defer src="script.js?v=20261211-neuro-checklist"></script>
   </body>
 </html>
