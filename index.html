@@ -1997,7 +1997,7 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
       #page-file #cl-file-track .newest-share-card > #neuro-legend { transform:none; transition:none; }
       #neuro-open { margin-block:8px 0; width:max-content; max-width:100%; min-height:44px; }
       #neuro-open[hidden] { display:none !important; }
-      #neuro-dialog { box-sizing:border-box; inset:0; width:min(92vw,480px); max-height:calc(100dvh - 32px); margin:auto; padding:clamp(14px,4vw,22px); overflow:auto; border:1px solid var(--studio-edge); border-radius:18px; background:var(--studio-chip); color:var(--studio-ink); box-shadow:0 24px 68px #07183566; text-align:left; }
+      #neuro-dialog { box-sizing:border-box; position:fixed; inset:50% auto auto 50%; transform:translate(-50%,-50%); width:min(calc(100vw - 24px),480px); max-height:calc(100vh - 24px); max-height:calc(100svh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)); margin:0; overscroll-behavior:contain; padding:clamp(14px,4vw,22px); overflow:auto; border:1px solid var(--studio-edge); border-radius:18px; background:var(--studio-chip); color:var(--studio-ink); box-shadow:0 24px 68px #07183566; text-align:left; }
       #neuro-dialog:not([open]) { display:none !important; }
       #neuro-dialog::backdrop { background:#081c39a6; }
       #neuro-dialog .neuro-dialog-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
@@ -2246,25 +2246,6 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
               <span class="tag tag-red">MỚI</span>
             </div>
             <button id="neuro-open" class="dl-btn neuro-open" type="button" aria-haspopup="dialog" aria-controls="neuro-dialog">Làm nhiệm vụ</button>
-            <dialog id="neuro-dialog" aria-labelledby="neuro-dialog-title">
-              <div class="neuro-dialog-head">
-                <h2 id="neuro-dialog-title">Nhiệm vụ Neuro メ Legend</h2>
-                <button id="neuro-close" type="button" aria-label="Đóng bảng nhiệm vụ" autofocus>×</button>
-              </div>
-              <form id="neuro-mission" class="aimcatalyst-gate">
-              <fieldset>
-                <legend class="aimcatalyst-lock-title">4 bước để hiện mật khẩu</legend>
-                <p class="aimcatalyst-note">Mở video bên dưới, làm 4 bước rồi quay lại đánh dấu. Trang không tự xác minh thao tác trên TikTok.</p>
-                <a class="dl-btn neuro-video" href="https://www.tiktok.com/@criperlegend204/video/7717901509937351943" target="_blank" rel="noopener noreferrer">Mở video nhiệm vụ trên TikTok ↗</a>
-                <label><input type="checkbox" required> <span>Thả tim video</span></label>
-                <label><input type="checkbox" required> <span>Đăng lại video</span></label>
-                <label><input type="checkbox" required> <span>Follow tài khoản</span></label>
-                <label><input type="checkbox" required> <span>Chia sẻ video cho 5 người bạn</span></label>
-              </fieldset>
-              <p id="neuro-progress" aria-live="polite">0/4 bước</p>
-              <button class="aimcatalyst-task-btn" type="submit" disabled>Hiện mật khẩu</button>
-            </form>
-            </dialog>
             <div class="aimcatalyst-unlocked" id="neuro-download" hidden>
               <strong class="neuro-done" role="status">✓ Đã đủ 4/4 bước</strong>
               <a class="dl-btn" href="https://www.mediafire.com/file/rse6zno9kbawa1p/%F0%9D%99%89%F0%9D%99%9A%F0%9D%99%AA%F0%9D%99%A7%F0%9D%99%A4+%E3%83%A1+%F0%9D%99%87%F0%9D%99%9A%F0%9D%99%9C%F0%9D%99%9A%F0%9D%99%A3%F0%9D%99%99%F0%9F%AA%BD.zip/file" rel="noopener noreferrer" target="_blank">⬇️ Tải file</a>
@@ -3105,6 +3086,26 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
   }, true);
 })();
 </script>
+<!-- Keep the dialog outside the transformed file carousel for mobile Safari. -->
+    <dialog id="neuro-dialog" aria-labelledby="neuro-dialog-title">
+      <div class="neuro-dialog-head">
+        <h2 id="neuro-dialog-title">Nhiệm vụ Neuro メ Legend</h2>
+        <button id="neuro-close" type="button" aria-label="Đóng bảng nhiệm vụ" autofocus>×</button>
+      </div>
+      <form id="neuro-mission" class="aimcatalyst-gate">
+      <fieldset>
+        <legend class="aimcatalyst-lock-title">4 bước để hiện mật khẩu</legend>
+        <p class="aimcatalyst-note">Mở video bên dưới, làm 4 bước rồi quay lại đánh dấu. Trang không tự xác minh thao tác trên TikTok.</p>
+        <a class="dl-btn neuro-video" href="https://www.tiktok.com/@criperlegend204/video/7717901509937351943" target="_blank" rel="noopener noreferrer">Mở video nhiệm vụ trên TikTok ↗</a>
+        <label><input type="checkbox" required> <span>Thả tim video</span></label>
+        <label><input type="checkbox" required> <span>Đăng lại video</span></label>
+        <label><input type="checkbox" required> <span>Follow tài khoản</span></label>
+        <label><input type="checkbox" required> <span>Chia sẻ video cho 5 người bạn</span></label>
+      </fieldset>
+      <p id="neuro-progress" aria-live="polite">0/4 bước</p>
+      <button class="aimcatalyst-task-btn" type="submit" disabled>Hiện mật khẩu</button>
+    </form>
+    </dialog>
 <script charset="UTF-8" defer src="script.js?v=20261211-neuro-dialog"></script>
   </body>
 </html>
