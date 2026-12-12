@@ -814,41 +814,16 @@ document.addEventListener('keydown',e=>{
   });
 })();
 
-/* ===== Neuro Legend: self-confirmed TikTok checklist ===== */
+/* ===== Neuro Legend: manual approval dialog ===== */
 (function(){
-  const form=document.getElementById('neuro-mission');
-  const download=document.getElementById('neuro-download');
-  const progress=document.getElementById('neuro-progress');
   const trigger=document.getElementById('neuro-open');
   const dialog=document.getElementById('neuro-dialog');
   const close=document.getElementById('neuro-close');
-  if(!form||!download||!progress||!trigger||!dialog||!close)return;
-  const checks=[...form.querySelectorAll('input[type="checkbox"]')];
-  const submit=form.querySelector('button[type="submit"]');
-  if(!submit||checks.length!==4)return;
-  const refresh=()=>{
-    const done=checks.filter(box=>box.checked).length;
-    progress.textContent=done+'/'+checks.length+' bước';
-    submit.disabled=done!==checks.length;
-    return !submit.disabled;
-  };
+  if(!trigger||!dialog||!close)return;
   trigger.addEventListener('click',()=>{
-    if(dialog.open)return;
-    refresh();
-    dialog.showModal();
+    if(!dialog.open)dialog.showModal();
   });
   close.addEventListener('click',()=>dialog.close());
-  form.addEventListener('change',refresh);
-  window.addEventListener('pageshow',refresh);
-  form.addEventListener('submit',event=>{
-    event.preventDefault();
-    if(!refresh())return;
-    dialog.close();
-    trigger.hidden=true;
-    download.hidden=false;
-    download.querySelector('a')?.focus();
-  });
-  refresh();
 })();
 
 /* ===== V4: thanh tiến trình cuộn + hạt sáng nổi ===== */
