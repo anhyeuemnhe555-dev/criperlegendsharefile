@@ -2009,6 +2009,29 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
       #neuro-mission .neuro-steps { margin:6px 0 14px; padding-inline-start:1.4em; }
       #neuro-mission .neuro-steps li { padding-block:4px; }
     </style>
+<style id="cl-archive-style">
+#file-cu {margin:clamp(26px,6vw,56px) auto 0;padding-top:20px;border-top:1px solid var(--studio-edge);scroll-margin-top:86px;color:var(--studio-ink)}
+#file-cu .cl-archive-intro {color:var(--studio-sub);margin:6px 0 18px}
+#clFileShowcase .cl-file-note a {color:var(--studio-blue);white-space:nowrap;text-underline-offset:3px;margin-inline-start:.35em}
+.cl-archive-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr));gap:12px}
+.cl-archive-card {display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border:1px solid var(--studio-edge);border-radius:16px;background:var(--studio-chip);color:var(--studio-ink)}
+.cl-archive-card h3 {font-size:1.03rem;line-height:1.35;overflow-wrap:anywhere;margin:0;flex:1}
+.cl-archive-tags,.cl-archive-key {display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;width:100%}
+.cl-archive-tag,.cl-archive-format {padding:3px 8px;border:1px solid var(--studio-edge);border-radius:20px;font-size:.73rem;font-weight:750;line-height:1.35}
+.cl-archive-format {margin-inline-start:auto;color:var(--studio-sub);font-family:ui-monospace,monospace}
+.cl-archive-tag.punct {color:#763a09;background:#fff0dc;border-color:#f0cea6}
+.cl-archive-tag.voice {color:#502593;background:#f1e9ff;border-color:#decbfb}
+.cl-archive-tag.access {color:#145c45;background:#e1f7ef;border-color:#aadaca}
+.cl-archive-tag.dpi {color:#084c82;background:#e6f4ff;border-color:#b6dbf7}
+.cl-archive-tag.config {color:#354370;background:#e9edfb;border-color:#c9d3ef}
+.cl-archive-tag.other {color:var(--studio-sub)}
+.cl-archive-download,.cl-archive-copy {display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:9px;padding:0 12px;font:inherit;font-size:.85rem;font-weight:750}
+.cl-archive-download {color:var(--studio-bg);background:var(--studio-blue);text-decoration:none}
+.cl-archive-copy {border:1px solid var(--studio-edge);color:var(--studio-blue);background:var(--studio-bg);cursor:pointer}
+.cl-archive-copy svg {width:15px;height:15px;flex:none;margin-inline-end:5px}
+.cl-archive-key {font-size:.79rem;color:var(--studio-sub);overflow-wrap:anywhere;margin:0}
+.cl-archive-key span {min-width:0;overflow-wrap:anywhere}
+</style>
 </head>
   <body>
     <div class="bg-layer"></div>
@@ -2228,7 +2251,7 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
         <section id="clFileShowcase" class="cl-showcase" aria-labelledby="cl-file-title">
           <div class="cl-scroll-pin">
             <h2 class="sec-head cl-chapter" id="cl-file-title" data-chapter="03">File miễn phí</h2>
-            <p class="cl-file-note">Cuộn để xem 18 file.</p>
+            <p class="cl-file-note">Cuộn để xem 12 file. <a href="#file-cu">Xem kho file cũ ↓</a></p>
             <div class="cl-showcase-track" id="cl-file-track" tabindex="0" role="region" aria-label="Tất cả file">
         <div class="card-full newest-share-card cl-slide">
           <div class="card vip-share-card aimcatalyst-card" id="neuro-legend">
@@ -2605,191 +2628,69 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
               </a>
             </div>
           </div>
-          <div
-            class="card reveal vip-share-card recent-file-card cl-slide"
-            data-recent-index="5"
-          >
-            <div class="card-sub">FILE SHARE · LOCAL UTILITY</div>
-            <div class="card-title">𝑳𝒐𝒄𝒂𝒍𝑼𝒕𝒊𝒍𝒊𝒕𝒚🎯</div>
-            <div class="card-tags">
-              <span class="tag"> Nhẹ tâm 🎯 </span>
-              <span class="tag"> Fake Aimlock 🔒 </span>
-              <span class="tag"> Oneshot ⚡ </span>
-            </div>
-            <div class="recent-note">
-              <strong> ⚠️ Khởi Động Lại - Ngâm 10p. </strong>
-              <span> Cài File CRT Trước Nhé!!! </span>
-            </div>
-            <div class="recent-direct">
-              <a
-                class="dl-btn"
-                href="https://www.mediafire.com/file/q68p6c7lph9jrny/𝑳𝒐𝒄𝒂𝒍𝑼𝒕𝒊𝒍𝒊𝒕𝒚🎯.zip/file"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span class="lite-ico"> ⬇️ </span>
-                Tải file
-              </a>
-              <div class="key-badge">
-                <span>
-                  🔑 Pass:
-                  <b> @criperlegend(tquang) </b>
-                </span>
-                <button
-                  class="copy-btn"
-                  onclick="copyKey('@criperlegend(tquang)', this)"
-                  type="button"
-                >
-                  📋 Copy
-                </button>
-              </div>
-            </div>
-          </div>
-          <div
-            class="card reveal vip-share-card recent-file-card cl-slide"
-            data-recent-index="6"
-          >
-            <div class="card-sub">FILE SHARE · AIM SIGN SHARP</div>
-            <div class="card-title">𝑨𝒊𝒎𝑺𝒊𝒈𝒏メ𝑺𝒉𝒂𝒓𝒑✨</div>
-            <div class="card-tags">
-              <span class="tag"> AimSign 🎯 </span>
-              <span class="tag"> Sharp ✨ </span>
-              <span class="tag"> Direct ✅ </span>
-            </div>
-            <div class="recent-direct">
-              <a
-                class="dl-btn"
-                href="https://www.mediafire.com/file/zcvc3269t5uhkpz/𝑨𝒊𝒎𝑺𝒊𝒈𝒏メ𝑺𝒉𝒂𝒓𝒑✨.zip/file"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span class="lite-ico"> ⬇️ </span>
-                Tải file
-              </a>
-              <div class="key-badge">
-                <span>
-                  🔑 Pass:
-                  <b> filebanhatlop </b>
-                </span>
-                <button
-                  class="copy-btn"
-                  onclick="copyKey('filebanhatlop', this)"
-                  type="button"
-                >
-                  📋 Copy
-                </button>
-              </div>
-            </div>
-          </div>
-          <div
-            class="card reveal vip-share-card recent-file-card cl-slide"
-            data-recent-index="7"
-          >
-            <div class="card-sub">FILE SHARE · DPI CYFERIAL</div>
-            <div class="card-title">DPICyferial✨</div>
-            <div class="card-tags">
-              <span class="tag"> DPI ⚙️ </span>
-              <span class="tag"> Cyferial ✨ </span>
-              <span class="tag"> Direct ✅ </span>
-            </div>
-            <div class="recent-direct">
-              <a
-                class="dl-btn"
-                href="https://www.mediafire.com/file/echflpf8i696ubu/DPICyferial✨.zip/file"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span class="lite-ico"> ⬇️ </span>
-                Tải file
-              </a>
-              <div class="key-badge">
-                <span>
-                  🔑 Pass:
-                  <b> tquangbaro </b>
-                </span>
-                <button
-                  class="copy-btn"
-                  onclick="copyKey('tquangbaro', this)"
-                  type="button"
-                >
-                  📋 Copy
-                </button>
-              </div>
-            </div>
-          </div>
-          <div
-            class="card reveal vip-share-card recent-file-card cl-slide"
-            data-recent-index="8"
-          >
-            <div class="card-sub">FILE SHARE · LOCK INSTINCT</div>
-            <div class="card-title">LockInstinct🪽</div>
-            <div class="card-tags">
-              <span class="tag"> LockingShot 🎯 </span>
-              <span class="tag"> Lock Tâm Head 🪽 </span>
-              <span class="tag"> Tối ưu tối đa ⚙️ </span>
-            </div>
-            <div class="recent-direct">
-              <a
-                class="dl-btn"
-                href="https://www.mediafire.com/file/udf9124q9fqrecl/𝙇𝙤𝙘𝙠𝙄𝙣𝙨𝙩𝙞𝙣𝙘𝙩🪽.zip/file"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span class="lite-ico"> ⬇️ </span>
-                Tải file
-              </a>
-            </div>
-          </div>
-          <div
-            class="card reveal vip-share-card recent-file-card cl-slide"
-            data-recent-index="9"
-          >
-            <div class="card-sub">FILE SHARE · REG GOVER VER 2</div>
-            <div class="card-title">RegGoverVer2</div>
-            <div class="card-tags">
-              <span class="tag"> Reg ⚙️ </span>
-              <span class="tag"> Ver 2 ✨ </span>
-              <span class="tag"> Direct ✅ </span>
-            </div>
-            <div class="recent-direct">
-              <a
-                class="dl-btn"
-                href="https://www.mediafire.com/file/b3s8y8gon6ixh7w/𝙍𝙚𝙜𝙂𝙤𝙫𝙚𝙧𝙑𝙚𝙧𝟐.zip/file"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span class="lite-ico"> ⬇️ </span>
-                Tải file
-              </a>
-            </div>
-          </div>
-          <div
-            class="card reveal vip-share-card recent-file-card cl-slide"
-            data-recent-index="10"
-          >
-            <div class="card-sub">FILE SHARE · REG OPTIMIZED</div>
-            <div class="card-title">Reg_Optimized⚙️</div>
-            <div class="card-tags">
-              <span class="tag"> Reg ⚙️ </span>
-              <span class="tag"> Optimized 🚀 </span>
-              <span class="tag"> Direct ✅ </span>
-            </div>
-            <div class="recent-direct">
-              <a
-                class="dl-btn"
-                href="http://www.mediafire.com/file/jvw60m21tome1m7/Reg_Optimized⚙️.zip/file"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span class="lite-ico"> ⬇️ </span>
-                Tải file
-              </a>
-            </div>
-          </div>
         </div>
             </div>
           </div>
         </section>
+<section id="file-cu" aria-labelledby="cl-archive-title">
+<h2 class="sec-head cl-chapter" id="cl-archive-title" data-chapter="↳">Kho file cũ</h2>
+<p class="cl-archive-intro">53 file từ danh sách cũ. Nhãn dựa vào tên và định dạng file.</p>
+<div class="cl-archive-grid">
+  <article class="cl-archive-card" id="file-cu-q68p6c7lph9jrny"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>LocalUtility🎯</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/q68p6c7lph9jrny/%F0%9D%91%B3%F0%9D%92%90%F0%9D%92%84%F0%9D%92%82%F0%9D%92%8D%F0%9D%91%BC%F0%9D%92%95%F0%9D%92%8A%F0%9D%92%8D%F0%9D%92%8A%F0%9D%92%95%F0%9D%92%9A%F0%9F%8E%AF.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải LocalUtility🎯">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>@criperlegend(tquang)</b></span><button class="cl-archive-copy" type="button" data-key="@criperlegend(tquang)" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-zcvc3269t5uhkpz"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>AimSignメSharp✨</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/zcvc3269t5uhkpz/%F0%9D%91%A8%F0%9D%92%8A%F0%9D%92%8E%F0%9D%91%BA%F0%9D%92%8A%F0%9D%92%88%F0%9D%92%8F%E3%83%A1%F0%9D%91%BA%F0%9D%92%89%F0%9D%92%82%F0%9D%92%93%F0%9D%92%91%E2%9C%A8.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải AimSignメSharp✨">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>filebanhatlop</b></span><button class="cl-archive-copy" type="button" data-key="filebanhatlop" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-d9npos1wmd8d0oc"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>ShadowSensi メ 剣帝神🔰</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/d9npos1wmd8d0oc/%F0%9D%91%BA%F0%9D%92%89%F0%9D%92%82%F0%9D%92%85%F0%9D%92%90%F0%9D%92%98%F0%9D%91%BA%F0%9D%92%86%F0%9D%92%8F%F0%9D%92%94%F0%9D%92%8A+%E3%83%A1+%E5%89%A3%E5%B8%9D%E7%A5%9E%F0%9F%94%B0.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải ShadowSensi メ 剣帝神🔰">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>12kfollowerCriperLegend</b></span><button class="cl-archive-copy" type="button" data-key="12kfollowerCriperLegend" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-ezkexf1e7xbx86a"><div class="cl-archive-tags"><span class="cl-archive-tag access">Trợ năng</span><span class="cl-archive-tag dpi">Độ nhạy</span><span class="cl-archive-format">ZIP</span></div><h3>Trợ Năng &amp; Độ Nhạy [CriperLegend🧩]</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/ezkexf1e7xbx86a/Tro%CC%9B%CC%A3+Na%CC%86ng+%26+%C4%90o%CC%A3%CC%82+Nha%CC%A3y+%5B+%F0%9D%98%BE%F0%9D%99%A7%F0%9D%99%9E%F0%9D%99%A5%F0%9D%99%9A%F0%9D%99%A7%F0%9D%99%87%F0%9D%99%9A%F0%9D%99%9C%F0%9D%99%9A%F0%9D%99%A3%F0%9D%99%99%F0%9F%A7%A9%5D.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Trợ Năng &amp; Độ Nhạy [CriperLegend🧩]">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>tronangiossieuba01</b></span><button class="cl-archive-copy" type="button" data-key="tronangiossieuba01" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-echflpf8i696ubu"><div class="cl-archive-tags"><span class="cl-archive-tag dpi">DPI</span><span class="cl-archive-format">ZIP</span></div><h3>DPICyferial✨</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/echflpf8i696ubu/DPICyferial%E2%9C%A8.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải DPICyferial✨">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>tquangbaro</b></span><button class="cl-archive-copy" type="button" data-key="tquangbaro" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-udf9124q9fqrecl"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>LockInstinct🪽</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/udf9124q9fqrecl/%F0%9D%99%87%F0%9D%99%A4%F0%9D%99%98%F0%9D%99%A0%F0%9D%99%84%F0%9D%99%A3%F0%9D%99%A8%F0%9D%99%A9%F0%9D%99%9E%F0%9D%99%A3%F0%9D%99%98%F0%9D%99%A9%F0%9F%AA%BD.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải LockInstinct🪽">Tải file ↗</a><p class="cl-archive-key">Không có mật khẩu trong danh sách cũ.</p></article>
+  <article class="cl-archive-card" id="file-cu-b3s8y8gon6ixh7w"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>RegGoverVer2</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/b3s8y8gon6ixh7w/%F0%9D%99%8D%F0%9D%99%9A%F0%9D%99%9C%F0%9D%99%82%F0%9D%99%A4%F0%9D%99%AB%F0%9D%99%9A%F0%9D%99%A7%F0%9D%99%91%F0%9D%99%9A%F0%9D%99%A7%F0%9D%9F%90.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải RegGoverVer2">Tải file ↗</a><p class="cl-archive-key">Không có mật khẩu trong danh sách cũ.</p></article>
+  <article class="cl-archive-card" id="file-cu-jvw60m21tome1m7"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>Reg_Optimized⚙️</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/jvw60m21tome1m7/Reg_Optimized%E2%9A%99%EF%B8%8F.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Reg_Optimized⚙️">Tải file ↗</a><p class="cl-archive-key">Không có mật khẩu trong danh sách cũ.</p></article>
+  <article class="cl-archive-card" id="file-cu-pxzhjhb36nztdgv"><div class="cl-archive-tags"><span class="cl-archive-tag config">Cấu hình</span><span class="cl-archive-format">MOBILECONFIG</span></div><h3>SensiLegend🪽</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/pxzhjhb36nztdgv/%F0%9D%99%8E%F0%9D%99%9A%F0%9D%99%A3%F0%9D%99%A8%F0%9D%99%9E%F0%9D%99%87%F0%9D%99%9A%F0%9D%99%9C%F0%9D%99%9A%F0%9D%99%A3%F0%9D%99%99%F0%9F%AA%BD.mobileconfig/file" target="_blank" rel="noopener noreferrer" aria-label="Tải SensiLegend🪽">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-7vo6fa8fijv88qq"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>RegSenter🪽</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/7vo6fa8fijv88qq/%F0%9D%90%91%F0%9D%90%9E%F0%9D%90%A0%F0%9D%90%92%F0%9D%90%9E%F0%9D%90%A7%F0%9D%90%AD%F0%9D%90%9E%F0%9D%90%AB%F0%9F%AA%BD.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải RegSenter🪽">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>regsenterbyCRIPER</b></span><button class="cl-archive-copy" type="button" data-key="regsenterbyCRIPER" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-de9riu2veu3vi8g"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>500K [9KFOLLOW]🔥</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/de9riu2veu3vi8g/500K+%5B9KFOLLOW%5D+.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải 500K [9KFOLLOW]🔥">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>9000flsieubaaa</b></span><button class="cl-archive-copy" type="button" data-key="9000flsieubaaa" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-go4liy2o9g3ciyx"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>AimGoder👺</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/go4liy2o9g3ciyx/%F0%9D%99%B0%F0%9D%9A%92%F0%9D%9A%96%F0%9D%99%B6%F0%9D%9A%98%F0%9D%9A%8D%F0%9D%9A%8E%F0%9D%9A%9B%F0%9F%91%BA.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải AimGoder👺">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>aimgoderVIP</b></span><button class="cl-archive-copy" type="button" data-key="aimgoderVIP" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-cskj4r7a27msfjf"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>AimGhoster🔥</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/cskj4r7a27msfjf/%F0%9D%98%BC%F0%9D%99%9E%F0%9D%99%A2%F0%9D%99%82%F0%9D%99%9D%F0%9D%99%A4%F0%9D%99%A8%F0%9D%99%A9%F0%9D%99%9A%F0%9D%99%A7%F0%9F%94%A5.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải AimGhoster🔥">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>5KFollow</b></span><button class="cl-archive-copy" type="button" data-key="5KFollow" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-1lfdbj9eusp561c"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>8K Follower🔥</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/1lfdbj9eusp561c/8K+Follower%F0%9F%94%A5.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải 8K Follower🔥">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>8kflbavailon</b></span><button class="cl-archive-copy" type="button" data-key="8kflbavailon" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-dj2cxw8olqys4wd"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>Control Drager🍎</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/dj2cxw8olqys4wd/%F0%9D%98%BE%F0%9D%99%A4%F0%9D%99%A3%F0%9D%99%A9%F0%9D%99%A7%F0%9D%99%A4%F0%9D%99%A1+%F0%9D%98%BF%F0%9D%99%A7%F0%9D%99%96%F0%9D%99%9C%F0%9D%99%9A%F0%9D%99%A7%F0%9F%8D%8E.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Control Drager🍎">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>dcmtiktoksvvailon</b></span><button class="cl-archive-copy" type="button" data-key="dcmtiktoksvvailon" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-59pf3c2z05gx75s"><div class="cl-archive-tags"><span class="cl-archive-tag punct">Dấu câu</span><span class="cl-archive-format">ZIP</span></div><h3>Dấu Câu 500K👑</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/59pf3c2z05gx75s/Da%CC%82%CC%81u+Ca%CC%82u+500K%F0%9F%91%91.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Dấu Câu 500K👑">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>dcmtiktoklon</b></span><button class="cl-archive-copy" type="button" data-key="dcmtiktoklon" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-o3j1michq1zmlsp"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>Super Aim Forest👑</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/o3j1michq1zmlsp/%F0%9D%99%8E%F0%9D%99%AA%F0%9D%99%A5%F0%9D%99%9A%F0%9D%99%A7+%F0%9D%98%BC%F0%9D%99%9E%F0%9D%99%A2+%F0%9D%99%81%F0%9D%99%A4%F0%9D%99%A7%F0%9D%99%9A%F0%9D%99%A8%F0%9D%99%A9%F0%9F%91%91++.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Super Aim Forest👑">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>billbycriperlegend500k</b></span><button class="cl-archive-copy" type="button" data-key="billbycriperlegend500k" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-870pkved8pmkwoi"><div class="cl-archive-tags"><span class="cl-archive-tag dpi">DPI</span><span class="cl-archive-tag dpi">Độ nhạy</span><span class="cl-archive-format">ZIP</span></div><h3>DPI + Độ Nhạy</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/870pkved8pmkwoi/DPI+++%C4%90o%CC%A3%CC%82+Nha%CC%A3y.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải DPI + Độ Nhạy">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>zalo0349164225</b></span><button class="cl-archive-copy" type="button" data-key="zalo0349164225" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-iey8h2var57h499"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>4.999.999💸 [ Vanta iOS ]</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/iey8h2var57h499/4.999.999%F0%9F%92%B8+%5B+%F0%9D%99%91%F0%9D%99%96%F0%9D%99%A3%F0%9D%99%A9%F0%9D%99%96+%F0%9D%99%9E%F0%9D%99%8A%F0%9D%99%8E%F0%9F%A7%83%5D.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải 4.999.999💸 [ Vanta iOS ]">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>file5mbyvantashare</b></span><button class="cl-archive-copy" type="button" data-key="file5mbyvantashare" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-08fwv46u7e0fykl"><div class="cl-archive-tags"><span class="cl-archive-tag access">Hướng dẫn</span><span class="cl-archive-format">ZIP</span></div><h3>Cách Cài Và File OB54</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/08fwv46u7e0fykl/Ca%CC%81ch+Ca%CC%80i+Va%CC%80+File.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Cách Cài Và File OB54">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>filenewob54</b></span><button class="cl-archive-copy" type="button" data-key="filenewob54" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-d52r2hl2459k1p1"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>SuperAimDrex</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/d52r2hl2459k1p1/%F0%9D%99%8E%F0%9D%99%AA%F0%9D%99%A5%F0%9D%99%9A%F0%9D%99%A7%F0%9D%98%BC%F0%9D%99%9E%F0%9D%99%A2%F0%9D%98%BF%F0%9D%99%A7%F0%9D%99%9A%F0%9D%99%AD%E2%80%A2fix.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải SuperAimDrex">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>superaimdrexvip</b></span><button class="cl-archive-copy" type="button" data-key="superaimdrexvip" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-5bq48hxx74mjysx"><div class="cl-archive-tags"><span class="cl-archive-tag dpi">DPI</span><span class="cl-archive-format">ZIP</span></div><h3>SUPER DPIROCK🪨</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/5bq48hxx74mjysx/%F0%9D%99%8E%F0%9D%99%90%F0%9D%99%8B%F0%9D%99%80%F0%9D%99%8D+%F0%9D%98%BF%F0%9D%99%8B%F0%9D%99%84%F0%9D%99%8D%F0%9D%99%8A%F0%9D%98%BE%F0%9D%99%86.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải SUPER DPIROCK🪨">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>filebavklbycriperlegend</b></span><button class="cl-archive-copy" type="button" data-key="filebavklbycriperlegend" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-lhvzv7p44dgeva2"><div class="cl-archive-tags"><span class="cl-archive-tag dpi">DPI</span><span class="cl-archive-format">ZIP</span></div><h3>DPIZGER 💐</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/lhvzv7p44dgeva2/%F0%9D%98%BF%F0%9D%99%8B%F0%9D%99%84%F0%9D%99%95%F0%9D%99%82%F0%9D%99%80%F0%9D%99%8D+%F0%9F%92%90.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải DPIZGER 💐">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>6kfollower</b></span><button class="cl-archive-copy" type="button" data-key="6kfollower" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-xcrcnj0c366yn3q"><div class="cl-archive-tags"><span class="cl-archive-tag dpi">DPI</span><span class="cl-archive-format">ZIP</span></div><h3>DPISECRETKING👑</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/xcrcnj0c366yn3q/%F0%9D%97%97%F0%9D%97%A3%F0%9D%97%9C%F0%9D%97%A6%F0%9D%97%98%F0%9D%97%96%F0%9D%97%A5%F0%9D%97%98%F0%9D%97%A7+%F0%9D%97%9E%F0%9D%97%9C%F0%9D%97%A1%F0%9D%97%9A.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải DPISECRETKING👑">Tải file ↗</a><p class="cl-archive-key">Không có mật khẩu trong danh sách cũ.</p></article>
+  <article class="cl-archive-card" id="file-cu-mfwykghldvgc2fg"><div class="cl-archive-tags"><span class="cl-archive-tag dpi">DPI</span><span class="cl-archive-format">ZIP</span></div><h3>DPISCORE💠</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/mfwykghldvgc2fg/%F0%9D%98%BF%F0%9D%99%8B%F0%9D%99%84%F0%9D%99%8E%F0%9D%98%BE%F0%9D%99%8A%F0%9D%99%8D%F0%9D%99%80.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải DPISCORE💠">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>dpicorevipvailon</b></span><button class="cl-archive-copy" type="button" data-key="dpicorevipvailon" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-uqk0gi8j55lqpb5"><div class="cl-archive-tags"><span class="cl-archive-tag config">Scriptable</span><span class="cl-archive-format">JS</span></div><h3>MENU SCRIPTABLE.js</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/uqk0gi8j55lqpb5/MENU+SCRIPTABLE.js/file" target="_blank" rel="noopener noreferrer" aria-label="Tải MENU SCRIPTABLE.js">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-e7sphavrv33j5g8"><div class="cl-archive-tags"><span class="cl-archive-tag dpi">DPI</span><span class="cl-archive-format">ZIP</span></div><h3>DPIROGET🧃</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/e7sphavrv33j5g8/%F0%9D%98%BF%F0%9D%99%8B%F0%9D%99%84%F0%9D%99%8D%F0%9D%99%8A%F0%9D%99%82%F0%9D%99%80%F0%9D%99%8F%F0%9F%A7%83+.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải DPIROGET🧃">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>bamaylavuaaaa</b></span><button class="cl-archive-copy" type="button" data-key="bamaylavuaaaa" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-r0oe6tpfq5vty33"><div class="cl-archive-tags"><span class="cl-archive-tag dpi">DPI</span><span class="cl-archive-format">ZIP</span></div><h3>DPIMOOTH PRO🕸️</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/r0oe6tpfq5vty33/%F0%9D%90%B7%F0%9D%91%83%F0%9D%90%BC%F0%9D%91%80%F0%9D%91%82%F0%9D%91%82%F0%9D%91%87%F0%9D%90%BB+%F0%9D%91%83%F0%9D%91%85%F0%9D%91%82%F0%9F%95%B8%EF%B8%8F%281%29.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải DPIMOOTH PRO🕸️">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>dpismoothprovipppvaicalon</b></span><button class="cl-archive-copy" type="button" data-key="dpismoothprovipppvaicalon" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-22nrbcx7cse42p3"><div class="cl-archive-tags"><span class="cl-archive-tag punct">Dấu câu</span><span class="cl-archive-format">ZIP</span></div><h3>DPISMOOTH🎶 [DẤU CÂU iOS]</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/22nrbcx7cse42p3/%F0%9D%98%BF%F0%9D%99%8B%F0%9D%99%84%F0%9D%99%8E%F0%9D%99%88%F0%9D%99%8A%F0%9D%99%8A%F0%9D%99%8F%F0%9D%99%83%F0%9F%8E%B6%5BD%E1%BA%A4U+C%C3%82U+iOS%5D.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải DPISMOOTH🎶 [DẤU CÂU iOS]">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>daucauios500k</b></span><button class="cl-archive-copy" type="button" data-key="daucauios500k" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-qylm2l6l4k57kce"><div class="cl-archive-tags"><span class="cl-archive-tag voice">Khẩu lệnh</span><span class="cl-archive-format">ZIP</span></div><h3>DPISMOOTH🎶 [LỆNH iOS]</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/qylm2l6l4k57kce/%F0%9D%98%BF%F0%9D%99%8B%F0%9D%99%84%F0%9D%99%8E%F0%9D%99%88%F0%9D%99%8A%F0%9D%99%8A%F0%9D%99%8F%F0%9D%99%83%F0%9F%8E%B6%5BL%E1%BB%86NH+iOS%5D.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải DPISMOOTH🎶 [LỆNH iOS]">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>lenhiosconfig1</b></span><button class="cl-archive-copy" type="button" data-key="lenhiosconfig1" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-cm74pbwrurijphh"><div class="cl-archive-tags"><span class="cl-archive-tag dpi">DPI</span><span class="cl-archive-format">ZIP</span></div><h3>DPISMOOTHV2🎶</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/cm74pbwrurijphh/%F0%9D%98%BF%F0%9D%99%8B%F0%9D%99%84%F0%9D%99%8E%F0%9D%99%88%F0%9D%99%8A%F0%9D%99%8A%F0%9D%99%8F%F0%9D%99%83%F0%9D%99%912%F0%9F%8E%B6.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải DPISMOOTHV2🎶">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>dpismoothv2</b></span><button class="cl-archive-copy" type="button" data-key="dpismoothv2" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-m120iaolqjqmy8i"><div class="cl-archive-tags"><span class="cl-archive-tag dpi">DPI</span><span class="cl-archive-format">ZIP</span></div><h3>DPI SMOOTH 🎶</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/m120iaolqjqmy8i/%25F0%259D%2598%25BF%25F0%259D%2599%258B%25F0%259D%2599%2584%25F0%259D%25999%258E%25F0%259D%2599%2588%25F0%259D%2599%258A%25F0%259D%2599%258A%25F0%259D%25999%258F%25F0%259D%25999%2583%25F0%259F%258E%25B6.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải DPI SMOOTH 🎶">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>criperlegendnew</b></span><button class="cl-archive-copy" type="button" data-key="criperlegendnew" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-5vtlxl133qcia02"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>30/4 VIP🇻🇳</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/5vtlxl133qcia02/%F0%9D%9F%91%F0%9D%9F%8E-%F0%9D%9F%92%F0%9F%87%BB%F0%9F%87%B3%E2%9D%A4%EF%B8%8F.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải 30/4 VIP🇻🇳">Tải file ↗</a><p class="cl-archive-key">Không có mật khẩu trong danh sách cũ.</p></article>
+  <article class="cl-archive-card" id="file-cu-r1la89vds9m42ky"><div class="cl-archive-tags"><span class="cl-archive-tag config">Cấu hình</span><span class="cl-archive-format">MOBILECONFIG</span></div><h3>RegTest iOS New📌</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/r1la89vds9m42ky/RegTest.mobileconfig/file" target="_blank" rel="noopener noreferrer" aria-label="Tải RegTest iOS New📌">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-cdl8lgba1z4zkgk"><div class="cl-archive-tags"><span class="cl-archive-tag config">Cấu hình</span><span class="cl-archive-format">MOBILECONFIG</span></div><h3>Jrick K⚙️ OB53</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/cdl8lgba1z4zkgk/%F0%9D%90%89%F0%9D%90%AB%F0%9D%90%A2%F0%9D%90%9C%F0%9D%90%A4+%F0%9D%90%8A%E2%9A%99%EF%B8%8F.mobileconfig/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Jrick K⚙️ OB53">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-8f42hbwjuag4hej"><div class="cl-archive-tags"><span class="cl-archive-tag punct">Dấu câu</span><span class="cl-archive-format">iOS</span></div><h3>Dấu Câu iOS Ob52 ⚙️</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/8f42hbwjuag4hej/%F0%9D%98%BE%F0%9D%99%A7%F0%9D%99%9E%F0%9D%99%A5%F0%9D%99%9A%F0%9D%99%A7%F0%9D%99%87%F0%9D%99%9A%F0%9D%99%9C%F0%9D%99%9A%F0%9D%99%A3%F0%9D%99%99%F0%9D%99%91%F0%9D%99%84%F0%9D%99%8B%E2%9C%A6%F0%9D%95%AD%F0%9D%96%91%F0%9D%96%86%F0%9D%96%88%F0%9D%96%90%F0%9D%95%BA%F0%9D%96%95%F0%9D%96%98.accessibilityPunctuationGroup/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Dấu Câu iOS Ob52 ⚙️">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-pa3onxhuo7k9r4m"><div class="cl-archive-tags"><span class="cl-archive-tag voice">Khẩu lệnh</span><span class="cl-archive-format">iOS</span></div><h3>Khẩu Lệnh iOS Ob52 ⚙️</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/pa3onxhuo7k9r4m/AimShoting.voicecontrolcommands/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Khẩu Lệnh iOS Ob52 ⚙️">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-xzb3lsii8t5e1ui"><div class="cl-archive-tags"><span class="cl-archive-tag voice">Khẩu lệnh</span><span class="cl-archive-format">ZIP</span></div><h3>Khẩu Lệnh Bản Tiền 💴</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/xzb3lsii8t5e1ui/OmageLock.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Khẩu Lệnh Bản Tiền 💴">Tải file ↗</a><p class="cl-archive-key">Không có mật khẩu trong danh sách cũ.</p></article>
+  <article class="cl-archive-card" id="file-cu-96ku0680hv0jyci"><div class="cl-archive-tags"><span class="cl-archive-tag config">Cấu hình</span><span class="cl-archive-format">MOBILECONFIG</span></div><h3>File Cấu Hình Nhẹ Tâm 😋</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/96ku0680hv0jyci/Nh%E1%BA%B9+T%C3%A2m.mobileconfig/file" target="_blank" rel="noopener noreferrer" aria-label="Tải File Cấu Hình Nhẹ Tâm 😋">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-i7su1jlurnvpztt"><div class="cl-archive-tags"><span class="cl-archive-tag config">Cấu hình</span><span class="cl-archive-format">MOBILECONFIG</span></div><h3>FF Stok ⚙️</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/i7su1jlurnvpztt/FF+STOK%E2%9A%99%EF%B8%8F.mobileconfig/file" target="_blank" rel="noopener noreferrer" aria-label="Tải FF Stok ⚙️">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-taqepvzh8ktfb1e"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>Reg Adr ⚙️</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/taqepvzh8ktfb1e/REG_FFTH_%252B_FFMAX.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Reg Adr ⚙️">Tải file ↗</a><p class="cl-archive-key">Không có mật khẩu trong danh sách cũ.</p></article>
+  <article class="cl-archive-card" id="file-cu-dsxdo21gf1vk5fe"><div class="cl-archive-tags"><span class="cl-archive-tag config">Cấu hình</span><span class="cl-archive-format">MOBILECONFIG</span></div><h3>Profile Settings ⚙️</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/dsxdo21gf1vk5fe/%25F0%259D%2598%2597%25F0%259D%2598%25B3%25F0%259D%2598%25B0%25F0%259D%2598%25A7%25F0%259D%2598%25AA%25F0%259D%2598%25AD%25F0%259D%2598%25A6%25F0%259D%2598%25B4_%25F0%259D%2598%259A%25F0%259D%2598%25A6%25F0%259D%2598%25B5%25F0%259D%2598%25B5%25F0%259D%2598%25AA%25F0%259D%2598%25AF%25F0%259D%2598%25A8%25F0%259D%2598%25B4%25E2%259A%2599%25EF%25B8%258F.mobileconfig/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Profile Settings ⚙️">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-gghacqhlto2ahf3"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>File 2K Flower 😋</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/gghacqhlto2ahf3/HAPPY+2K+Flower%F0%9F%98%8D.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải File 2K Flower 😋">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>2kflow</b></span><button class="cl-archive-copy" type="button" data-key="2kflow" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-y9ycm6c8v08cg91"><div class="cl-archive-tags"><span class="cl-archive-tag other">Chưa rõ loại</span><span class="cl-archive-format">ZIP</span></div><h3>File Share 23-2</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/y9ycm6c8v08cg91/CriperLegend_VIP%25E2%259A%2599%25EF%B8%258F.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải File Share 23-2">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>CriperLegendVIP</b></span><button class="cl-archive-copy" type="button" data-key="CriperLegendVIP" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-m838k3yuyp3tdum"><div class="cl-archive-tags"><span class="cl-archive-tag config">Cấu hình</span><span class="cl-archive-format">MOBILECONFIG</span></div><h3>APP SENSITIVITY FF</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/m838k3yuyp3tdum/%F0%9D%99%8E%F0%9D%99%80%F0%9D%99%89%F0%9D%99%8E%F0%9D%99%84%F0%9D%99%8F%F0%9D%99%84%F0%9D%99%8D%F0%9D%99%84%F0%9D%99%8F%F0%9D%99%94+%F0%9D%99%81%F0%9D%99%81+%F0%9D%98%BD%F0%9D%99%94+%F0%9D%98%BE%F0%9D%99%8D%F0%9D%99%84%F0%9D%99%8B%F0%9D%99%80%F0%9D%99%8D%F0%9D%99%8E%F0%9D%99%8D%F0%9D%99%8D+%F0%9D%9F%B8.mobileconfig/file" target="_blank" rel="noopener noreferrer" aria-label="Tải APP SENSITIVITY FF">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-u9wr3207e3ivq2z"><div class="cl-archive-tags"><span class="cl-archive-tag dpi">DPI</span><span class="cl-archive-format">ZIP</span></div><h3>DPISensi GodMode👺</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/u9wr3207e3ivq2z/%F0%9D%90%83%F0%9D%90%8F%F0%9D%90%88%F0%9D%90%92%F0%9D%90%9E%F0%9D%90%A7%F0%9D%90%AC%F0%9D%90%A2+%F0%9D%90%86%F0%9D%90%A8%F0%9D%90%9D%F0%9D%90%8C%F0%9D%90%A8%F0%9D%90%9D%F0%9D%90%9E%F0%9F%91%BA.zip/file" target="_blank" rel="noopener noreferrer" aria-label="Tải DPISensi GodMode👺">Tải file ↗</a><div class="cl-archive-key"><span>Mật khẩu ZIP: <b>combo3cuVIPPP</b></span><button class="cl-archive-copy" type="button" data-key="combo3cuVIPPP" onclick="copyKey(this.dataset.key, this)">Sao chép</button></div></article>
+  <article class="cl-archive-card" id="file-cu-cm8tjkmajb14kfk"><div class="cl-archive-tags"><span class="cl-archive-tag config">Cấu hình</span><span class="cl-archive-format">MOBILECONFIG</span></div><h3>File iOS 8-2 💯</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/cm8tjkmajb14kfk/%F0%9D%99%81%F0%9D%99%96%F0%9D%99%A0%F0%9D%99%9A%F0%9D%99%8D%F0%9D%99%9A%F0%9D%99%98%F0%9D%99%9E%F0%9D%99%99%E2%9A%99%EF%B8%8F.mobileconfig/file" target="_blank" rel="noopener noreferrer" aria-label="Tải File iOS 8-2 💯">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-aiabg1oovibkkk8"><div class="cl-archive-tags"><span class="cl-archive-tag config">Cấu hình</span><span class="cl-archive-format">MOBILECONFIG</span></div><h3>Cấu Hình New iOS ⚡️</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/aiabg1oovibkkk8/SenseBreak_v1.0.mobileconfig/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Cấu Hình New iOS ⚡️">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-8bv1lxytc36pslt"><div class="cl-archive-tags"><span class="cl-archive-tag punct">Dấu câu</span><span class="cl-archive-format">iOS</span></div><h3>Dấu Câu iOS ⚡️</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/8bv1lxytc36pslt/SuperConFig%E2%9A%99%EF%B8%8F.accessibilityPunctuationGroup/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Dấu Câu iOS ⚡️">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-anjeukp1s45pvf4"><div class="cl-archive-tags"><span class="cl-archive-tag punct">Dấu câu</span><span class="cl-archive-format">iOS</span></div><h3>Dấu Câu Luxury</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/anjeukp1s45pvf4/SUPERCONFIGPLUS.accessibilityPunctuationGroup/file" target="_blank" rel="noopener noreferrer" aria-label="Tải Dấu Câu Luxury">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-ds7ve1rvudbipv4"><div class="cl-archive-tags"><span class="cl-archive-tag config">Cấu hình</span><span class="cl-archive-format">MOBILECONFIG</span></div><h3>AimLock China Ver 1.0 🔰</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/ds7ve1rvudbipv4/%25F0%259D%2598%25BC%25F0%259D%2599%259E%25F0%259D%2599%25A2%25F0%259D%25999%2587%25F0%259D%25999%25A4%25F0%259D%25999%2598%25F0%259D%25999%25A0_%25F0%259D%25998%25BE%25F0%259D%25999%259D%25F0%259D%25999%259E%25F0%259D%25999%25A3%25F0%259D%25999%2596_%25F0%259D%25999%2591%25F0%259D%25999%259A%25F0%259D%25999%25A7_1.0%25F0%259F%2594%25B0.mobileconfig/file" target="_blank" rel="noopener noreferrer" aria-label="Tải AimLock China Ver 1.0 🔰">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-8nsfnk6am5w5bvf"><div class="cl-archive-tags"><span class="cl-archive-tag config">Cấu hình</span><span class="cl-archive-format">MOBILECONFIG</span></div><h3>SilexSense ✨</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/8nsfnk6am5w5bvf/%F0%9D%90%92%F0%9D%90%A2%F0%9D%90%A5%F0%9D%90%9E%F0%9D%90%B1%F0%9D%90%92%F0%9D%90%9E%F0%9D%90%A7%F0%9D%90%AC%F0%9D%90%9E%E2%9C%A8.mobileconfig/file" target="_blank" rel="noopener noreferrer" aria-label="Tải SilexSense ✨">Tải file ↗</a></article>
+  <article class="cl-archive-card" id="file-cu-y1hxzsm30lhob9n"><div class="cl-archive-tags"><span class="cl-archive-tag punct">Dấu câu</span><span class="cl-archive-format">iOS</span></div><h3>SuperReg iOS (Dấu Câu)</h3><a class="cl-archive-download" href="https://www.mediafire.com/file/y1hxzsm30lhob9n/SuperRegLock%25F0%259F%25AA%25BD.accessibilityPunctuationGroup/file" target="_blank" rel="noopener noreferrer" aria-label="Tải SuperReg iOS (Dấu Câu)">Tải file ↗</a></article>
+</div>
+</section>
       </div>
       <div class="page active" id="page-contact">
         <section class="cl-contact-deck" id="clContactRail" aria-label="Liên hệ Admin">
