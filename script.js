@@ -984,7 +984,7 @@ const clSound=(()=>{
       if(!r.active||!r.metrics?.length)continue;
       const p=clamp((y-r.start+r.top)/r.travel),target=p*r.maxLeft;
       const onscreen=y+innerHeight>=r.start&&y<=r.start+r.travel+r.pinHeight;
-      if(r.kind==='clIconShowcase'||r.kind==='feedback'||r.kind==='clFileShowcase'){
+      if(!reduced.matches&&(r.kind==='clIconShowcase'||r.kind==='feedback'||r.kind==='clFileShowcase')){
         const files=r.kind==='clFileShowcase',dx=target-(r.audioLeft??target);
         const advanced=files?Math.abs(dx)>.35:dx>.35;
         if(onscreen&&advanced&&(files?dy!==0:dy>0)&&!jump&&now-lastScrollGesture<450){
@@ -994,7 +994,7 @@ const clSound=(()=>{
       }
       if(r===feedbackRail&&onscreen){
         if(dy&&r.auto){r.auto=false;r.rejoin=!jump;}
-        if(!dy&&!touch.matches&&!document.hidden&&!root.classList.contains('perf-lite')&&r.maxLeft>0&&root.classList.contains('cl-at-rest')&&r.stage.matches('.cl-motion-visible:not(.cl-motion-paused):not(:focus-within)')&&!r.hover){
+        if(!dy&&!touch.matches&&!reduced.matches&&!document.hidden&&!root.classList.contains('perf-lite')&&r.maxLeft>0&&root.classList.contains('cl-at-rest')&&r.stage.matches('.cl-motion-visible:not(.cl-motion-paused):not(:focus-within)')&&!r.hover){
           if(r.left<=0)r.dir=1;
           if(r.left>=r.maxLeft)r.dir=-1;
           r.left=clamp(r.left+(r.dir||1)*dt*.020,0,r.maxLeft);
@@ -1007,7 +1007,7 @@ const clSound=(()=>{
       }else{
         r.auto=r.rejoin=false;
         const delta=target-r.left;
-        r.left=(touch.matches||!onscreen||jump||p===0||p===1||Math.abs(delta)<.35)?target:r.left+delta*(1-Math.exp(-dt/18));
+        r.left=(reduced.matches||touch.matches||!onscreen||jump||p===0||p===1||Math.abs(delta)<.35)?target:r.left+delta*(1-Math.exp(-dt/18));
         if(onscreen&&Math.abs(target-r.left)>.35)moving=true;
       }
       const left=touch.matches?Math.round(r.left):Math.round(r.left*4)/4;
@@ -1015,7 +1015,7 @@ const clSound=(()=>{
       r.painted=left;r.livePaint=onscreen;
       if(usesTransform(r))r.track.style.setProperty('--rail-shift',-left+'px');
       else r.track.scrollLeft=Math.round(left);
-      if(!onscreen)continue;
+      if(!onscreen||reduced.matches)continue;
       const mid=center(r,left),all=r.metrics;
       let lo=0,hi=all.length;
       while(lo<hi){const m=(lo+hi)>>1;if(all[m].c+all[m].w/2<left-16)lo=m+1;else hi=m;}
@@ -1071,11 +1071,11 @@ const clSound=(()=>{
     }
     if(moving)schedule();
   }
-  function schedule(){if(!frame&&(!mobile.matches||rails.some(r=>r.active))&&!reduced.matches&&!document.hidden&&(heroHeight||rails.some(r=>r.active)))frame=requestAnimationFrame(draw);}
+  function schedule(){if(!frame&&!document.hidden&&(heroHeight||rails.some(r=>r.active)))frame=requestAnimationFrame(draw);}
   function requestLayout(){if(!layoutFrame)layoutFrame=requestAnimationFrame(layout);}
   function layout(){
     layoutFrame=0;layoutWidth=innerWidth;layoutHeight=innerHeight;
-    const canPin=!reduced.matches&&CSS.supports('position','sticky')&&CSS.supports('overflow','clip')&&CSS.supports('height','1svh');
+    const canPin=(!reduced.matches||mobile.matches)&&CSS.supports('position','sticky')&&CSS.supports('overflow','clip')&&CSS.supports('height','1svh');
     const on=canPin&&!mobile.matches;
     root.classList.toggle('cl-vertical-ready',on);
     for(const r of rails){
@@ -1092,7 +1092,7 @@ const clSound=(()=>{
         }else r.active=false;
       }else if(isContact(r)){
         // As with Feedback, use page scroll only if the pinned panel fits.
-        const candidate=on&&!!r.pin;
+        const candidate=canPin&&!!r.pin;
         r.stage.classList.toggle('cl-vertical',candidate);
         r.active=candidate&&r.pin.offsetHeight+(parseFloat(getComputedStyle(r.pin).top)||64)+12<=innerHeight&&r.track.scrollWidth>r.track.clientWidth+1;
       }else if(mobile.matches&&(r.kind==='clIconShowcase'||r.kind==='feedback')){

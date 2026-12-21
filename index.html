@@ -2044,6 +2044,16 @@ html[lang="vi"] #clFileShowcase .cl-file-note [lang="en"],html[lang="en"] #clFil
   #astra-dialog .astra-close { flex:none; width:44px; height:44px; border-radius:12px; border:1px solid var(--studio-edge); background:transparent; color:inherit; font-size:1.55rem; cursor:pointer; }
   #astra-video { margin-bottom:12px; }
 </style>
+<style id="cl-touch-reduced-scroll">
+@media (prefers-reduced-motion:reduce) {
+  #feedback.cl-vertical .cl-slide { opacity:1; }
+  #clIconShowcase.cl-vertical .cl-slide-face,
+  #feedback.cl-vertical .cl-portrait,
+  #page-file .cl-vertical #cl-file-track .cl-slide > .card,
+  #page-file .cl-vertical #cl-file-track .recent-file-card,
+  #clContactRail.cl-vertical .cl-contact-surface { transform:none !important; animation:none !important; transition:none !important; }
+}
+</style>
 </head>
   <body>
     <div class="bg-layer"></div>
@@ -2995,7 +3005,7 @@ html[lang="vi"] #clFileShowcase .cl-file-note [lang="en"],html[lang="en"] #clFil
   }, true);
 })();
 </script>
-<script charset="UTF-8" defer src="script.js?v=20261221-scroll-motion2"></script>
+<script charset="UTF-8" defer src="script.js?v=20261221-scroll-touch"></script>
   <script>
 (() => {
   const stage = document.getElementById('clFileShowcase');
