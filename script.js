@@ -947,6 +947,7 @@ const clSound=(()=>{
   addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key)&&!e.target.closest?.('input,textarea,button,[contenteditable]'))railGesture(e);});
   const clamp=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n));
   const isContact=r=>r.kind==='clContactRail';
+  const usesTransform=r=>r.kind!=='clFileShowcase'&&!isContact(r);
   const center=(r,left)=>left+r.width/2;
   const feedbackRail=rails.find(r=>r.kind==='feedback');
   const hero=document.querySelector('#clHome .hero');
@@ -1012,7 +1013,8 @@ const clSound=(()=>{
       const left=touch.matches?Math.round(r.left):Math.round(r.left*4)/4;
       if(left===r.painted&&(!onscreen||r.livePaint))continue;
       r.painted=left;r.livePaint=onscreen;
-      r.track.scrollLeft=Math.round(left);
+      if(usesTransform(r))r.track.style.setProperty('--rail-shift',-left+'px');
+      else r.track.scrollLeft=Math.round(left);
       if(!onscreen)continue;
       const mid=center(r,left),all=r.metrics;
       let lo=0,hi=all.length;
@@ -1132,7 +1134,7 @@ const clSound=(()=>{
     else if(hero){heroHeight=0;for(const p of ['--hero-rise','--hero-fall','--hero-angle'])hero.style.removeProperty(p);}
     for(const r of rails){
       if(!r.active)continue;
-      const b=r.track.getBoundingClientRect(),base=r.track.scrollLeft;
+      const b=r.track.getBoundingClientRect(),base=usesTransform(r)?0:r.track.scrollLeft;
       r.start=y+r.stage.getBoundingClientRect().top;
       r.width=r.track.clientWidth;r.painted=NaN;r.audioLeft=undefined;
       r.metrics=r.slides.map(s=>{const d=s.getBoundingClientRect();return {c:d.left-b.left+base+d.width/2,w:d.width};});
