@@ -1994,18 +1994,15 @@ html[data-theme="light"] .cl-assembly-globe .cl-assembly-orbits {stroke:#158a70;
 #clContactRail:not(.cl-vertical) .cl-contact-strip.is-mouse-scrolled {scroll-snap-type:none;scroll-behavior:auto;}
 </style>
       <style>
-      #page-file #cl-file-track .newest-share-card > :is(#neuro-legend,#dpi-go-astra) { transform:none; transition:none; }
-      :is(#neuro-open,#astra-open) { margin-block:8px 0; width:max-content; max-width:100%; min-height:44px; }
+      #page-file #cl-file-track .newest-share-card > #neuro-legend { transform:none; transition:none; }
+      #neuro-open { margin-block:8px 0; width:max-content; max-width:100%; min-height:44px; }
       #neuro-open[hidden] { display:none !important; }
-      :is(#neuro-dialog,#astra-dialog) { box-sizing:border-box; position:fixed; inset:50% auto auto 50%; transform:translate(-50%,-50%); width:min(calc(100vw - 24px),480px); max-height:calc(100vh - 24px); max-height:calc(100svh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)); margin:0; overscroll-behavior:contain; padding:clamp(14px,4vw,22px); overflow:auto; border:1px solid var(--studio-edge); border-radius:18px; background:var(--studio-chip); color:var(--studio-ink); box-shadow:0 24px 68px #07183566; text-align:left; }
-      :is(#neuro-dialog,#astra-dialog):not([open]) { display:none !important; }
-      :is(#neuro-dialog,#astra-dialog)::backdrop { background:#081c39a6; }
-      :is(#neuro-dialog,#astra-dialog) .neuro-dialog-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
-      :is(#neuro-dialog,#astra-dialog) h2 { font-size:1.12rem; margin:0; }
-      :is(#neuro-close,.astra-close) { flex:none; width:44px; height:44px; border-radius:12px; border:1px solid var(--studio-edge); background:transparent; color:inherit; font-size:1.55rem; cursor:pointer; }
-      #astra-video { margin-bottom:12px; }
-      #astra-download { margin-top:0; }
-      #dpi-go-astra .card-title { margin-block:0 8px; }
+      #neuro-dialog { box-sizing:border-box; position:fixed; inset:50% auto auto 50%; transform:translate(-50%,-50%); width:min(calc(100vw - 24px),480px); max-height:calc(100vh - 24px); max-height:calc(100svh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)); margin:0; overscroll-behavior:contain; padding:clamp(14px,4vw,22px); overflow:auto; border:1px solid var(--studio-edge); border-radius:18px; background:var(--studio-chip); color:var(--studio-ink); box-shadow:0 24px 68px #07183566; text-align:left; }
+      #neuro-dialog:not([open]) { display:none !important; }
+      #neuro-dialog::backdrop { background:#081c39a6; }
+      #neuro-dialog .neuro-dialog-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+      #neuro-dialog h2 { font-size:1.12rem; margin:0; }
+      #neuro-close { flex:none; width:44px; height:44px; border-radius:12px; border:1px solid var(--studio-edge); background:transparent; color:inherit; font-size:1.55rem; cursor:pointer; }
       #neuro-dialog #neuro-mission { margin:0; }
       #neuro-mission .aimcatalyst-note { margin:8px 0 12px; }
       #neuro-mission .neuro-video { display:inline-flex; margin:0 0 6px; min-height:44px; align-items:center; }
@@ -2024,6 +2021,28 @@ html[lang="vi"] #clFileShowcase .cl-file-note [lang="en"],html[lang="en"] #clFil
 #clFileShowcase .tag.access {color:#145c45;background:#e1f7ef;border-color:#aadaca}
 #clFileShowcase .tag.dpi {color:#084c82;background:#e6f4ff;border-color:#b6dbf7}
 #clFileShowcase .tag.config {color:#354370;background:#e9edfb;border-color:#c9d3ef}
+</style>
+
+<style id="astra-and-file-scroll">
+  /* Keep the existing vertical-scroll mode; use the same swipe fallback as the other rails. */
+  #page-file #clFileShowcase:not(.cl-vertical) #cl-file-track {
+    display:flex; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;
+  }
+  #page-file #clFileShowcase:not(.cl-vertical) #cl-file-track .cl-slide {
+    scroll-snap-align:start;
+  }
+  #clFileShowcase .astra-swipe-hint, #clFileShowcase:not(.cl-vertical) .astra-scroll-hint { display:none; }
+  #clFileShowcase:not(.cl-vertical) .astra-swipe-hint { display:inline; }
+  #dpi-go-astra .aimcatalyst-note { margin:4px 0 0; }
+  #astra-open { margin-block-start:8px; min-height:44px; }
+  #astra-dialog { box-sizing:border-box; position:fixed; inset:50% auto auto 50%; transform:translate(-50%,-50%); width:min(calc(100vw - 24px),480px); max-height:calc(100svh - 24px); margin:0; padding:clamp(14px,4vw,22px); overflow:auto; border:1px solid var(--studio-edge); border-radius:18px; background:var(--studio-chip); color:var(--studio-ink); box-shadow:0 24px 68px #07183566; }
+  #astra-dialog:not([open]) { display:none; }
+  #astra-dialog::backdrop { background:#081c39a6; }
+  #astra-dialog .neuro-dialog-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+  #astra-dialog h2 { font-size:1.12rem; margin:0; overflow-wrap:anywhere; }
+  #astra-dialog .astra-close { flex:none; width:44px; height:44px; border-radius:12px; border:1px solid var(--studio-edge); background:transparent; color:inherit; font-size:1.55rem; cursor:pointer; }
+  #astra-video { margin-bottom:12px; }
 </style>
 </head>
   <body>
@@ -2244,21 +2263,8 @@ html[lang="vi"] #clFileShowcase .cl-file-note [lang="en"],html[lang="en"] #clFil
         <section id="clFileShowcase" class="cl-showcase" aria-labelledby="cl-file-title">
           <div class="cl-scroll-pin">
             <h2 class="sec-head cl-chapter" id="cl-file-title" data-chapter="03">File miễn phí</h2>
-            <p class="cl-file-note"><span lang="vi">Cuộn để xem 64 file. <a id="cl-archive-jump" href="#file-cu">Đến file cũ →</a></span><span lang="en">Scroll to browse 64 files. <a href="#file-cu">Jump to older files →</a></span></p>
+            <p class="cl-file-note"><span lang="vi"><span class="astra-scroll-hint">Cuộn để xem 64 file.</span><span class="astra-swipe-hint">Vuốt ngang để xem 64 file.</span> <a id="cl-archive-jump" href="#file-cu">Đến file cũ →</a></span><span lang="en"><span class="astra-scroll-hint">Scroll to browse 64 files.</span><span class="astra-swipe-hint">Swipe to browse 64 files.</span> <a href="#file-cu">Jump to older files →</a></span></p>
             <div class="cl-showcase-track" id="cl-file-track" tabindex="0" role="region" aria-label="Tất cả file">
-        <div class="card-full newest-share-card cl-slide">
-          <article class="card vip-share-card aimcatalyst-card" id="dpi-go-astra">
-            <div class="card-sub">FILE SHARE · DPIGOASTRA</div>
-            <h3 class="card-title">𝘿𝙋𝙄𝙂𝙤𝘼𝙨𝙩𝙧𝙖 𝘼𝙂𝙚𝙣𝙩⚙️</h3>
-            <div class="card-tags">
-              <span class="tag tag-blue">ZIP</span>
-              <span class="tag tag-red">MỚI</span>
-              <span class="tag tag-green">Bám - Nhạy Tâm 🎯</span>
-            </div>
-            <p class="aimcatalyst-note">File Khởi Động Lại - Ngâm 10P</p>
-            <button class="dl-btn" id="astra-open" type="button" aria-haspopup="dialog" aria-controls="astra-dialog" onclick="document.getElementById('astra-dialog').showModal()">Làm nhiệm vụ</button>
-          </article>
-        </div>
         <div class="card-full newest-share-card cl-slide">
           <div class="card vip-share-card aimcatalyst-card" id="neuro-legend">
             <div class="card-sub">FILE SHARE · NEURO LEGEND</div>
@@ -2307,6 +2313,19 @@ html[lang="vi"] #clFileShowcase .cl-file-note [lang="en"],html[lang="en"] #clFil
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+        <div class="card-full newest-share-card cl-slide">
+          <div class="card vip-share-card aimcatalyst-card" id="dpi-go-astra">
+            <div class="card-sub">FILE SHARE · DPIGOASTRA</div>
+            <div class="card-title">𝘿𝙋𝙄𝙂𝙤𝘼𝙨𝙩𝙧𝙖 𝘼𝙂𝙚𝙣𝙩⚙️</div>
+            <div class="card-tags">
+              <span class="tag tag-blue">ZIP</span>
+              <span class="tag tag-red">MỚI</span>
+              <span class="tag tag-green">Bám - Nhạy Tâm 🎯</span>
+            </div>
+            <p class="aimcatalyst-note">File Khởi Động Lại - Ngâm 10P</p>
+            <button class="dl-btn" id="astra-open" type="button" aria-haspopup="dialog" aria-controls="astra-dialog" onclick="document.getElementById('astra-dialog').showModal()">Làm nhiệm vụ</button>
           </div>
         </div>
         <div class="recent-files-wrap" id="recentFilesWrap">
