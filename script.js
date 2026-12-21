@@ -947,7 +947,6 @@ const clSound=(()=>{
   addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key)&&!e.target.closest?.('input,textarea,button,[contenteditable]'))railGesture(e);});
   const clamp=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n));
   const isContact=r=>r.kind==='clContactRail';
-  const usesTransform=r=>r.kind!=='clFileShowcase'&&!isContact(r);
   const center=(r,left)=>left+r.width/2;
   const feedbackRail=rails.find(r=>r.kind==='feedback');
   const hero=document.querySelector('#clHome .hero');
@@ -994,7 +993,7 @@ const clSound=(()=>{
       }
       if(r===feedbackRail&&onscreen){
         if(dy&&r.auto){r.auto=false;r.rejoin=!jump;}
-        if(!dy&&!touch.matches&&!document.hidden&&r.maxLeft>0&&root.classList.contains('cl-at-rest')&&r.stage.matches('.cl-motion-visible:not(.cl-motion-paused):not(:focus-within)')&&!r.hover){
+        if(!dy&&!touch.matches&&!document.hidden&&!root.classList.contains('perf-lite')&&r.maxLeft>0&&root.classList.contains('cl-at-rest')&&r.stage.matches('.cl-motion-visible:not(.cl-motion-paused):not(:focus-within)')&&!r.hover){
           if(r.left<=0)r.dir=1;
           if(r.left>=r.maxLeft)r.dir=-1;
           r.left=clamp(r.left+(r.dir||1)*dt*.020,0,r.maxLeft);
@@ -1013,8 +1012,7 @@ const clSound=(()=>{
       const left=touch.matches?Math.round(r.left):Math.round(r.left*4)/4;
       if(left===r.painted&&(!onscreen||r.livePaint))continue;
       r.painted=left;r.livePaint=onscreen;
-      if(usesTransform(r))r.track.style.setProperty('--rail-shift',-left+'px');
-      else r.track.scrollLeft=Math.round(left);
+      r.track.scrollLeft=Math.round(left);
       if(!onscreen)continue;
       const mid=center(r,left),all=r.metrics;
       let lo=0,hi=all.length;
@@ -1071,11 +1069,11 @@ const clSound=(()=>{
     }
     if(moving)schedule();
   }
-  function schedule(){if(!frame&&(!mobile.matches||rails.some(r=>r.active))&&!reduced.matches&&!root.classList.contains("perf-lite")&&!document.hidden)frame=requestAnimationFrame(draw);}
+  function schedule(){if(!frame&&(!mobile.matches||rails.some(r=>r.active))&&!reduced.matches&&!document.hidden&&(heroHeight||rails.some(r=>r.active)))frame=requestAnimationFrame(draw);}
   function requestLayout(){if(!layoutFrame)layoutFrame=requestAnimationFrame(layout);}
   function layout(){
     layoutFrame=0;layoutWidth=innerWidth;layoutHeight=innerHeight;
-    const canPin=!reduced.matches&&!root.classList.contains('perf-lite')&&CSS.supports('overflow','clip')&&CSS.supports('height','1svh');
+    const canPin=!reduced.matches&&CSS.supports('position','sticky')&&CSS.supports('overflow','clip')&&CSS.supports('height','1svh');
     const on=canPin&&!mobile.matches;
     root.classList.toggle('cl-vertical-ready',on);
     for(const r of rails){
@@ -1134,7 +1132,7 @@ const clSound=(()=>{
     else if(hero){heroHeight=0;for(const p of ['--hero-rise','--hero-fall','--hero-angle'])hero.style.removeProperty(p);}
     for(const r of rails){
       if(!r.active)continue;
-      const b=r.track.getBoundingClientRect(),base=usesTransform(r)?0:r.track.scrollLeft;
+      const b=r.track.getBoundingClientRect(),base=r.track.scrollLeft;
       r.start=y+r.stage.getBoundingClientRect().top;
       r.width=r.track.clientWidth;r.painted=NaN;r.audioLeft=undefined;
       r.metrics=r.slides.map(s=>{const d=s.getBoundingClientRect();return {c:d.left-b.left+base+d.width/2,w:d.width};});
