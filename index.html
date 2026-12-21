@@ -2047,6 +2047,9 @@ html[lang="vi"] #clFileShowcase .cl-file-note [lang="en"],html[lang="en"] #clFil
 <style id="cl-touch-reduced-scroll">
 @media (prefers-reduced-motion:reduce) {
   #feedback.cl-vertical .cl-slide { opacity:1; }
+  #feedback.cl-vertical .cl-slide:not(.cl-idle-near) .cl-portrait { visibility:visible; }
+  #clHome .cl-code-card .cl-story-panel { opacity:var(--cl-touch-card-reveal,1); }
+  #clHome .cl-code-card .cl-story-panel:focus-within { opacity:1; }
   #clIconShowcase.cl-vertical .cl-slide-face,
   #feedback.cl-vertical .cl-portrait,
   #page-file .cl-vertical #cl-file-track .cl-slide > .card,
@@ -3044,5 +3047,27 @@ html[lang="vi"] #clFileShowcase .cl-file-note [lang="en"],html[lang="en"] #clFil
     </div>
   </div>
 </dialog>
+<script id="cl-touch-reveal">
+(() => {
+  const card=document.querySelector('#clCodeCard');
+  if(!card)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let frame=0;
+  function paint(){
+    frame=0;
+    if(!reduced.matches){card.style.removeProperty('--cl-touch-card-reveal');return;}
+    const top=card.getBoundingClientRect().top;
+    const height=window.visualViewport?.height||window.innerHeight;
+    const p=Math.max(0,Math.min(1,(height-top-18)/140));
+    card.style.setProperty('--cl-touch-card-reveal',String(Math.round(p*100)/100));
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(paint);}
+  addEventListener('scroll',()=>{if(reduced.matches)schedule();},{passive:true});
+  addEventListener('resize',schedule,{passive:true});
+  addEventListener('pageshow',schedule);
+  reduced.addEventListener?.('change',schedule);
+  paint();
+})();
+</script>
 </body>
 </html>
