@@ -855,10 +855,11 @@ document.addEventListener('keydown',e=>{
 /* Optional synthesized cues: no audio downloads and silent until enabled. */
 const clSound=(()=>{
   const button=document.querySelector(".cl-sound"), Audio=window.AudioContext||window.webkitAudioContext;
-  if(!button||!Audio)return Object.assign(()=>{}, {glide:()=>{}});
+  if(!button)return Object.assign(()=>{}, {glide:()=>{}});
+  const music=document.getElementById("clSiteMusic"),label=document.getElementById("clNowPlaying");
   let context, output, noise, enabled=false;
   const play=(from,to,duration)=>{
-    if(!enabled||context.state!=="running"||document.hidden)return;
+    if(!enabled||context?.state!=="running"||document.hidden)return;
     const now=context.currentTime, end=now+duration;
     const osc=context.createOscillator(), gain=context.createGain();
     osc.type="sine";osc.frequency.setValueAtTime(from,now);osc.frequency.exponentialRampToValueAtTime(to,end);
@@ -922,15 +923,20 @@ const clSound=(()=>{
   };
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopGlide();});
   button.hidden=false;
+  let audioIntent=false;
+  const reflect=on=>{enabled=on;button.setAttribute("aria-pressed",String(on));if(label){label.hidden=false;label.dataset.playing=String(on);}};
+  music?.addEventListener("playing",()=>{if(audioIntent)reflect(true);else music.pause();});
+  for(const ev of ["pause","ended","error"])music?.addEventListener(ev,()=>{audioIntent=false;reflect(false);stopGlide();});
   button.addEventListener("click",async()=>{
-    enabled=!enabled;
-    button.setAttribute("aria-pressed",String(enabled));
+    if(audioIntent){audioIntent=false;music?.pause();if(output)output.gain.value=0;stopGlide();reflect(false);return;}
+    audioIntent=true;
     try{
-      if(!enabled){output.gain.value=0;stopGlide();return;}
-      if(!context){context=new Audio();output=context.createGain();output.connect(context.destination);}
-      output.gain.value=.45;
-      await context.resume();
-    }catch{enabled=false;button.setAttribute("aria-pressed","false");}
+      if(!music)throw Error("Music unavailable");
+      await music.play();
+      if(!audioIntent){music.pause();return;}
+      reflect(true);
+      if(Audio){try{if(!context){context=new Audio();output=context.createGain();output.connect(context.destination);}output.gain.value=.12;await context.resume();}catch{}}
+    }catch{audioIntent=false;reflect(false);}
   });
   return play;
 })();
@@ -1340,7 +1346,7 @@ const clSound=(()=>{
     button.setAttribute('aria-label',en?'Chuyển sang Tiếng Việt':'Switch to English');
     for(const {node,en:eng,vi} of [...pairs,...downloadLabels])node.textContent=en?eng+' ':vi;
     const feedback=header.querySelector('#cl-feedback-motion');
-    feedback.textContent=en?(feedback.getAttribute('aria-pressed')==='true'?'Resume feedback motion':'Pause feedback motion'):(feedback.getAttribute('aria-pressed')==='true'?'Bật chuyển động feedback':'Dừng chuyển động feedback');
+    if(feedback)feedback.textContent=en?(feedback.getAttribute('aria-pressed')==='true'?'Resume feedback motion':'Pause feedback motion'):(feedback.getAttribute('aria-pressed')==='true'?'Bật chuyển động feedback':'Dừng chuyển động feedback');
     window.dispatchEvent(new Event('cl-layout'));
   };
   let en=false;
@@ -1654,7 +1660,10 @@ const clSound=(()=>{
     let id;try{id=decodeURIComponent(hash.slice(1))}catch{id=hash.slice(1)}
     const target=document.getElementById(id), page=target?.closest('[data-v10-page]')?.dataset.v10Page || ({'feedback':'feedback','page-file':'files','page-contact':'contact','page-zalo':'contact'}[id])||'home';
     const changed=view!==page,wasReady=!!view;view=page;
-    for(const [key,nodes] of Object.entries(pages))nodes.filter(Boolean).forEach(n=>n.hidden=key!==view);
+    for(const [key,nodes] of Object.entries(pages))nodes.filter(Boolean).forEach(n=>{
+      const sharedHero=n===pages.home[0]&&['home','files','feedback'].includes(view);
+      n.hidden=n===pages.home[1]||(!sharedHero&&key!==view);
+    });
     root.classList.add('cl-view-ready');root.dataset.clView=page;
     // Enter only a newly selected view; no animation on initial deep link or repeated tab press.
     for(const nodes of Object.values(pages))for(const node of nodes.filter(Boolean))node.classList.remove('cl-v12-page-enter');
@@ -1690,90 +1699,111 @@ const clSound=(()=>{
   const reduce=matchMedia('(prefers-reduced-motion:reduce)');
   for(const id of ['cl-showcase-track','cl-feedback-track']){
     const rail=document.getElementById(id);if(!rail)continue;
-    const showcase=id==='cl-showcase-track';
-    const slides=[...rail.children];if(!slides.length)continue;
-    let controls=null,position=null,play=null;
-    if(showcase){
-      // The home showcase runs automatically. Keep a pause action in the menu.
-      play=document.getElementById('cl-showcase-motion');
-    }else{
-      controls=document.createElement('div');
-      controls.className='v10-carousel-controls';
-      controls.innerHTML='<span data-position></span><div><button type="button" data-prev aria-label="Ảnh trước">‹</button><button type="button" data-play aria-pressed="false">Tạm dừng</button><button type="button" data-next aria-label="Ảnh sau">›</button></div>';
-      rail.before(controls);
-      position=controls.querySelector('[data-position]');
-      play=controls.querySelector('[data-play]');
+    const showcase=id==='cl-showcase-track',slides=[...rail.children];if(!slides.length)continue;
+    const play=document.getElementById(showcase?'cl-showcase-motion':'cl-feedback-motion');
+    let position=null;
+    if(!showcase){
+      // Keep the counter, not the row of visible play/previous/next buttons.
+      const controls=document.createElement('div');controls.className='v10-carousel-controls';
+      position=document.createElement('span');position.dataset.position='';position.setAttribute('aria-live','off');
+      controls.append(position);rail.before(controls);
     }
-    let visible=!('IntersectionObserver' in window),paused=false,hover=false,pointerId=null;
-    let timer=0,index=0,lastInput=0,direction=1;
+    let visible=!('IntersectionObserver' in window),paused=false,hover=false,pointer=null,timer=0,settle=0;
+    let index=0,direction=1,resumeAt=0,programmaticUntil=0,suppressUntil=0,mouseDrag=null;
+    const interval=showcase?2600:1000,manualPause=showcase?2200:2600;
+    const keyboardFocus=()=>{
+      const a=document.activeElement;return !!a&&rail.contains(a)&&a.matches(':focus-visible');
+    };
+    const positions=()=>{
+      const max=Math.max(0,rail.scrollWidth-rail.clientWidth),first=slides[0].getBoundingClientRect().left;
+      return slides.map((el,i)=>({i,x:Math.max(0,Math.min(max,el.getBoundingClientRect().left-first))}));
+    };
     const refresh=()=>{
       if(position)position.textContent=(index+1)+' / '+slides.length;
-      if(!play)return;
-      if(showcase){
-        const en=root.lang==='en';
-        play.hidden=reduce.matches;
-        play.textContent=paused?(en?'Resume showcase':'Tiếp tục dải ảnh'):(en?'Pause showcase':'Tạm dừng dải ảnh');
-      }else{
-        const stopped=paused||reduce.matches;
-        play.textContent=stopped?'Phát tự động':'Tạm dừng';
-        play.setAttribute('aria-pressed',String(stopped));
+      if(play){
+        const en=root.lang==='en',stopped=paused||reduce.matches;
+        play.hidden=reduce.matches;play.setAttribute('aria-pressed',String(stopped));
+        play.setAttribute('aria-controls',id);
+        play.textContent=showcase?(paused?(en?'Resume showcase':'Tiếp tục dải ảnh'):(en?'Pause showcase':'Tạm dừng dải ảnh')):(paused?(en?'Resume feedback motion':'Bật chuyển động feedback'):(en?'Pause feedback motion':'Dừng chuyển động feedback'));
       }
     };
     function current(){
       if(!rail.clientWidth)return;
-      const offset=rail.scrollLeft,base=slides[0].offsetLeft;
-      let i=0;for(let k=1;k<slides.length;k++)if(Math.abs(slides[k].offsetLeft-base-offset)<Math.abs(slides[i].offsetLeft-base-offset))i=k;
-      index=i;refresh();
+      const p=positions(),x=rail.scrollLeft;let best=p[0];
+      for(const item of p)if(Math.abs(item.x-x)<Math.abs(best.x-x))best=item;
+      index=best.i;refresh();
     }
-    function move(delta,manual=false){
-      if(!rail.clientWidth)return;
-      let next=index+delta;
-      const max=rail.scrollWidth-rail.clientWidth;
-      if(delta>0&&rail.scrollLeft>=max-4)next=0;
-      else if(delta<0&&rail.scrollLeft<=4)next=slides.length-1;
-      else next=(next+slides.length)%slides.length;
-      rail.scrollTo({left:slides[next].offsetLeft-slides[0].offsetLeft,behavior:reduce.matches||(!showcase&&!next&&delta>0)?'instant':'smooth'});
-      index=next;refresh();
-      if(manual){lastInput=Date.now();clSound(300,430,.12);}
+    function go(dir,manual=false){
+      if(!rail.clientWidth)return false;
+      const points=positions(),x=rail.scrollLeft,tolerance=4;
+      const step=manual||showcase?1:2;
+      function candidate(d){
+        const choices=(d>0?points:points.slice().reverse()).filter(p=>d>0?p.x>x+tolerance:p.x<x-tolerance);
+        const distinct=choices.filter((p,i)=>i===0||Math.abs(p.x-choices[i-1].x)>tolerance);
+        return distinct[Math.min(step-1,distinct.length-1)];
+      }
+      let target=candidate(dir);
+      if(!target&&!manual){direction=-dir;target=candidate(direction)}
+      if(!target)return false;
+      if(manual){resumeAt=Date.now()+manualPause;programmaticUntil=0}
+      else programmaticUntil=Date.now()+1200;
+      try{rail.scrollTo({left:target.x,behavior:reduce.matches?'auto':'smooth'})}catch{rail.scrollLeft=target.x}
+      index=target.i;refresh();return true;
     }
+    const inViewport=()=>{
+      const r=rail.getBoundingClientRect(),v=window.visualViewport,top=v?.offsetTop||0,bottom=top+(v?.height||window.innerHeight);
+      return r.bottom>top+6&&r.top<bottom-6;
+    };
+    function activeView(){return !paused&&!document.hidden&&!reduce.matches&&!root.classList.contains('cl-v11-intro-active')&&root.dataset.clView===(showcase?'home':'feedback')}
+    function ready(){return activeView()&&visible&&inViewport()&&rail.clientWidth>0&&rail.scrollWidth-rail.clientWidth>4&&pointer===null&&!mouseDrag&&!keyboardFocus()}
     function schedule(){
-      clearTimeout(timer);
-      if(!visible||!rail.clientWidth||paused||(showcase&&hover)||(!showcase&&root.dataset.clView!=='feedback')||pointerId!==null||rail.matches(':focus-within')||document.hidden||reduce.matches||root.classList.contains('cl-v11-intro-active'))return;
-      timer=setTimeout(()=>{
-        if(Date.now()-lastInput>=(showcase?1800:3800)&&!rail.matches(':focus-within')){
-          if(showcase){
-            const max=rail.scrollWidth-rail.clientWidth;
-            if(max>2){
-              if(rail.scrollLeft>=max-4)direction=-1;
-              else if(rail.scrollLeft<=4)direction=1;
-              move(direction);
-            }
-          }else move(1);
-        }
-        schedule();
-      },showcase?2000:3200);
+      clearTimeout(timer);timer=0;
+      if(!activeView())return;
+      // A pointer hovering on the rail is not a manual gesture. Keep a cheap
+      // recovery timer in the active tab if visibility or layout is momentarily unsettled.
+      timer=setTimeout(()=>{if(ready()&&Date.now()>=resumeAt){current();go(direction)}schedule()},ready()?Math.max(interval,resumeAt-Date.now()):850);
     }
-    controls?.querySelector('[data-prev]').addEventListener('click',()=>{move(-1,true);schedule()});
-    controls?.querySelector('[data-next]').addEventListener('click',()=>{move(1,true);schedule()});
+    function userInput(){programmaticUntil=0;resumeAt=Date.now()+manualPause;schedule()}
     play?.addEventListener('click',()=>{if(reduce.matches)return;paused=!paused;refresh();schedule()});
-    if(showcase)document.querySelector('.cl-language')?.addEventListener('click',()=>queueMicrotask(refresh));
-    const userInput=()=>{lastInput=Date.now();schedule()};
-    rail.addEventListener('pointerdown',event=>{if(event.isPrimary){pointerId=event.pointerId;userInput()}},{passive:true});
-    const finishPointer=event=>{if(pointerId===event.pointerId){pointerId=null;userInput()}};
-    window.addEventListener('pointerup',finishPointer,{passive:true});
-    window.addEventListener('pointercancel',finishPointer,{passive:true});
+    document.querySelector('.cl-language')?.addEventListener('click',()=>queueMicrotask(refresh));
+    rail.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary||e.button!==0)return;pointer=e.pointerId;userInput();
+      if(e.pointerType==='mouse')mouseDrag={id:e.pointerId,x:e.clientX,y:e.clientY,left:rail.scrollLeft,moved:false};
+    },{passive:true});
+    rail.addEventListener('pointermove',e=>{
+      const d=mouseDrag;if(!d||d.id!==e.pointerId)return;
+      const dx=e.clientX-d.x,dy=e.clientY-d.y;
+      if(!d.moved&&Math.abs(dy)>Math.abs(dx)+6){mouseDrag=null;pointer=null;schedule();return}
+      if(!d.moved&&Math.abs(dx)<7)return;
+      if(!d.moved){d.moved=true;rail.classList.add('cl-v1113-carousel-dragging');try{rail.setPointerCapture(e.pointerId)}catch{}}
+      if(e.cancelable)e.preventDefault();rail.scrollLeft=d.left-dx;
+    });
+    function finish(e){
+      if(pointer!=null&&e.pointerId!==pointer&&mouseDrag?.id!==e.pointerId)return;
+      if(mouseDrag?.moved)suppressUntil=Date.now()+300;
+      if(pointer!=null||mouseDrag){pointer=null;mouseDrag=null;rail.classList.remove('cl-v1113-carousel-dragging');userInput()}
+    }
+    window.addEventListener('pointerup',finish,{passive:true});window.addEventListener('pointercancel',finish,{passive:true});
+    rail.addEventListener('lostpointercapture',finish,{passive:true});
+    rail.addEventListener('click',e=>{if(e.detail!==0&&Date.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+    rail.addEventListener('dragstart',e=>{if(mouseDrag)e.preventDefault()});
     rail.addEventListener('wheel',userInput,{passive:true});
-    rail.addEventListener('focusin',schedule);
-    rail.addEventListener('focusout',()=>queueMicrotask(schedule));
+    rail.addEventListener('keydown',e=>{if(e.target!==rail||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();userInput();go(e.key==='ArrowRight'?1:-1,true);schedule()});
+    rail.addEventListener('focusin',schedule);rail.addEventListener('focusout',()=>queueMicrotask(schedule));
     rail.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;schedule()}});
-    rail.addEventListener('pointerleave',()=>{hover=false;schedule()});
-    let settle=0;rail.addEventListener('scroll',()=>{clearTimeout(settle);settle=setTimeout(current,130)},{passive:true});
-    if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()},{threshold:.25}).observe(rail);
-    document.addEventListener('visibilitychange',schedule);
-    document.addEventListener('cl-v10-route',()=>{hover=false;pointerId=null;schedule()});
+    rail.addEventListener('pointerleave',()=>{hover=false;if(!mouseDrag?.moved){pointer=null;mouseDrag=null}schedule()});
+    rail.addEventListener('scroll',()=>{
+      const manualScroll=Date.now()>programmaticUntil;
+      if(manualScroll)resumeAt=Date.now()+manualPause;
+      clearTimeout(settle);settle=setTimeout(()=>{current();if(showcase||manualScroll)schedule()},140);
+    },{passive:true});
+    if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()},{threshold:[0,.05,.25]}).observe(rail);
+    if('ResizeObserver' in window)new ResizeObserver(()=>{current();schedule()}).observe(rail);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){pointer=null;mouseDrag=null;hover=false;rail.classList.remove('cl-v1113-carousel-dragging')}schedule()});
+    window.addEventListener('blur',()=>{pointer=null;mouseDrag=null;hover=false;rail.classList.remove('cl-v1113-carousel-dragging');schedule()});
+    document.addEventListener('cl-v10-route',()=>{hover=false;pointer=null;mouseDrag=null;rail.classList.remove('cl-v1113-carousel-dragging');current();schedule()});
     document.addEventListener('cl-v11-intro-done',schedule);
-    reduce.addEventListener?.('change',()=>{refresh();schedule()});
-    refresh();
+    reduce.addEventListener?.('change',()=>{refresh();schedule()});refresh();schedule();
   }
   const langButton=document.querySelector('.cl-language');
   const updateLanguage=()=>{
@@ -1802,6 +1832,7 @@ const clSound=(()=>{
     reduced.addEventListener?.('change',()=>sync(inView));
   }
   for(const card of document.querySelectorAll('#clContactRail .cl-contact-portrait')){
+    if(card.closest('.cl-accordion-panel'))continue;
     const art=card.querySelector('.cl-contact-surface');
     let frame=0,rect=null,x=0,y=0;
     const clear=()=>{
@@ -1846,7 +1877,6 @@ const clSound=(()=>{
 (() => {
   const root=document.documentElement,intro=document.getElementById('clV11Intro');
   if(!intro||!root.classList.contains('cl-v11-intro-active'))return;
-  const status=intro.querySelector('#clV11IntroStatus'),percent=intro.querySelector('#clV11IntroPercent');
   const fill=intro.querySelector('.cl-v11-progress-fill'),bar=intro.querySelector('[role="progressbar"]');
   const scene=intro.querySelector('.cl-v11-logo-scene'),started=performance.now();
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
@@ -1868,9 +1898,8 @@ const clSound=(()=>{
   }
   function progress(){
     const pc=total?Math.round(count*100/total):100;
-    percent.textContent=pc+'%';bar.setAttribute('aria-valuenow',String(pc));
+    bar.setAttribute('aria-valuenow',String(pc));
     fill.style.transform='scaleX('+(pc/100)+')';
-    status.textContent=count+' / '+total+' hình ảnh'+(failed?' · '+failed+' lỗi':'');
 
   }
   function finish(immediate=false){
@@ -1888,7 +1917,6 @@ const clSound=(()=>{
   function complete(){
     progress();
     if(count===total){
-      status.textContent=failed?'Đã chuẩn bị trang · '+failed+' ảnh chưa tải':'Sẵn sàng';
       // Hold briefly only for the final piece movement; honor the bypass and 6.2s cap.
       wait=setTimeout(()=>finish(),reduced.matches?60:Math.max(260,2280-(performance.now()-started)));
     }
@@ -1926,58 +1954,6 @@ const clSound=(()=>{
 })();
 
 
-/* One polished, softly deforming optical capsule; never joins distant tabs. */
-function clV11LiquidDock(pill){
- const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
- svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
- const defs=document.createElementNS(ns,'defs');
- for(const [id,classes] of [['clDockGlass',['cl-liquid-top','cl-liquid-mid','cl-liquid-bottom']],['clDockRim',['cl-liquid-edge-top','cl-liquid-edge-top','cl-liquid-edge-bottom']]]){
-   const grad=document.createElementNS(ns,'linearGradient');grad.id=id;grad.setAttribute('x1','0');grad.setAttribute('y1','0');grad.setAttribute('x2','0');grad.setAttribute('y2','1');
-   classes.forEach((name,i)=>{const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',[0,.42,1][i]);stop.setAttribute('class',name);grad.append(stop)});defs.append(grad);
- }
- path.setAttribute('class','cl-v11-liquid-shape');svg.append(defs,path);pill.append(svg);pill.classList.add('cl-v11-liquid');
- let current=null,destination=null,raf=0;
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
- const f=v=>Math.round(v*100)/100;
- function draw(b){
-  current=b;
-  const {left:L,right:R,cy:y,h,waist=0}=b,r=h/2;
-  const a=L+r,z=R-r,mid=(a+z)/2,neck=r-waist,bend=Math.max(0,(z-a)*.26);
-  path.setAttribute('d',[
-   'M',f(a),f(y-r),
-   'C',f(a+bend),f(y-r),f(mid-bend*.6),f(y-neck),f(mid),f(y-neck),
-   'C',f(mid+bend*.6),f(y-neck),f(z-bend),f(y-r),f(z),f(y-r),
-   'A',f(r),f(r),0,0,1,f(z),f(y+r),
-   'C',f(z-bend),f(y+r),f(mid+bend*.6),f(y+neck),f(mid),f(y+neck),
-   'C',f(mid-bend*.6),f(y+neck),f(a+bend),f(y+r),f(a),f(y+r),
-   'A',f(r),f(r),0,0,1,f(a),f(y-r),'Z'
-  ].join(' '));
- }
- function stop(){if(raf)cancelAnimationFrame(raf);raf=0;destination=null}
- function move(g,instant){
-  const t={left:g.x+.9,right:g.x+g.w-.9,cy:g.y+g.h/2,h:g.h-1.8,base:g.w-1.8,waist:0};
-  if(destination&&Object.keys(t).every(k=>destination[k]===t[k]))return;
-  const prior=destination;stop();destination=t;
-  if(instant||!current){draw(t);return}
-  const from={...current},fromCenter=(from.left+from.right)/2,toCenter=(t.left+t.right)/2,dir=Math.sign(toCenter-fromCenter)||1;
-  // A quick soft stretch on one adjacent move only. Far jumps glide a single capsule.
-  const adjacent=Math.abs(toCenter-(prior?(prior.left+prior.right)/2:fromCenter))<=t.base*1.40;
-  const amplitude=adjacent?Math.min(t.base*.20,t.h*.36,Math.abs(toCenter-fromCenter)*.18):0;
-  const started=performance.now(),duration=adjacent?235:210;
-  function step(now){
-   const q=clamp((now-started)/duration,0,1),ease=1-Math.pow(1-q,3.15),pulse=Math.sin(Math.PI*q)*Math.max(0,1-q*.20);
-   const center=lerp(fromCenter,toCenter,ease),base=lerp(from.base,t.base,ease),h=lerp(from.h,t.h,ease),cy=lerp(from.cy,t.cy,ease);
-   const stretched=clamp((from.right-from.left-from.base)*Math.pow(1-q,4)+amplitude*pulse,0,base*.24);
-   // Rear has a little more volume than the leading cap, like a soft droplet.
-   const L=center-base/2-stretched*(dir>0?.68:.32),R=center+base/2+stretched*(dir>0?.32:.68);
-   const waist=adjacent?Math.min(h*.045,Math.max(0,(from.waist||0)*Math.pow(1-q,3)+amplitude*pulse*.115)):0;
-   draw({left:L,right:Math.max(L+h,R),cy,h,base,waist});
-   if(q<1)raf=requestAnimationFrame(step);else{raf=0;draw(t)}
-  }
-  raf=requestAnimationFrame(step);
- }
- return {move,stop};
-}
 /* V11.1: persistent group hover and release-to-select dock drag. */
 (() => {
  const root=document.documentElement;
@@ -1985,12 +1961,12 @@ function clV11LiquidDock(pill){
  const motion=matchMedia('(prefers-reduced-motion:no-preference)');
  const fine=matchMedia('(hover:hover) and (pointer:fine)');
  const eligible=el=>!el.matches(':disabled,[aria-disabled="true"]')&&!el.hidden;
- for(const [selector,items,drag] of [['.cl-v10-dock','button[data-view]',true],['.v10-filters','button',false]]){
+ for(const [selector,items,drag] of [['.v10-filters','button',false]]){
   const rail=document.querySelector(selector);if(!rail)continue;
   const pill=document.createElement('span');
   pill.className='cl-v11-hover-pill';pill.setAttribute('aria-hidden','true');
   rail.prepend(pill);rail.classList.add('cl-v11-float-ready');
-  const fluid=drag?clV11LiquidDock(pill):null;
+  const fluid=null;
   const targets=[...rail.querySelectorAll(items)];
   let point=null,geometry=[],frame=0,revealFrame=0,present=false,last=null,dirty=true,gesture=null,suppressClickUntil=0;
   function measure(){
@@ -2082,44 +2058,74 @@ function clV11LiquidDock(pill){
  }
 })();
 
-/* Layered winter depth: decorative-only, scoped to visible dark contact page. */
+/* Matrix-like letter rain from the approved visual reference. One canvas,
+ * sparse softly-fading trails, rare tinted glyphs; no video or DOM animation grid. */
 (() => {
- const root=document.documentElement,page=document.getElementById('page-contact'),strip=page?.querySelector('.cl-contact-strip');
- if(!page||!strip)return;
- const motion=matchMedia('(prefers-reduced-motion:no-preference)'),small=matchMedia('(max-width:520px)');
- let visible=false,ready=false,lastSmall=null;
- const layers=['back','front'].map(depth=>{const el=document.createElement('div');el.className='cl-v12-snow cl-v12-snow-'+depth;el.setAttribute('aria-hidden','true');strip.append(el);return el});
- function populate(){
-  lastSmall=small.matches;ready=true;
-  for(let depth=0;depth<2;depth++){
-   const layer=layers[depth],count=small.matches?(depth?10:20):(depth?15:29);
-   layer.replaceChildren();
-   for(let i=0;i<count;i++){
-    const n=document.createElement('i'),seed=(i*47+depth*31+17)%101/101;
-    n.style.setProperty('--x',((i*29+depth*47+8)%97)+'%');
-    n.style.setProperty('--size',(depth?5+seed*7:1.5+seed*2.6).toFixed(1)+'px');
-    n.style.setProperty('--alpha',(depth?.32+seed*.34:.32+seed*.46).toFixed(2));
-    const duration=depth?7+seed*4:12+seed*7;
-    n.style.setProperty('--duration',duration.toFixed(2)+'s');
-    n.style.setProperty('--delay',(-duration*((i*17+depth*11)%100)/100).toFixed(2)+'s');
-    n.style.setProperty('--drift',((i%2?1:-1)*(8+seed*(depth?28:12))).toFixed(0)+'px');layer.append(n);
+ const root=document.documentElement;
+ if(!root.classList.contains('cl-v10'))return;
+ const canvas=document.createElement('canvas');
+ canvas.className='cl-code-rain';canvas.setAttribute('aria-hidden','true');
+ document.body.prepend(canvas);
+ const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789アイウエオカキクケコサシスセソタチツテトナニヌネノ<>+*#';
+ const rand=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+ let width=0,height=0,dpr=1,columns=[],frame=0,last=0,lastDraw=0,dark=false;
+ function newStream(col,initial=false){
+   col.font=rand(14,17);col.spacing=col.font*1.23;
+   col.length=Math.floor(rand(12,24));col.speed=rand(38,79);
+   col.head=initial?rand(-height*.12,height+col.spacing*col.length):-rand(20,height*.4);
+   col.chars=Array.from({length:col.length},()=>pick(glyphs));
+   col.change=rand(130,380);col.nextChange=0;
+   col.tintIndices=[Math.floor(rand(0,col.length*.24)),Math.floor(rand(col.length*.29,col.length*.53))];
+   if(Math.random()<.6)col.tintIndices.push(Math.floor(rand(col.length*.58,col.length*.80)));
+   col.hue=rand(0,360);
+ }
+ function resize(){
+  const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
+  const ratio=Math.min(window.devicePixelRatio||1,1.6);
+  if(w===width&&h===height&&ratio===dpr)return;
+  width=w;height=h;dpr=ratio;canvas.width=Math.ceil(w*ratio);canvas.height=Math.ceil(h*ratio);
+  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.textAlign='center';ctx.textBaseline='middle';
+  const step=w<650?19:21;columns=[];
+  const count=Math.min(90,Math.ceil(w/step));
+  for(let i=0;i<count;i++){const col={x:Math.max(7,Math.min(w-7,(i+.5)*w/count+rand(-8,8)))};newStream(col,true);columns.push(col)}
+ }
+ function draw(t){
+   const dt=last?Math.min((t-last)/1000,.08):0;last=t;
+   if(t-lastDraw>=1000/30||!lastDraw){
+     const step=lastDraw?Math.min((t-lastDraw)/1000,.1):dt;lastDraw=t;
+     ctx.clearRect(0,0,width,height);
+     for(const col of columns){
+       col.head+=col.speed*step;
+       if(col.head-col.spacing*col.length>height+20)newStream(col);
+       if(t>col.nextChange){col.chars[Math.floor(rand(0,col.length))]=pick(glyphs);col.nextChange=t+col.change}
+       ctx.font='500 '+col.font.toFixed(1)+'px ui-monospace,Consolas,monospace';
+       for(let j=0;j<col.length;j++){
+         const y=col.head-j*col.spacing;if(y<-20||y>height+20)continue;
+         const fade=1-j/col.length;
+         const tint=col.tintIndices.includes(j);
+         ctx.globalAlpha=tint?(dark?.60:.48)*(.55+.45*fade):(dark?.24:.19)*Math.pow(fade,1.65);
+         ctx.fillStyle=tint?`hsl(${((t/7.5)+col.hue+j*50)%360},${dark?83:76}%,${dark?69:42}%)`:dark?'#ffffff':'#111111';
+         ctx.fillText(col.chars[j],col.x,y);
+       }
+     }
+     ctx.globalAlpha=1;
    }
-  }
+   frame=requestAnimationFrame(draw);
  }
+ function stop(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;lastDraw=0;ctx.clearRect(0,0,width,height)}
  function sync(){
-  const active=visible&&!document.hidden&&!page.hidden&&root.dataset.theme==='dark'&&root.dataset.clView==='contact'&&motion.matches;
-  if(active){
-    if(!ready||lastSmall!==small.matches)populate();
-    strip.style.setProperty('--fall',Math.ceil(strip.clientHeight+12)+'px');
-  }
-  page.classList.toggle('cl-v12-winter-live',active);
+  dark=root.dataset.theme==='dark';
+  if(document.hidden||motion.matches||root.classList.contains('cl-v11-intro-active')){stop();return}
+  resize();if(!frame){last=0;lastDraw=0;frame=requestAnimationFrame(draw)}
  }
- if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:0.01}).observe(strip);
- else visible=true;
- if('ResizeObserver'in window)new ResizeObserver(sync).observe(strip);
- new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme','data-cl-view']});
- document.addEventListener('cl-v10-route',sync);document.addEventListener('visibilitychange',sync);
- motion.addEventListener?.('change',sync);small.addEventListener?.('change',sync);sync();
+ window.addEventListener('resize',()=>{resize();sync()},{passive:true});
+ document.addEventListener('visibilitychange',sync);
+ document.addEventListener('cl-v11-intro-done',sync);
+ motion.addEventListener?.('change',sync);
+ new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme','class']});
+ sync();
 })();
 
 /* One-shot header arrival after opening screen, and translated tooltips. */
@@ -2147,3 +2153,172 @@ function clV11LiquidDock(pill){
  if(sound)new MutationObserver(titles).observe(sound,{attributes:true,attributeFilter:['aria-pressed']});
  titles();
 })();
+
+/* ShareFile 11.13: mobile navigation follows the visible viewport and stays out
+   of the file-reading/copying area. Desktop/tablet dock and drag behavior intact. */
+(() => {
+ const root=document.documentElement,dock=document.querySelector('.cl-v10-dock'),files=document.getElementById('page-file');
+ if(!dock||!files||!root.classList.contains('cl-v10'))return;
+ const mobile=matchMedia('(max-width:650px)'),vv=window.visualViewport;
+ let hidden=false,lastY=Math.max(0,scrollY),anchor=lastY,idle=0,frame=0,vvFrame=0,kb=false;
+ const keyboardFocus=()=>dock.contains(document.activeElement)&&document.activeElement?.matches(':focus-visible');
+ const editing=()=>document.activeElement?.matches('input,textarea,[contenteditable="true"]');
+ const hide=want=>{
+   want=!!want&&mobile.matches&&root.dataset.clView==='files'&&!dock.classList.contains('is-dragging')&&!keyboardFocus();
+   if(want===hidden)return;hidden=want;dock.classList.toggle('cl-v1113-dock-away',want);
+   dock.inert=want;if(want)dock.setAttribute('aria-hidden','true');else dock.removeAttribute('aria-hidden');
+ };
+ function viewport(){
+   vvFrame=0;if(!mobile.matches){root.style.removeProperty('--cl-vv-bottom');root.style.removeProperty('--cl-mobile-dock-height');kb=false;hide(false);return}
+   const layout=Math.max(window.innerHeight||0,document.documentElement.clientHeight||0);
+   const offset=vv&&Math.abs((vv.scale||1)-1)<.05?Math.max(0,layout-vv.height-vv.offsetTop):0;
+   kb=offset>110&&editing();
+   root.style.setProperty('--cl-vv-bottom',Math.min(160,Math.round(offset))+'px');
+   root.style.setProperty('--cl-mobile-dock-height',Math.max(60,Math.ceil(dock.offsetHeight||66))+'px');
+   if(kb)hide(true);
+ }
+ const scheduleViewport=()=>{if(!vvFrame)vvFrame=requestAnimationFrame(viewport)};
+ function coversAction(){
+   if(!mobile.matches||root.dataset.clView!=='files')return false;
+   const bottom=(vv?.offsetTop||0)+(vv?.height||innerHeight),height=dock.offsetHeight||66;
+   const gap=12+Math.max(0,parseFloat(getComputedStyle(root).getPropertyValue('--cl-vv-bottom'))||0);
+   const y=bottom-height-gap-6;
+   for(const a of files.querySelectorAll('a[href],button:not([disabled]),input')){
+     const r=a.getBoundingClientRect();
+     if(r.width>0&&r.height>0&&r.bottom>y&&r.top<bottom&&r.right>10&&r.left<innerWidth-10)return true;
+   }
+   return false;
+ }
+ function idleReveal(){
+   clearTimeout(idle);idle=setTimeout(()=>{if(!kb&&!coversAction())hide(false)},850);
+ }
+ function onScroll(){
+   frame=0;const y=Math.max(0,scrollY),d=y-anchor;
+   if(!mobile.matches||root.dataset.clView!=='files'){hide(false);lastY=anchor=y;return}
+   if(y<45&&!kb){hide(false);anchor=y}
+   else if(d>=16){hide(true);anchor=y}
+   else if(d<=-10&&!kb){hide(coversAction());anchor=y}
+   lastY=y;idleReveal();
+ }
+ window.addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(onScroll)},{passive:true});
+ window.addEventListener('resize',scheduleViewport,{passive:true});
+ vv?.addEventListener('resize',scheduleViewport,{passive:true});vv?.addEventListener('scroll',scheduleViewport,{passive:true});
+ document.addEventListener('focusin',scheduleViewport);document.addEventListener('focusout',()=>{scheduleViewport();idleReveal()});
+ document.addEventListener('cl-v10-route',()=>{clearTimeout(idle);lastY=anchor=Math.max(0,scrollY);hide(false);scheduleViewport()});
+ window.addEventListener('pageshow',()=>{lastY=anchor=Math.max(0,scrollY);hide(false);scheduleViewport()});
+ mobile.addEventListener?.('change',scheduleViewport);
+ if('ResizeObserver' in window)new ResizeObserver(scheduleViewport).observe(dock);
+ viewport();
+})();
+
+/* Keep the avatar badge active only while visible. */
+(() => {
+ const root=document.documentElement,word=document.querySelector('.cl-v11-word'),badge=document.querySelector('.cl-avatar-blue-rosette');
+ if(!word||!root.classList.contains('cl-v10'))return;
+ if(badge){const reduced=matchMedia('(prefers-reduced-motion:reduce)');let visible=false;
+  const sync=()=>badge.classList.toggle('cl-v1113-badge-live',visible&&!document.hidden&&!reduced.matches&&['home','files','feedback'].includes(root.dataset.clView));
+  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()},{threshold:.05}).observe(badge);else visible=true;
+  document.addEventListener('cl-v10-route',sync);document.addEventListener('visibilitychange',sync);reduced.addEventListener?.('change',sync);sync();
+ }
+})();
+
+/* Image accordion: the selection affordance and each existing external link are
+   distinct controls. A swipe does not trigger a link; only explicit Open activates it. */
+(() => {
+ const root=document.documentElement,strip=document.querySelector('#clContactRail .cl-contact-strip.cl-accordion');
+ if(!strip||!root.classList.contains('cl-v10'))return;
+ const panels=[...strip.querySelectorAll(':scope > .cl-accordion-panel')],fine=matchMedia('(hover:hover) and (pointer:fine)'),reduce=matchMedia('(prefers-reduced-motion:reduce)'),small=matchMedia('(max-width:650px)');
+ let active=0;
+ function select(i,bring=false){
+   if(i!==-1&&!panels[i])return;active=i;
+   panels.forEach((panel,k)=>{
+     const yes=k===i,link=panel.querySelector('.cl-contact-portrait'),button=panel.querySelector('.cl-accordion-select');
+     const previous=panel.classList.contains('is-open');
+     panel.classList.toggle('is-open',yes);button.setAttribute('aria-expanded',String(yes));link.tabIndex=yes?0:-1;
+     if(k===0){
+       const existing=panel.querySelector('.cl-zalo-frost-scene');
+       if(!yes){existing?.remove();}
+       else if((!previous||!existing)&&!reduce.matches){
+         existing?.remove();const fx=document.createElement('span');fx.className='cl-zalo-frost-scene';fx.setAttribute('aria-hidden','true');
+         const img=document.createElement('img');img.className='cl-frost-original';img.src=small.matches?'admin-effects/zalo-venom-quick-mobile-v11183.webp':'admin-effects/zalo-venom-quick-pc-v11183.webp';img.alt='';img.draggable=false;fx.append(img);
+         link.append(fx);
+       }
+     }
+     if(yes)link.removeAttribute('aria-hidden');else link.setAttribute('aria-hidden','true');
+   });
+   if(bring&&small.matches){setTimeout(()=>{const p=panels[active];if(!p)return;const r=p.getBoundingClientRect(),sr=strip.getBoundingClientRect();let left=strip.scrollLeft;if(r.right>sr.right-8)left+=r.right-sr.right+8;if(r.left<sr.left+8)left+=r.left-sr.left-8;strip.scrollTo({left:Math.max(0,left),behavior:reduce.matches?'auto':'smooth'})},reduce.matches?0:300)}
+ }
+ panels.forEach((panel,i)=>{
+  const button=panel.querySelector('.cl-accordion-select'),link=panel.querySelector('.cl-contact-portrait');
+  button.addEventListener('click',()=>select(i,true));
+  button.addEventListener('focus',()=>{if(!small.matches)select(i)});
+  button.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const n=e.key==='Home'?0:e.key==='End'?panels.length-1:(i+(e.key==='ArrowRight'?1:-1)+panels.length)%panels.length;select(n,true);panels[n].querySelector('.cl-accordion-select').focus()});
+  panel.addEventListener('pointerenter',e=>{if(fine.matches&&e.pointerType==='mouse'&&!small.matches)select(i)});
+  let tiltRAF=0;const resetTilt=()=>{cancelAnimationFrame(tiltRAF);panel.style.removeProperty('--cl-tilt-x');panel.style.removeProperty('--cl-tilt-y');panel.style.removeProperty('--cl-light-x');panel.style.removeProperty('--cl-light-y')};
+  panel.addEventListener('pointermove',e=>{if(!fine.matches||small.matches||reduce.matches||e.pointerType!=='mouse'||!panel.classList.contains('is-open'))return;const x=e.clientX,y=e.clientY;if(tiltRAF)cancelAnimationFrame(tiltRAF);tiltRAF=requestAnimationFrame(()=>{const r=panel.getBoundingClientRect(),px=Math.max(0,Math.min(1,(x-r.left)/r.width)),py=Math.max(0,Math.min(1,(y-r.top)/r.height));panel.style.setProperty('--cl-tilt-x',((.5-py)*7).toFixed(2)+'deg');panel.style.setProperty('--cl-tilt-y',((px-.5)*9).toFixed(2)+'deg');panel.style.setProperty('--cl-light-x',(px*100).toFixed(1)+'%');panel.style.setProperty('--cl-light-y',(py*100).toFixed(1)+'%')})});
+  panel.addEventListener('pointerleave',resetTilt);
+  link.addEventListener('click',e=>{if(i!==active){e.preventDefault();select(i,true)}});
+ });
+ const desktop=()=>fine.matches&&!small.matches;
+ strip.addEventListener('pointerleave',e=>{if(desktop()&&e.pointerType==='mouse'&&!strip.querySelector(':focus-visible'))select(-1)});
+ strip.addEventListener('focusout',e=>{if(desktop()&&!strip.contains(e.relatedTarget)&&!strip.matches(':hover'))select(-1)});
+ function resetMode(){select(desktop()?-1:Math.max(0,active))}
+ fine.addEventListener?.('change',resetMode);small.addEventListener?.('change',resetMode);
+ resetMode();
+})();
+
+/* One entrance on initial website open, independent of tab navigation. */
+(()=>{
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const key="cl-opening-effect-v11184";
+ const source=()=>matchMedia("(min-width:651px) and (min-aspect-ratio:1/1)").matches?"admin-effects/opening-raven-authentic-desktop-v11184.webp":"admin-effects/opening-raven-authentic-mobile-v11184.webp";
+ try{if(sessionStorage.getItem(key))return;}catch{}
+ // Warm only the selected transparent asset during the existing intro.
+ const preload=document.createElement("link");preload.rel="preload";preload.as="image";preload.href=source();document.head.append(preload);
+ let shown=false;
+ const show=()=>{
+  if(shown)return;shown=true;
+  try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1");}catch{}
+  const el=document.createElement("div");el.id="clOpeningSweep";el.setAttribute("aria-hidden","true");
+  const im=document.createElement("img");im.className="cl-opening-raven";im.alt="";im.draggable=false;
+  let timer=setTimeout(()=>el.remove(),6500);
+  im.addEventListener("load",()=>{clearTimeout(timer);timer=setTimeout(()=>el.remove(),3675)},{once:true});
+  im.addEventListener("error",()=>{clearTimeout(timer);el.remove()},{once:true});
+  im.src=source();el.append(im);document.body.append(el);
+ };
+ if(document.documentElement.classList.contains("cl-v11-intro-active"))document.addEventListener("cl-v11-intro-done",show,{once:true});else requestAnimationFrame(show);
+})();
+
+/* Tabbar follows the existing ShareFile route; only its active button is painted. */
+(() => {
+ const nav=document.querySelector('.cl-v10-dock.clnav');
+ if(!nav)return;
+ // Keep long pressing or dragging icons from opening a browser menu.
+ nav.addEventListener('contextmenu',event=>event.preventDefault());
+ nav.addEventListener('dragstart',event=>event.preventDefault());
+})();
+
+/* Per-file ornamental CSS frame: deterministic, bounded, and present on all 64 cards. */
+(() => {
+ const track=document.getElementById('cl-file-track');if(!track)return;
+ const hues=[205,265,173,37,219,298,152,14,193,251,328,49,182,233,112,355];
+ const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('cl-file-inview',e.isIntersecting)),{threshold:.01}):null;
+ [...track.querySelectorAll('.cl-slide')].forEach((slide,i)=>{
+   const card=slide.matches('.card,.recent-file-card')?slide:(slide.querySelector(':scope > .card, :scope > .recent-file-card')||slide.querySelector('.card,.recent-file-card'));if(!card||card.querySelector('.cl-card-frame'))return;
+   const hue=hues[i%hues.length]+Math.floor(i/16)*3;
+   card.classList.add('cl-file-decorated');
+   card.style.setProperty('--cl-file-hue',String(hue));card.style.setProperty('--cl-file-hue2',String((hue+35+(i%3)*10)%360));
+   card.style.setProperty('--cl-file-phase',((i*47)%360)+'deg');card.style.setProperty('--cl-file-speed',(7.5+(i%9)*.38)+'s');card.style.setProperty('--cl-file-delay',(-i*.71)+'s');card.style.setProperty('--cl-file-corner',(29+(i%5)*4)+'px');
+   const frame=document.createElement('span');frame.className='cl-card-frame';frame.setAttribute('aria-hidden','true');
+   const rim=document.createElement('i');rim.className='cl-card-frame-rim';frame.append(rim);
+   const a=document.createElement('i');a.className='cl-file-corner';a.dataset.motif=String(i%8);frame.append(a);
+   const b=document.createElement('i');b.className='cl-file-corner reverse';b.dataset.motif=String(Math.floor(i/8)%8);frame.append(b);
+   card.append(frame);observer?.observe(card);
+ });
+})();
+
+/* Prevent accidental text/image selection and ordinary right-click on the UI; not a security boundary. */
+(()=>{const editable=e=>e.target instanceof Element&&!!e.target.closest('input,textarea,select,[contenteditable="true"]');document.addEventListener('contextmenu',e=>{if(!editable(e))e.preventDefault()});document.addEventListener('dragstart',e=>{if(!editable(e)&&e.target instanceof Element&&e.target.closest('img'))e.preventDefault()});})();
+
+/* Native media controls, sharing the existing authorized local audio and Settings toggle. */
+(()=>{const music=document.getElementById('clSiteMusic'),player=document.getElementById('clNowPlaying'),toggle=document.getElementById('clMusicPlay'),seek=document.getElementById('clMusicSeek'),vol=document.getElementById('clMusicVolume'),meta=document.getElementById('clMusicMeta'),live=document.querySelector('.cl-sound');if(!music||!player||!live)return;const fmt=n=>{n=Math.max(0,Math.floor(n||0));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};const sync=()=>{const on=!music.paused&&!music.ended;player.dataset.playing=String(on);toggle.setAttribute('aria-label',document.documentElement.lang==='en'?(on?'Pause music':'Play music'):(on?'Tạm dừng nhạc':'Phát nhạc'));if(Number.isFinite(music.duration)&&music.duration>0){seek.value=String(Math.round(music.currentTime/music.duration*1000));meta.textContent=fmt(music.currentTime)+' / '+fmt(music.duration)}else meta.textContent='Background Track'};for(const ev of ['loadedmetadata','durationchange','timeupdate','play','playing','pause','ended','error'])music.addEventListener(ev,sync);toggle.addEventListener('click',()=>live.click());seek.addEventListener('input',()=>{if(Number.isFinite(music.duration)&&music.duration>0)music.currentTime=Number(seek.value)/1000*music.duration});document.getElementById('clMusicPrev').addEventListener('click',()=>{music.currentTime=Math.max(0,music.currentTime-10)});document.getElementById('clMusicNext').addEventListener('click',()=>{if(Number.isFinite(music.duration))music.currentTime=Math.min(music.duration,music.currentTime+10)});vol.addEventListener('input',()=>{music.volume=Number(vol.value)/100;music.muted=Number(vol.value)===0});new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});sync()})();

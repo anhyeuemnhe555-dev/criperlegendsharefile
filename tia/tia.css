@@ -1,0 +1,63 @@
+/* Tia: fixed, self-contained companion; no document-flow changes. */
+#cl-tia-pet {
+  position:fixed;
+  left:0;
+  top:0;
+  width:66px;
+  height:71.5px;
+  z-index:115;
+  display:block;
+  box-sizing:border-box;
+  padding:0;
+  margin:0;
+  border:0;
+  outline-offset:3px;
+  border-radius:20px;
+  background:transparent;
+  cursor:pointer;
+  box-shadow:none;
+  appearance:none;
+  -webkit-appearance:none;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  --tia-safe-top:env(safe-area-inset-top,0px);
+  --tia-safe-right:env(safe-area-inset-right,0px);
+  --tia-safe-bottom:env(safe-area-inset-bottom,0px);
+  --tia-safe-left:env(safe-area-inset-left,0px);
+}
+#cl-tia-pet[hidden] { display:none !important; }
+#cl-tia-pet:focus-visible { outline:2px solid #5f9de8; }
+#cl-tia-pet > .cl-tia-sprite {
+  display:block;
+  width:100%;
+  height:100%;
+  background: transparent url("./assets/tia-cursor-v2.webp") no-repeat;
+  background-size:800% 300%;
+  background-position:0% 100%;
+  pointer-events:none;
+  filter:drop-shadow(0 3px 5px rgba(10,31,58,.28));
+  user-select:none;
+}
+html[data-theme="light"] #cl-tia-pet > .cl-tia-sprite,
+[data-theme="light"] #cl-tia-pet > .cl-tia-sprite {
+  filter:drop-shadow(0 3px 5px rgba(30,79,122,.20));
+}
+@media(max-width: 600px) {
+  #cl-tia-pet { width:54px; height:58.5px; border-radius:16px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ #cl-tia-pet,#cl-tia-pet > .cl-tia-sprite { transition:none !important; animation:none !important; }
+}
+
+/* Short, quiet speech bubbles; no audio or constant animation. */
+#cl-tia-pet>.cl-tia-bubble {
+ position:absolute; bottom:calc(100% + 8px); left:0; z-index:1;
+ width:max-content; max-width:min(168px,44vw); padding:8px 11px;
+ border:1px solid #b7d4ed; border-radius:12px 12px 12px 3px;
+ background:#f7fbff; color:#244c71; font-size:12px; line-height:1.35;
+ font-weight:650; text-align:left; box-shadow:0 4px 12px #1738551c;
+ pointer-events:none; white-space:normal; overflow-wrap:break-word;
+}
+#cl-tia-pet>.cl-tia-bubble[hidden]{display:none!important}
+#cl-tia-pet.cl-tia-right>.cl-tia-bubble{left:auto;right:0;border-radius:12px 12px 3px 12px}
+html[data-theme="dark"] #cl-tia-pet>.cl-tia-bubble{background:#1b344b;color:#d7edff;border-color:#3a668a}

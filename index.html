@@ -9,6 +9,11 @@
     />
     <meta content="#fcfdff" name="theme-color" />
     <title>CriperLegend 🧩</title>
+    <link rel="preload" as="image" type="image/webp" media="(prefers-reduced-motion:no-preference)" href="admin-effects/contact-spider-venom-clean-v11186.webp" fetchpriority="low">
+    <!-- Load only the appropriate Venom asset before the first contact-card activation. -->
+    <link rel="preload" as="image" type="image/webp" media="(max-width:650px) and (prefers-reduced-motion:no-preference)" href="admin-effects/zalo-venom-quick-mobile-v11183.webp" fetchpriority="auto">
+    <link rel="preload" as="image" type="image/webp" media="(min-width:651px) and (prefers-reduced-motion:no-preference)" href="admin-effects/zalo-venom-quick-pc-v11183.webp" fetchpriority="auto">
+
     <script>
       (function () {
         // A native Reload always opens at the top. A first visit with a
@@ -1098,7 +1103,7 @@ html.perf-lite .wrap > .hero > .avatar-wrap > .avatar,html.perf-lite .cl-slide-f
   border-radius:clamp(14px,2.5vw,22px); box-shadow:none;
   opacity:1; transform:none; animation:none !important; transition:none;
 }
-#page-file #cl-file-track .newest-share-card > .card { border-left:3px solid var(--studio-blue); }
+/* File card borders are unified by the individual decorative frame. */
 #page-file #cl-file-track .recent-direct { flex-wrap:wrap; }
 #page-file #cl-file-track .card::before,#page-file #cl-file-track .card::after { display:none; }
 #page-file #cl-file-track .card .card-title { overflow-wrap:anywhere; }
@@ -2426,27 +2431,6 @@ html.cl-v10 .cl-v10-dock.is-dragging button{transform:none!important}
  html.cl-v10 .v10-filters.cl-v11-float-ready .v10-filter[aria-pressed="true"]{box-shadow:0 2px 7px #0866dc18,inset 0 1px 0 var(--v10-shine)}
 }
 @media(prefers-reduced-motion:reduce){html.cl-v10 .cl-v11-float-ready>.cl-v11-hover-pill{display:none!important;transition:none!important}}
-/* Optical liquid capsule: softly rounded, briefly stretches but never forms a long worm. */
-html.cl-v10 .cl-v10-dock{border-radius:999px}
-html.cl-v10 .cl-v10-dock button{border-radius:999px!important}
-html.cl-v10 .cl-v10-dock>.cl-v11-hover-pill.cl-v11-liquid{
- inset:0;width:100%;height:100%;background:none;border:0;box-shadow:none;border-radius:0;
- transform:none;overflow:visible;transition:opacity 175ms ease-out;will-change:opacity!important;
- --liquid-top:#fff;--liquid-mid:#fff;--liquid-bottom:#f4f8fe;--liquid-edge-top:#fff;--liquid-edge-bottom:#d4e2f1;
-}
-html.cl-v10 .cl-v10-dock>.cl-v11-hover-pill.cl-v11-liquid svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
-html.cl-v10 .cl-liquid-top{stop-color:var(--liquid-top)}
-html.cl-v10 .cl-liquid-mid{stop-color:var(--liquid-mid)}
-html.cl-v10 .cl-liquid-bottom{stop-color:var(--liquid-bottom)}
-html.cl-v10 .cl-liquid-edge-top{stop-color:var(--liquid-edge-top)}
-html.cl-v10 .cl-liquid-edge-bottom{stop-color:var(--liquid-edge-bottom)}
-html.cl-v10 .cl-v11-liquid-shape{fill:url(#clDockGlass);stroke:url(#clDockRim);stroke-width:.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-html.cl-v10[data-theme="dark"] .cl-v10-dock>.cl-v11-hover-pill.cl-v11-liquid{background:none;border:0;box-shadow:none;--liquid-top:#51708c;--liquid-mid:#3a536c;--liquid-bottom:#293e54;--liquid-edge-top:#8ca8c1b0;--liquid-edge-bottom:#6c83975c}
-html.cl-v10[data-theme="dark"] .cl-v10-dock button[aria-current="page"]{background:linear-gradient(165deg,#3b5d7c,#284965 67%,#233f59);color:#c0e2ff;box-shadow:inset 0 1px 0 #8eb8dc4a,inset 0 -1px 0 #172f4d80,0 2px 7px #0003}
-@media(hover:hover) and (pointer:fine){
- html.cl-v10 .cl-v10-dock.is-hovering .cl-v11-hover-pill.cl-v11-liquid svg{filter:drop-shadow(0 3px 5px #244e721e)}
- html.cl-v10[data-theme="dark"] .cl-v10-dock.is-hovering .cl-v11-hover-pill.cl-v11-liquid svg{filter:drop-shadow(0 3px 5px #0005)}
-}
 /* Visually closed legacy dialogs must also be inactive for keyboard and screen readers. */
 html.cl-v10 :is(#missionOverlay,#accessChoiceOverlay,#zaloGateOverlay):not(.open){visibility:hidden;pointer-events:none}
 </style>
@@ -2831,6 +2815,867 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette{
 html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block;width:100%;height:100%;object-fit:contain;position:static;transform:none!important;border:0;border-radius:0;filter:none}
 @media(max-width:520px){html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette{right:-4px;bottom:-4px;filter:drop-shadow(0 1px 2px #0d375246)}}
 </style>
+<style id="cl-v19-sharefile-polish">
+/* Published palette: uiGradients project, gradients.json.
+   Light: Can You Feel The Love Tonight (#4568DC, #B06AB3)
+   Dark: Radar (#A770EF, #CF8BF3, #FDB99B)
+   Source: https://github.com/ghosh/uiGradients/blob/main/gradients.json */
+html.cl-v10[data-theme="light"] .cl-v11-word{--cl-v1113-word-gradient:linear-gradient(100deg,#4568DC,#B06AB3)}
+html.cl-v10[data-theme="dark"] .cl-v11-word{--cl-v1113-word-gradient:linear-gradient(100deg,#A770EF,#CF8BF3,#FDB99B)}
+html.cl-v10 .cl-v11-word{position:relative}
+/* Apply the published gradient as sampled solid glyph colors. Unlike a
+   background clip, the glyph ink retains its full overshoot during rotation. */
+html.cl-v10 #clHome>.hero>.cl-v11-title{line-height:1.24;overflow:visible}
+html.cl-v10 .cl-v11-word>span{overflow:visible;flex:none}
+html.cl-v10 .cl-v11-word>span>b{
+  color:var(--cl-letter-color,var(--v10-ink));background:none!important;
+  -webkit-text-fill-color:currentColor!important;overflow:visible;
+}
+html.cl-v10[data-theme="light"] .cl-v11-word>span:nth-child(1){--cl-letter-color:#4568dc}
+html.cl-v10[data-theme="light"] .cl-v11-word>span:nth-child(2){--cl-letter-color:#4f68d8}
+html.cl-v10[data-theme="light"] .cl-v11-word>span:nth-child(3){--cl-letter-color:#5868d5}
+html.cl-v10[data-theme="light"] .cl-v11-word>span:nth-child(4){--cl-letter-color:#6269d1}
+html.cl-v10[data-theme="light"] .cl-v11-word>span:nth-child(5){--cl-letter-color:#6c69cd}
+html.cl-v10[data-theme="light"] .cl-v11-word>span:nth-child(6){--cl-letter-color:#7669c9}
+html.cl-v10[data-theme="light"] .cl-v11-word>span:nth-child(7){--cl-letter-color:#7f69c6}
+html.cl-v10[data-theme="light"] .cl-v11-word>span:nth-child(8){--cl-letter-color:#8969c2}
+html.cl-v10[data-theme="light"] .cl-v11-word>span:nth-child(9){--cl-letter-color:#9369be}
+html.cl-v10[data-theme="light"] .cl-v11-word>span:nth-child(10){--cl-letter-color:#9d6aba}
+html.cl-v10[data-theme="light"] .cl-v11-word>span:nth-child(11){--cl-letter-color:#a66ab7}
+html.cl-v10[data-theme="light"] .cl-v11-word>span:nth-child(12){--cl-letter-color:#b06ab3}
+html.cl-v10[data-theme="dark"] .cl-v11-word>span:nth-child(1){--cl-letter-color:#a770ef}
+html.cl-v10[data-theme="dark"] .cl-v11-word>span:nth-child(2){--cl-letter-color:#ae75f0}
+html.cl-v10[data-theme="dark"] .cl-v11-word>span:nth-child(3){--cl-letter-color:#b67af0}
+html.cl-v10[data-theme="dark"] .cl-v11-word>span:nth-child(4){--cl-letter-color:#bd7ff1}
+html.cl-v10[data-theme="dark"] .cl-v11-word>span:nth-child(5){--cl-letter-color:#c484f2}
+html.cl-v10[data-theme="dark"] .cl-v11-word>span:nth-child(6){--cl-letter-color:#cb89f3}
+html.cl-v10[data-theme="dark"] .cl-v11-word>span:nth-child(7){--cl-letter-color:#d38feb}
+html.cl-v10[data-theme="dark"] .cl-v11-word>span:nth-child(8){--cl-letter-color:#dc98db}
+html.cl-v10[data-theme="dark"] .cl-v11-word>span:nth-child(9){--cl-letter-color:#e4a0cb}
+html.cl-v10[data-theme="dark"] .cl-v11-word>span:nth-child(10){--cl-letter-color:#eca8bb}
+html.cl-v10[data-theme="dark"] .cl-v11-word>span:nth-child(11){--cl-letter-color:#f5b1ab}
+html.cl-v10[data-theme="dark"] .cl-v11-word>span:nth-child(12){--cl-letter-color:#fdb99b}
+/* Native touch scroll in both axes. Desktop pointer dragging only locks the
+   horizontal rail after a deliberate horizontal gesture. */
+html.cl-v10 :is(#cl-showcase-track,#cl-feedback-track){touch-action:pan-x pan-y;overscroll-behavior-inline:contain;overscroll-behavior-block:auto}
+@media(hover:hover) and (pointer:fine){
+ html.cl-v10 :is(#cl-showcase-track,#cl-feedback-track){cursor:grab}
+ html.cl-v10 :is(#cl-showcase-track,#cl-feedback-track).cl-v1113-carousel-dragging{cursor:grabbing;scroll-snap-type:none!important;user-select:none;-webkit-user-select:none}
+}
+html.cl-v10 #feedback .v10-carousel-controls{justify-content:flex-end;min-height:20px;margin:2px 0 5px}
+html.cl-v10 #feedback .v10-carousel-controls>[data-position]{font-variant-numeric:tabular-nums;font-weight:700;color:var(--v10-sub)}
+/* Phone-only dock reserve and offscreen state. The persistent top Menu remains
+   a second route to every page while the dock is hidden. */
+@media(max-width:650px){
+ html.cl-v10 body{padding-bottom:calc(var(--cl-mobile-dock-height,var(--cl-dock-h)) + max(10px,env(safe-area-inset-bottom)) + var(--cl-vv-bottom,0px) + 24px)}
+ html.cl-v10 .cl-v10-dock{bottom:calc(max(9px,env(safe-area-inset-bottom)) + var(--cl-vv-bottom,0px));transition:transform .25s cubic-bezier(.2,.75,.25,1),opacity .18s ease,visibility 0s ease!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#f4f8fdf5}
+ html.cl-v10[data-theme="dark"] .cl-v10-dock{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#182a3bf5}
+ html.cl-v10 .cl-v10-dock.cl-v1113-dock-away{transform:translate3d(-50%,calc(100% + 28px + var(--cl-vv-bottom,0px)),0)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ html.cl-v10 .cl-v10-dock.cl-v1113-dock-away *{pointer-events:none!important}
+ @media(prefers-reduced-motion:reduce){html.cl-v10 .cl-v10-dock{transition:none!important}}
+}
+/* Original supplied GIF and reduced-motion PNG remain unchanged. The outer
+   rosette moves independently of the actual artwork; sheen uses its PNG mask. */
+html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette{width:clamp(28px,32%,58px);right:-8px;bottom:-8px;transform-origin:55% 65%;overflow:visible;filter:drop-shadow(0 2px 3px #0d37525c)}
+html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette::after{
+ content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+ background:linear-gradient(110deg,transparent 18%,#ffffffb0 43%,#ffffff26 61%,transparent 79%);
+ background-size:220% 100%;background-position:-120% 0;
+ -webkit-mask:url("criperlegend-blue-rosette.png") center/contain no-repeat;mask:url("criperlegend-blue-rosette.png") center/contain no-repeat;
+}
+@keyframes cl-v1113-rosette-lift{0%,100%{transform:translateY(0) rotate(-3deg) scale(1)}14%{transform:translateY(-5px) rotate(10deg) scale(1.17)}30%{transform:translateY(1px) rotate(-7deg) scale(.96)}42%{transform:translateY(-1px) rotate(2deg) scale(1.04)}58%,81%{transform:translateY(0) rotate(0) scale(1)}70%{transform:translateY(-3px) rotate(4deg) scale(1.1)}}
+@keyframes cl-v1113-rosette-sheen{0%,16%,100%{opacity:0;background-position:-120% 0}25%{opacity:.8}42%{opacity:0;background-position:120% 0}}
+@media(prefers-reduced-motion:no-preference){
+ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette.cl-v1113-badge-live{animation:cl-v1113-rosette-lift 3.6s cubic-bezier(.22,.76,.25,1) infinite!important}
+ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette.cl-v1113-badge-live::after{animation:cl-v1113-rosette-sheen 3.6s ease-in-out infinite!important}
+}
+@media(max-width:520px){html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette{right:-5px;bottom:-5px;width:clamp(28px,32%,58px)}}
+@media(prefers-reduced-motion:reduce){
+ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette{animation:none!important;transform:none!important}
+ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette::after{display:none!important}
+}
+/* Contact Image Accordion: 5 real existing contact assets; no cloned space art.
+   The narrow slices are selection buttons, separate from the external link. */
+html.cl-v10 #page-contact .cl-accordion-hint{margin:0 4px 12px;font-size:.82rem;color:var(--v10-sub);line-height:1.45}
+html.cl-v10 #page-contact #clContactRail .cl-contact-strip.cl-accordion{
+ display:flex!important;grid-template-columns:none!important;grid-auto-columns:auto!important;flex-wrap:nowrap;gap:7px!important;align-items:stretch!important;
+ height:clamp(280px,36vw,404px);width:100%;max-width:100%;padding:9px!important;overflow-x:auto!important;overflow-y:hidden!important;
+ scrollbar-width:none;scroll-snap-type:none;overscroll-behavior-inline:contain;overscroll-behavior-block:auto;touch-action:pan-x pan-y;
+}
+html.cl-v10 #page-contact #clContactRail .cl-contact-strip.cl-accordion::-webkit-scrollbar{display:none}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel{
+ position:relative;display:block;flex:1 1 0;min-width:58px;height:100%;overflow:hidden;border-radius:17px;border:1px solid var(--v10-line);
+ background:var(--v10-surface);isolation:isolate;transition:flex-grow .32s cubic-bezier(.22,.75,.22,1),border-color .2s;z-index:1;
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open{flex-grow:4.2;border-color:var(--v10-blue);box-shadow:0 5px 13px #0c294728}
+html.cl-v10[data-theme="dark"] #page-contact #clContactRail .cl-accordion-panel{background:#17283a;border-color:#3c536a}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel>.cl-contact-portrait{
+ position:absolute;inset:0;display:grid!important;grid-template-rows:minmax(0,1fr) auto auto auto;align-content:stretch;align-items:center;justify-items:stretch;gap:5px;
+ width:100%!important;max-width:none!important;min-width:0!important;height:100%;padding:8px!important;border:0!important;border-radius:0!important;
+ overflow:hidden;opacity:1!important;background:var(--v10-surface);transform:none!important;box-shadow:none!important;text-decoration:none;
+}
+html.cl-v10[data-theme="dark"] #page-contact #clContactRail .cl-accordion-panel>.cl-contact-portrait{background:#192c40}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-contact-portrait>.cl-contact-surface{
+ height:100%!important;min-height:0;width:100%;aspect-ratio:auto!important;transform:none!important;border-radius:11px!important;overflow:hidden;transition:none!important;align-self:stretch;
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-contact-surface:not(.cl-contact-fb):not(.cl-tiktok-surface)>img{width:100%;height:100%;object-fit:contain}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open:first-child .cl-contact-surface{background:#208fb5}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open:first-child .cl-contact-surface>img{position:absolute;inset:0;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-contact-fb{align-content:center}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-tiktok-surface{min-height:0;gap:4px!important;padding:8px!important;grid-template-rows:auto minmax(0,1fr) auto auto!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-tiktok-surface .cl-tiktok-avatar{max-width:min(100%,92px);max-height:100%;object-fit:contain}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-tiktok-profile-name{max-width:98%;max-height:44px;object-fit:contain}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-contact-portrait>strong{font-size:.93rem;font-weight:800;display:block;line-height:1.3;overflow-wrap:anywhere}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-contact-portrait>small{font-size:.75rem;line-height:1.35;color:var(--v10-sub);display:block;overflow-wrap:anywhere}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-open{
+ display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:10px;background:var(--v10-pill);color:var(--v10-blue);
+ font-size:.78rem;font-weight:750;gap:5px;margin-top:2px;text-align:center
+}
+html.cl-v10[lang="vi"] .cl-accordion-open [lang="en"],html.cl-v10[lang="en"] .cl-accordion-open [lang="vi"]{display:none}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open)>.cl-contact-portrait{grid-template-rows:minmax(0,1fr);padding:0!important;pointer-events:none}
+/* Collapsed artwork uses the panel's actual width, not an oversized offset crop. */
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) .cl-contact-surface{
+ min-width:0;max-width:100%;width:100%;margin:0;translate:none;border-radius:0!important;
+ display:grid!important;grid-template:1fr / minmax(0,1fr)!important;place-items:center!important;
+ padding:6px!important;gap:0!important;filter:brightness(.87) saturate(.96)!important;
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) .cl-contact-fb>b,
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) .cl-tiktok-surface>:not(.cl-tiktok-avatar){display:none!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) :is(.cl-tiktok-avatar,.cl-contact-fb img){
+ width:min(90%,92px)!important;max-width:100%!important;height:auto!important;
+ margin:0!important;align-self:center!important;justify-self:center!important;object-fit:contain!important;
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open):first-child .cl-contact-surface>img{
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;margin:0!important;
+}
+html.cl-v10[data-theme="dark"] #page-contact #clContactRail .cl-accordion-panel:not(.is-open) .cl-contact-surface{filter:brightness(.6) saturate(.85)!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) .cl-contact-portrait>:is(strong,small,.cl-accordion-open){display:none!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-select{
+ position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;
+ padding:12px 4px;border:0;border-radius:0;background:linear-gradient(180deg,#0c203000 0%,#0c203022 38%,#0a1728d6 100%);
+ color:#fff;cursor:pointer;touch-action:pan-x pan-y;text-align:center;
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-select .cl-accordion-name{writing-mode:vertical-rl;rotate:180deg;font-size:.81rem;font-weight:760;letter-spacing:.025em;line-height:1.1;text-shadow:0 1px 4px #000;white-space:nowrap}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-select .cl-accordion-number{font-size:.67rem;letter-spacing:.08em;color:#e3efff;background:#10243c9c;min-width:28px;padding:4px 3px;border-radius:7px;font-variant-numeric:tabular-nums}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open>.cl-accordion-select{opacity:0;pointer-events:none}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open>.cl-accordion-select:focus-visible{opacity:1;inset:5px auto auto 5px;width:44px;height:44px;min-height:44px;padding:4px;border-radius:9px;outline:2px solid var(--v10-blue);background:#10243cd9}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open>.cl-accordion-select:focus-visible .cl-accordion-name{display:none}
+@media(max-width:650px){
+ html.cl-v10 #page-contact #clContactRail .cl-contact-strip.cl-accordion{height:322px;padding:6px!important;gap:6px!important;scroll-padding-inline:6px}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel{flex:0 0 58px;min-width:58px;border-radius:13px;transition:flex-basis .3s cubic-bezier(.22,.75,.22,1),border-color .2s}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open{flex:0 0 min(68vw,260px)}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel>.cl-contact-portrait{padding:6px!important;gap:4px}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open)>.cl-contact-portrait{padding:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel,html.cl-v10 #page-contact #clContactRail .cl-accordion-select{transition:none!important}
+}
+
+/* Admin accordion: atmospheric, channel-specific backdrops, no extra assets. */
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-contact-surface{
+  position:relative;isolation:isolate;overflow:hidden;
+  background-size:cover!important;
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:first-child .cl-contact-surface{
+  background:radial-gradient(ellipse at 17% 8%,rgba(131,228,249,.58),transparent 45%),radial-gradient(ellipse at 90% 84%,rgba(31,117,185,.8),transparent 52%),linear-gradient(145deg,#16567b,#208fb5 55%,#0a3757)!important;
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:first-child .cl-contact-surface::before{
+  content:"";position:absolute;inset:-12%;z-index:0;
+  background:linear-gradient(120deg,rgba(6,39,73,.2),rgba(47,166,218,.05)),url("./criper-zalo-profile-v2.webp") center/cover no-repeat;
+  filter:blur(26px) saturate(1.25);opacity:.40;transform:scale(1.06);pointer-events:none;
+}
+@media(pointer:coarse){html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:first-child .cl-contact-surface::before{display:none}}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:first-child .cl-contact-surface>img{
+  z-index:1;filter:drop-shadow(0 8px 15px rgba(3,35,69,.34));
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:nth-child(2) .cl-contact-surface{
+  background:radial-gradient(ellipse at 25% 17%,#458fff80,transparent 56%),radial-gradient(ellipse at 94% 70%,#395eae66,transparent 48%),linear-gradient(145deg,#153e93,#132760 62%,#071731)!important;
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:nth-child(3) .cl-contact-surface{
+  background:radial-gradient(ellipse at 76% 10%,#40d5eb47,transparent 56%),radial-gradient(ellipse at 16% 80%,#0d88a855,transparent 52%),linear-gradient(155deg,#152a4b,#123b55 53%,#081522)!important;
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:nth-child(4) .cl-contact-surface{
+  background:radial-gradient(ellipse at 16% 17%,#5be0cb4d,transparent 51%),radial-gradient(ellipse at 87% 75%,#42b9ca48,transparent 57%),linear-gradient(145deg,#183b49,#0c5360 55%,#081e33)!important;
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:nth-child(5) .cl-contact-surface{
+  background:radial-gradient(ellipse at 78% 14%,#ad87f65c,transparent 49%),radial-gradient(ellipse at 12% 82%,#4a88e85c,transparent 50%),linear-gradient(145deg,#26365e,#1c3152 51%,#0c182c)!important;
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(:first-child) .cl-contact-surface::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(130deg,transparent 18%,#ffffff17 18.5%,transparent 19%,transparent 44%,#ffffff11 44.5%,transparent 45%),
+  repeating-linear-gradient(90deg,transparent 0 43px,#e9f8ff0c 43px 44px);
+  opacity:.72;mask-image:linear-gradient(180deg,#000,transparent 96%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 96%);
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(:first-child) .cl-contact-surface>*{z-index:1}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-contact-surface :is(.cl-tiktok-avatar,.cl-contact-fb img){
+  filter:drop-shadow(0 7px 14px #00172e75)
+}
+</style>
+
+<style id="cl-community-styles">
+html.cl-v10 #page-zalo .cl-community-card{
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(155px,23%,220px);gap:24px;
+ padding:clamp(20px,3.3vw,36px);align-items:start;background:var(--v10-surface);
+ border:1px solid var(--v10-line);border-radius:23px;text-decoration:none;color:var(--v10-ink);
+ min-width:0;box-shadow:0 10px 32px #1237580a;transition:border-color .2s,box-shadow .2s;
+}
+html.cl-v10 #page-zalo .cl-community-card:focus-visible{outline:3px solid var(--v10-blue);outline-offset:4px}
+html.cl-v10 #page-zalo .cl-community-header{display:flex;align-items:flex-start;gap:18px;text-align:left}
+html.cl-v10 #page-zalo .cl-community-header>img{flex:0 0 auto;width:clamp(60px,9vw,82px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}
+html.cl-v10 #page-zalo .cl-community-identity{min-width:0;display:grid;justify-items:start;gap:7px}
+html.cl-v10 #page-zalo .cl-community-identity>strong{font-size:clamp(1.12rem,2.5vw,1.5rem);line-height:1.2;letter-spacing:-.035em;overflow-wrap:anywhere}
+html.cl-v10 #page-zalo .cl-community-type{font-size:.86rem;color:var(--v10-sub)}
+html.cl-v10 #page-zalo .cl-community-join{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;padding:9px 17px;margin-top:5px;border-radius:10px;background:#0869eb;color:#fff;font-size:.86rem;font-weight:750;text-align:center;transition:background .2s,transform .2s}
+html.cl-v10 #page-zalo .cl-community-join>svg{flex:none}
+html.cl-v10 #page-zalo .cl-community-rules{margin-top:22px;padding:17px 0 0;border-top:1px solid var(--v10-line);text-align:left}
+html.cl-v10 #page-zalo .cl-community-rules h3{font-size:1rem;letter-spacing:-.015em;margin:0 0 11px;color:var(--v10-ink)}
+html.cl-v10 #page-zalo .cl-community-rules ul{list-style:none;display:grid;gap:9px;margin:0;padding:0}
+html.cl-v10 #page-zalo .cl-community-rules li{display:flex;align-items:baseline;gap:7px;font-size:.86rem;line-height:1.5;color:var(--v10-sub)}
+html.cl-v10 #page-zalo .cl-community-qr{margin:2px 0 0;display:grid;justify-items:center;gap:9px}
+html.cl-v10 #page-zalo .cl-community-qr>img{display:block;width:100%;max-width:188px;height:auto;border-radius:10px;border:1px solid #d9e3ee;background:#fff;box-sizing:border-box}
+html.cl-v10 #page-zalo .cl-community-qr figcaption{color:var(--v10-sub);font-size:.73rem;line-height:1.4;text-align:center}
+html.cl-v10[lang="vi"] #page-zalo .cl-community-card [lang="en"],html.cl-v10[lang="en"] #page-zalo .cl-community-card [lang="vi"]{display:none}
+@media(hover:hover) and (pointer:fine){html.cl-v10 #page-zalo .cl-community-card:hover{border-color:var(--v10-blue);box-shadow:0 13px 30px #1266c21a}html.cl-v10 #page-zalo .cl-community-card:hover .cl-community-join{background:#0058d4;transform:translateY(-1px)}}
+@media(max-width:560px){
+ html.cl-v10 #page-zalo .cl-community-card{grid-template-columns:minmax(0,1fr);gap:17px;padding:19px;border-radius:19px}
+ html.cl-v10 #page-zalo .cl-community-header{gap:12px}
+ html.cl-v10 #page-zalo .cl-community-qr{justify-self:center;width:145px}
+ html.cl-v10 #page-zalo .cl-community-join{padding:9px 11px;font-size:.78rem}
+}
+@media(prefers-reduced-motion:reduce){html.cl-v10 #page-zalo .cl-community-card,html.cl-v10 #page-zalo .cl-community-join{transition:none!important;transform:none!important}}
+</style>
+<style id="cl-dark-snow-and-art">
+html.cl-v10 #clHome .cl-chapter::before{content:none!important;display:none!important}
+html.cl-v10[data-theme="dark"] #clIconShowcase .cl-slide-face strong{color:#f4f8ff!important}
+html.cl-v10[data-theme="dark"] #clIconShowcase .cl-slide-face span{color:#e3edf9!important}
+html.cl-v10[data-theme="dark"] #clIconShowcase .cl-corner-picture{background:transparent!important}
+html.cl-v10[data-theme="dark"] #clIconShowcase .cl-corner-picture img{
+ -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain;
+ -webkit-mask-position:center;mask-position:center
+}
+html.cl-v10[data-theme="dark"] #clIconShowcase img[src="corner-art/corner-06.jpg"]{-webkit-mask-image:url("corner-art/corner-06-outline.svg");mask-image:url("corner-art/corner-06-outline.svg")}
+html.cl-v10[data-theme="dark"] #clIconShowcase img[src="corner-art/corner-07.jpg"]{-webkit-mask-image:url("corner-art/corner-07-outline.svg");mask-image:url("corner-art/corner-07-outline.svg")}
+html.cl-v10[data-theme="dark"] #clIconShowcase img[src="corner-art/corner-10.jpg"]{-webkit-mask-image:url("corner-art/corner-10-outline.svg");mask-image:url("corner-art/corner-10-outline.svg")}
+
+/* Sparse code rain, rendered behind all site content. */
+html.cl-v10 body{isolation:isolate}
+html.cl-v10 body>.cl-code-rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none;overflow:hidden;contain:strict}
+html.cl-v10.cl-v11-intro-active body>.cl-code-rain{visibility:hidden}
+@media(prefers-reduced-motion:reduce){html.cl-v10 body>.cl-code-rain{display:none!important}}
+</style>
+<style id="cl-v1115-animated-admin">
+/* Real silent cutouts from the supplied clips; overlays leave original avatars and links intact. */
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-deco-avatar{
+ display:grid!important;place-items:center;position:relative;isolation:isolate;
+ width:min(94%,132px);aspect-ratio:1;max-width:100%;max-height:100%;align-self:center;justify-self:center;
+ margin:0;flex:none;z-index:2
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-deco-avatar{width:min(92%,190px);transition:width .25s ease}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-deco-avatar>img:not(.cl-avatar-decoration){
+ width:76%!important;height:76%!important;max-width:none!important;max-height:none!important;aspect-ratio:1;
+ object-fit:cover!important;object-position:center!important;border-radius:50%!important;margin:0!important;
+ grid-area:1/1;box-shadow:0 6px 18px #0614246b;z-index:1
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-deco-avatar>.cl-avatar-decoration{
+ display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ max-width:none!important;max-height:none!important;object-fit:contain!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;margin:0!important;filter:none!important;
+ pointer-events:none;z-index:3!important;transform:none!important;background:transparent!important
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open):not(:first-child) .cl-contact-surface{filter:none!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) .cl-tiktok-surface>.cl-deco-avatar{display:grid!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-tiktok-surface.has-profile{grid-template-rows:auto minmax(0,1fr) auto auto!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-tiktok-surface .cl-deco-avatar{width:min(90%,clamp(115px,15vw,170px));max-height:100%;height:auto}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-contact-fb{grid-template-rows:auto minmax(0,1fr) auto!important;justify-items:center;align-content:stretch}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-contact-fb .cl-deco-avatar{width:min(90%,174px)}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-zalo-thorn-effect{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:none;
+ pointer-events:none;user-select:none;z-index:4;border-radius:inherit
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open>.cl-zalo-thorn-effect{
+ display:block!important;animation:cl-thorn-enter 3.75s .12s ease-out both!important
+}
+@keyframes cl-thorn-enter{0%{opacity:0}9%,72%{opacity:1}100%{opacity:0}}
+/* The community banner adapts the supplied cyan eye artwork, with a clear QR column. */
+html.cl-v10 #page-zalo .cl-community-card{
+ grid-template-columns:minmax(0,1fr) clamp(128px,20%,188px) clamp(125px,23%,235px);
+ gap:clamp(12px,2vw,21px);align-items:center;position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 95% 18%,#206478 0%,transparent 57%),linear-gradient(125deg,#101f2b,#163d49 65%,#0e2937);
+ border-color:#4b8da1;color:#f4fbff;box-shadow:0 12px 28px #0f526829
+}
+html.cl-v10 #page-zalo .cl-community-card .cl-community-identity>strong,
+html.cl-v10 #page-zalo .cl-community-card .cl-community-rules h3{color:#f5fbff!important}
+html.cl-v10 #page-zalo .cl-community-card :is(.cl-community-type,.cl-community-rules li,.cl-community-qr figcaption){color:#cce5ec!important}
+html.cl-v10 #page-zalo .cl-community-card .cl-community-rules{border-top-color:#a8dae43a}
+html.cl-v10 #page-zalo .cl-community-card .cl-community-header>img{border:2px solid #8fdef2;box-shadow:0 0 0 4px #4fb5d62c,0 0 17px #88dffc4f}
+html.cl-v10 #page-zalo .cl-community-card .cl-community-qr{position:relative;z-index:2;justify-self:center;width:100%}
+html.cl-v10 #page-zalo .cl-community-card .cl-community-qr>img{background:#fff;max-width:168px}
+html.cl-v10 #page-zalo .cl-community-eye{
+ position:relative;display:grid;align-items:center;justify-items:center;width:100%;height:100%;min-width:0;align-self:stretch;
+ pointer-events:none;isolation:isolate
+}
+html.cl-v10 #page-zalo .cl-community-eye::before{
+ content:"";position:absolute;inset:5% -35% 5% -25%;z-index:-1;background:radial-gradient(ellipse,#39c6ef55,transparent 65%);
+}
+html.cl-v10 #page-zalo .cl-community-eye>img{
+ position:absolute;right:-3%;top:-2%;width:106%;height:104%;object-fit:contain;object-position:center;max-height:none;display:block;border-radius:0;
+}
+@media(max-width:800px){
+ html.cl-v10 #page-zalo .cl-community-card{grid-template-columns:minmax(125px,1fr) minmax(80px,.65fr);align-items:center;gap:14px}
+ html.cl-v10 #page-zalo .cl-community-main{grid-column:1/-1}
+ html.cl-v10 #page-zalo .cl-community-qr{grid-column:1;max-width:160px;margin:auto;justify-self:center}
+ html.cl-v10 #page-zalo .cl-community-eye{grid-column:2;min-height:132px}
+ html.cl-v10 #page-zalo .cl-community-eye>img{width:115%;height:100%;right:-7%}
+}
+@media(max-width:650px){
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-deco-avatar{width:min(98%,105px)}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-deco-avatar{width:min(92%,139px)}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-tiktok-surface .cl-deco-avatar{width:min(90%,113px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html.cl-v10 #page-contact #clContactRail .cl-avatar-decoration,
+ html.cl-v10 #page-contact #clContactRail .cl-zalo-thorn-effect,
+ html.cl-v10 #page-zalo .cl-community-eye>img{display:none!important;animation:none!important}
+}
+</style>
+<style id="cl-v1115-celestial">
+html.cl-v10 #clHome>.hero{position:relative;overflow:visible!important;margin-top:clamp(85px,10vw,140px)!important;margin-bottom:36px!important}
+html.cl-v10 #clHome>.hero>.cl-hero-celestial-top{position:absolute;bottom:calc(100% - 16px);left:50%;width:min(63%,455px);height:auto;max-width:100%;transform:translateX(-50%);pointer-events:none;z-index:1;filter:drop-shadow(0 3px 7px #5f99b433)}
+html.cl-v10 #clHome>.hero>.cl-hero-celestial-bottom{position:absolute;bottom:-32px;left:5%;width:90%;height:45px;opacity:.88;pointer-events:none;z-index:1}
+html.cl-v10[data-theme="dark"] #clHome>.hero>.cl-hero-celestial-top{filter:drop-shadow(0 2px 9px #b6e8ff77)}
+@media(prefers-reduced-motion:no-preference){
+ html.cl-v10 #clHome>.hero>.cl-hero-celestial-top{animation:cl-celestial-drift 6.6s ease-in-out infinite!important}
+}
+@keyframes cl-celestial-drift{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4px)}}
+@media(max-width:650px){
+ html.cl-v10 #clHome>.hero{margin-top:clamp(67px,20vw,94px)!important;margin-bottom:27px!important}
+ html.cl-v10 #clHome>.hero>.cl-hero-celestial-top{width:min(78%,325px);bottom:calc(100% - 14px)}
+ html.cl-v10 #clHome>.hero>.cl-hero-celestial-bottom{height:30px;bottom:-21px}
+}
+@media(prefers-reduced-motion:reduce){html.cl-v10 #clHome>.hero>.cl-hero-celestial-bottom{display:none!important}}
+</style>
+<style id="cl-hero-angel-and-frost">
+html.cl-v10 #clHome>.hero>.avatar-wrap>.cl-hero-angel-decoration{
+ position:absolute!important;width:133%!important;height:133%!important;max-width:none!important;
+ inset:-17% -16.5% -16%!important;object-fit:contain;z-index:4;pointer-events:none;user-select:none;filter:none!important;
+}
+html.cl-v10 #clHome>.hero>.avatar-wrap>.cl-avatar-blue-rosette{z-index:5!important}
+html.cl-v10 #page-contact #clContactRail .cl-zalo-frost-scene{
+ position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4;border-radius:inherit;isolation:isolate;display:none;
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-zalo-frost-scene{display:block}
+html.cl-v10 #page-contact #clContactRail .cl-zalo-frost-scene .cl-frost-beams{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:2;
+ animation:cl-frost-beam-time 1.37s ease-out both!important;
+}
+html.cl-v10 #page-contact #clContactRail .cl-zalo-frost-scene .cl-frost-title{
+ position:absolute;left:6%;right:6%;top:8%;line-height:.95;font-size:clamp(32px,7vw,70px);text-align:center;
+ font-family:Arial,sans-serif;font-weight:950;letter-spacing:-.075em;color:#fa4350;
+ animation:cl-frost-title-time 3.1s .58s ease both!important;z-index:1;
+}
+html.cl-v10 #page-contact #clContactRail .cl-zalo-frost-scene .cl-frost-character{
+ position:absolute;left:0;bottom:0;width:100%;height:auto;max-height:72%;object-fit:contain;object-position:bottom center;
+ pointer-events:none;z-index:3;animation:cl-frost-character-time 3.2s .64s cubic-bezier(.2,.65,.24,1) both!important;
+ filter:drop-shadow(0 4px 6px #0c254855);
+}
+@keyframes cl-frost-beam-time{0%{opacity:0}9%,80%{opacity:1}100%{opacity:0}}
+@keyframes cl-frost-title-time{0%,10%{opacity:0;transform:translateX(12%) scale(.93)}28%,59%{opacity:1;transform:translateX(0) scale(1)}75%{opacity:.34}100%{opacity:0;transform:translateX(-15%)}}
+@keyframes cl-frost-character-time{0%{opacity:0;transform:translate(-110%,15%) scale(.94)}18%{opacity:1;transform:translate(0,0) scale(1)}52%{opacity:1;transform:translate(1%,-1%) scale(1.02)}75%{opacity:1;transform:translate(2%,0) scale(1.02)}100%{opacity:0;transform:translate(112%,5%) scale(.97)}}
+@media(prefers-reduced-motion:reduce){html.cl-v10 #clHome>.hero>.avatar-wrap>.cl-hero-angel-decoration,html.cl-v10 #page-contact #clContactRail .cl-zalo-frost-scene{display:none!important}}
+</style>
+<style id="cl-v1115-finish">
+html.cl-v10 #clHome>.hero>.cl-hero-celestial-top{width:min(72%,430px);max-height:132px;object-fit:contain;object-position:bottom}
+html.cl-v10 #clHome>.hero>.avatar-wrap>.cl-angel-parts{display:block;overflow:visible}
+html.cl-v10 #clHome>.hero>.avatar-wrap>.cl-angel-parts>img{position:absolute!important;object-fit:contain!important;height:auto!important;max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;pointer-events:none!important;background:none!important}
+.cl-angel-parts .cl-angel-halo{width:47%!important;left:26.5%;top:0;animation:cl-halo-bob 2.8s ease-in-out infinite}
+.cl-angel-parts .cl-angel-wings{width:96%!important;left:2%;top:7%;animation:cl-wing-flap 2.1s ease-in-out infinite;transform-origin:50% 38%}
+.cl-angel-parts .cl-angel-heart{width:20%!important;left:4%;bottom:18%;animation:cl-heart-float 3.7s ease-in-out infinite}
+.cl-angel-parts .cl-angel-stars{width:19%!important;right:3%;bottom:20%;animation:cl-star-twinkle 2.8s ease-in-out infinite}
+@keyframes cl-halo-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5%) rotate(3deg)}}
+@keyframes cl-wing-flap{0%,100%{transform:scaleY(.97)}50%{transform:scaleY(1.08) scaleX(1.035)}}
+@keyframes cl-heart-float{0%,100%{transform:translateY(5%) scale(.9);opacity:.8}50%{transform:translateY(-15%) scale(1.06);opacity:1}}
+@keyframes cl-star-twinkle{0%,100%{transform:scale(.86) rotate(-5deg);opacity:.75}50%{transform:scale(1.12) rotate(5deg);opacity:1}}
+html.cl-v10 #page-zalo .cl-community-eye>img{position:absolute;top:0;left:50%;right:auto;width:100%;height:53%;max-height:none;object-fit:contain;transform-origin:center;animation:cl-eye-flight 4.2s cubic-bezier(.38,.07,.3,1) infinite}
+@keyframes cl-eye-flight{0%{transform:translate(-50%,-105%) scale(.68);opacity:0}9%{opacity:1}40%{transform:translate(-50%,36%) scale(.95);opacity:1}75%{transform:translate(-50%,104%) scale(1.09);opacity:1}94%{transform:translate(-50%,180%) scale(1.02);opacity:.7}100%{transform:translate(-50%,200%) scale(.95);opacity:0}}
+#clNowPlaying{position:fixed;top:calc(env(safe-area-inset-top,0px) + 65px);right:clamp(12px,3vw,34px);z-index:1001;max-width:calc(100vw - 24px);padding:9px 13px;border-radius:12px;background:#edf8ffff;color:#163f60;border:1px solid #a9cbe1;box-shadow:0 5px 18px #163f6022;font:600 12px/1.4 system-ui;pointer-events:none}
+#clNowPlaying[hidden]{display:none!important}
+html[data-theme="dark"] #clNowPlaying{background:#193a50;color:#e4f6ff;border-color:#5182a4}
+#clOpeningSweep{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;isolation:isolate}
+#clOpeningSweep::before,#clOpeningSweep::after{content:"";position:absolute;inset:-60%;transform:translateX(-115%) rotate(-25deg);animation:cl-ink-sweep 1.55s cubic-bezier(.35,.04,.2,1) both}
+#clOpeningSweep::before{background:linear-gradient(90deg,transparent 24%,#0b1428 42%,#8294a9 54%,#e9f7ff 57%,transparent 64%);opacity:.86}
+#clOpeningSweep::after{background:linear-gradient(90deg,transparent 37%,#f7fbffe0 48%,#7898b488 53%,transparent 60%);animation-delay:.09s;opacity:.64}
+@keyframes cl-ink-sweep{0%{transform:translateX(-115%) rotate(-25deg)}100%{transform:translateX(115%) rotate(-25deg)}}
+@media(max-width:650px){html.cl-v10 #clHome>.hero>.cl-hero-celestial-top{width:min(82%,320px);max-height:90px}#clNowPlaying{font-size:11px;top:calc(env(safe-area-inset-top,0px) + 58px)}}
+@media(prefers-reduced-motion:reduce){#clOpeningSweep,.cl-angel-parts{display:none!important}html.cl-v10 #page-zalo .cl-community-eye>img{animation:none!important}}
+</style><style id="cl-v1116-original-motion">
+html.cl-v10 #clHome>.hero>.avatar-wrap>.cl-hero-angel-decoration{width:139%!important;height:139%!important;inset:-19.5%!important;object-fit:contain;z-index:4;mask-image:radial-gradient(ellipse closest-side at 50% 53%,transparent 0 56%,#000 58%);-webkit-mask-image:radial-gradient(ellipse closest-side at 50% 53%,transparent 0 56%,#000 58%);animation:none!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-deco-avatar>img:not(.cl-avatar-decoration){z-index:4!important;width:74%!important;height:74%!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-deco-avatar>.cl-avatar-decoration{inset:-12%!important;width:124%!important;height:124%!important;z-index:3!important;mask-image:radial-gradient(circle closest-side,transparent 0 60%,#000 61%);-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 60%,#000 61%)}
+html.cl-v10 #page-zalo .cl-community-eye>img{width:119%;height:113%;top:-6%;left:50%;right:auto;transform:translateX(-50%);object-fit:contain;object-position:center;animation:none!important;opacity:1}
+html.cl-v10 #page-contact #clContactRail .cl-zalo-frost-scene .cl-frost-original{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:4;pointer-events:none;animation:cl-original-frost-window 3.25s linear both}
+@keyframes cl-original-frost-window{0%,94%{opacity:1}100%{opacity:0}}
+@media(max-width:800px){html.cl-v10 #page-zalo .cl-community-eye>img{width:108%;height:112%;top:-6%}}
+@media(prefers-reduced-motion:reduce){html.cl-v10 #clHome>.hero>.avatar-wrap>.cl-hero-angel-decoration,html.cl-v10 #page-contact #clContactRail .cl-avatar-decoration,html.cl-v10 #page-zalo .cl-community-eye>img{display:none!important}}
+</style><style id="cl-v1117-preserve-original">
+html.cl-v10 #clHome>.hero>.avatar-wrap>.cl-hero-angel-decoration{mask-image:none!important;-webkit-mask-image:none!important;opacity:1!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-deco-avatar{position:relative!important;display:block!important;aspect-ratio:1/1!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;flex:none!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-deco-avatar>img:not(.cl-avatar-decoration){position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;translate:none!important;width:78%!important;height:78%!important;aspect-ratio:1/1!important;object-fit:contain!important;object-position:center!important;border-radius:50%!important;max-width:none!important;max-height:none!important;filter:none!important;opacity:1!important;z-index:1!important;display:block!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-deco-avatar>.cl-avatar-decoration{inset:0!important;position:absolute!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;mask-image:none!important;-webkit-mask-image:none!important;z-index:3!important;opacity:1!important;filter:none!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-tiktok-surface .cl-deco-avatar>img:not(.cl-avatar-decoration){width:81%!important;height:81%!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-contact-fb .cl-deco-avatar>img:not(.cl-avatar-decoration){width:74%!important;height:74%!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open):not(:first-child)>.cl-accordion-select{background:linear-gradient(180deg,transparent 0%,transparent 64%,#0a1728d6 100%)}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-deco-avatar{width:min(90%,158px)!important}
+html.cl-v10 #page-contact #clContactRail .cl-zalo-frost-scene .cl-frost-original{animation:none!important;opacity:1!important}
+@media(max-width:650px){html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-deco-avatar{width:min(90%,113px)!important}}
+@media(prefers-reduced-motion:reduce){html.cl-v10 #page-contact #clContactRail .cl-avatar-decoration,html.cl-v10 #clHome>.hero>.avatar-wrap>.cl-hero-angel-decoration{display:none!important}}
+</style><style id="cl-v1117-alignment-qa">
+/* Explicitly override the old 92px clamp on every collapsed Facebook image. */
+@media(max-width:650px){html.cl-v10 #clHome>.hero{margin-top:clamp(83px,24vw,110px)!important}}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) .cl-contact-fb .cl-deco-avatar>img.cl-avatar-decoration{width:100%!important;height:100%!important;inset:0!important;max-width:none!important;max-height:none!important;align-self:auto!important;justify-self:auto!important}
+html.cl-v10 #page-contact #clContactRail .cl-zalo-frost-scene .cl-frost-original{object-fit:contain!important;object-position:center!important}
+</style><style id="cl-community-mobile-horizontal">
+@media(max-width:800px){
+ html.cl-v10 #page-zalo .cl-community-card{grid-template-columns:minmax(0,1fr) clamp(78px,24vw,136px) clamp(44px,15vw,105px)!important;gap:clamp(5px,1.4vw,10px)!important;align-items:center!important;padding:clamp(9px,2.6vw,18px)!important;border-radius:16px!important}
+ html.cl-v10 #page-zalo .cl-community-main{grid-column:1!important;min-width:0}
+ html.cl-v10 #page-zalo .cl-community-header{gap:clamp(5px,1.3vw,11px)!important;align-items:flex-start}
+ html.cl-v10 #page-zalo .cl-community-header>img{width:clamp(27px,8.2vw,56px)!important;border-width:1.5px!important}
+ html.cl-v10 #page-zalo .cl-community-identity{gap:3px}
+ html.cl-v10 #page-zalo .cl-community-identity>strong{font-size:clamp(11px,3.2vw,18px)!important;line-height:1.19}
+ html.cl-v10 #page-zalo .cl-community-type{font-size:clamp(9px,2.6vw,13px)!important}
+ html.cl-v10 #page-zalo .cl-community-join{max-width:100%;min-height:28px!important;font-size:clamp(8.5px,2.4vw,13px)!important;line-height:1.2;padding:5px 6px!important;gap:3px!important;margin-top:2px;border-radius:7px;white-space:normal}
+ html.cl-v10 #page-zalo .cl-community-join svg{width:12px;height:12px}
+ html.cl-v10 #page-zalo .cl-community-rules{margin-top:10px!important;padding-top:8px!important}
+ html.cl-v10 #page-zalo .cl-community-rules h3{font-size:clamp(10px,2.65vw,14px)!important;margin-bottom:6px!important;line-height:1.25}
+ html.cl-v10 #page-zalo .cl-community-rules ul{gap:4px!important}
+ html.cl-v10 #page-zalo .cl-community-rules li{font-size:clamp(9px,2.45vw,13px)!important;line-height:1.35;gap:3px!important}
+ html.cl-v10 #page-zalo .cl-community-qr{grid-column:2!important;width:100%!important;max-width:none!important;min-width:0;margin:0!important;gap:4px!important}
+ html.cl-v10 #page-zalo .cl-community-qr>img{width:100%;max-width:none!important;border-radius:6px}
+ html.cl-v10 #page-zalo .cl-community-qr figcaption{font-size:clamp(8px,2vw,11px)!important;line-height:1.25}
+ html.cl-v10 #page-zalo .cl-community-eye{grid-column:3!important;width:100%;height:100%;min-height:86px!important;min-width:0}
+ html.cl-v10 #page-zalo .cl-community-eye>img{width:100%;height:100%;top:0;left:50%;object-fit:contain;transform:translateX(-50%)}
+ html.cl-v10 #page-zalo .cl-community-eye::before{inset:0!important}
+}
+@media(max-width:360px){html.cl-v10 #page-zalo .cl-community-card{grid-template-columns:minmax(0,1fr) 78px 44px!important;padding:8px!important;gap:4px!important}}
+</style><style id="cl-rose-crystal-preview">
+/* The supplied alpha video is an independent decoration; the central hole
+   stays clear in all 180 frames. The existing brand logo is never part of it. */
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-tiktok-surface .cl-deco-avatar{width:min(100%,164px)!important;aspect-ratio:1!important;height:auto!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-tiktok-surface .cl-deco-avatar>img:not(.cl-avatar-decoration){width:60%!important;height:60%!important;aspect-ratio:1/1!important;object-fit:contain!important;z-index:2!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel .cl-tiktok-surface .cl-deco-avatar>.cl-avatar-decoration{inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important;mask:none!important;filter:none!important;z-index:3!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-tiktok-surface .cl-deco-avatar{width:min(95%,192px)!important}
+@media(max-width:650px){html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-tiktok-surface .cl-deco-avatar{width:min(95%,146px)!important}}
+</style><link rel="stylesheet" href="./tia/tia.css">
+<style id="cl-source-motion-v1118">
+/* The actual video frames retain all original character motion. The narrow
+   phone asset preserves proportions and maps the trajectory down the whole card. */
+html.cl-v10 #page-zalo .cl-community-eye>picture{display:block;position:absolute;inset:0;pointer-events:none}
+html.cl-v10 #page-zalo .cl-community-eye>picture>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;filter:none;opacity:1;animation:none!important;transform:none!important;pointer-events:none}
+@media(max-width:800px){html.cl-v10 #page-zalo .cl-community-eye>picture>img{object-fit:contain;object-position:center}}
+@media(prefers-reduced-motion:reduce){html.cl-v10 #page-zalo .cl-community-eye>picture{display:none!important}}
+</style>
+<style id="cl-v1118-approved-opening">
+#clOpeningSweep::before,#clOpeningSweep::after{content:none!important;display:none!important}
+#clOpeningSweep{display:grid;place-items:center;pointer-events:none;overflow:hidden;background:none}
+#clOpeningSweep>.cl-opening-raven{display:block;width:100%;height:100%;max-height:100%;max-width:none;object-fit:cover;object-position:center;pointer-events:none;user-select:none}
+@media(max-width:650px){#clOpeningSweep>.cl-opening-raven{width:100%;object-fit:cover;object-position:center}}
+@media(prefers-reduced-motion:reduce){#clOpeningSweep{display:none!important}}
+</style>
+<style id="cl-v1118-venom-safe-area">
+html.cl-v10 #page-contact #clContactRail .cl-zalo-frost-scene{inset:0!important;pointer-events:none!important}
+html.cl-v10 #page-contact #clContactRail .cl-zalo-frost-scene .cl-frost-original{width:100%;height:100%;object-fit:cover!important;object-position:center center!important;pointer-events:none!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open:first-child>.cl-contact-portrait::after{content:"";position:absolute;left:0;right:0;bottom:0;height:94px;background:linear-gradient(180deg,transparent,#091b2de8 20%,#091b2df7);pointer-events:none;z-index:5}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open:first-child>.cl-contact-portrait>:is(strong,small,.cl-accordion-open){position:relative;z-index:6!important;isolation:isolate}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open:first-child>.cl-contact-portrait>strong{background:none;color:#fff!important;text-shadow:0 1px 4px #001932}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open:first-child>.cl-contact-portrait>small{background:none;color:#d9e9f8!important}
+
+</style>
+<style id="cl-v11182-mobile-refinement">
+@media(max-width:650px){
+html.cl-v10 #page-contact #clContactRail .cl-contact-strip.cl-accordion{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-columns:auto!important;grid-auto-flow:row!important;gap:7px!important;height:auto!important;max-height:none!important;padding:3px!important;overflow:visible!important;scroll-snap-type:none!important;touch-action:pan-y}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel{width:100%!important;min-width:0!important;max-width:none!important;height:84px!important;min-height:0!important;border-radius:13px!important;transition:box-shadow .18s,border-color .18s;flex:none!important;order:0}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open{grid-column:1/-1;order:-1;height:clamp(203px,57vw,250px)!important;border-radius:17px!important;box-shadow:0 7px 22px #163d6530!important;flex:none!important;animation:clMobileCardIn .27s ease-out both}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open>.cl-contact-portrait{padding:6px!important;gap:3px!important;grid-template-rows:minmax(0,1fr) auto auto auto!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-contact-portrait>strong{font-size:clamp(12px,3.6vw,15px)!important;line-height:1.12}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-contact-portrait>small{font-size:11px!important;line-height:1.18}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-accordion-open{min-height:34px!important;border-radius:9px;font-size:12px!important;margin-top:1px!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) .cl-contact-surface{padding:4px 3px 20px!important;filter:none!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) .cl-deco-avatar{width:min(93%,55px)!important;max-height:57px!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) .cl-contact-fb>.cl-fb-mark{display:none!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open):first-child .cl-contact-surface>img{object-fit:contain!important;clip-path:inset(0 round 5px)}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open)>.cl-accordion-select{justify-content:flex-end!important;gap:0!important;padding:0 2px 6px!important;background:linear-gradient(180deg,transparent 45%,#06182bb8 100%)!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) .cl-accordion-name{writing-mode:horizontal-tb!important;rotate:0deg!important;font-size:clamp(10px,2.7vw,12px)!important;letter-spacing:-.02em!important;white-space:nowrap!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) .cl-accordion-number{display:none!important}
+html.cl-v10 #page-contact .cl-accordion-hint{font-size:11px!important;margin:0 2px 7px!important;line-height:1.35}
+html.cl-v10 #page-zalo .cl-community-card{grid-template-columns:minmax(0,1fr) clamp(64px,19vw,76px) clamp(35px,11vw,48px)!important;padding:9px!important;gap:6px!important;align-items:center!important;border-radius:13px!important;min-height:0!important}
+html.cl-v10 #page-zalo .cl-community-main{min-width:0!important}
+html.cl-v10 #page-zalo .cl-community-header{gap:5px!important;align-items:center!important}
+html.cl-v10 #page-zalo .cl-community-header>img{width:clamp(25px,7.4vw,34px)!important;height:auto!important}
+html.cl-v10 #page-zalo .cl-community-identity{gap:2px!important}
+html.cl-v10 #page-zalo .cl-community-identity>strong{font-size:clamp(10.5px,3.1vw,12.5px)!important;line-height:1.08!important}
+html.cl-v10 #page-zalo .cl-community-type{font-size:9.5px!important;line-height:1.15!important}
+html.cl-v10 #page-zalo .cl-community-join{font-size:9px!important;min-height:23px!important;line-height:1.1!important;padding:4px 5px!important;gap:2px!important;white-space:normal!important}
+html.cl-v10 #page-zalo .cl-community-join svg{width:11px!important;height:11px!important}
+html.cl-v10 #page-zalo .cl-community-rules{margin-top:6px!important;padding-top:5px!important}
+html.cl-v10 #page-zalo .cl-community-rules h3{font-size:10px!important;line-height:1.15!important;margin-bottom:4px!important}
+html.cl-v10 #page-zalo .cl-community-rules ul{gap:3px!important}
+html.cl-v10 #page-zalo .cl-community-rules li{font-size:9.5px!important;line-height:1.18!important;gap:3px!important}
+html.cl-v10 #page-zalo .cl-community-qr{gap:3px!important}
+html.cl-v10 #page-zalo .cl-community-qr>img{border-radius:5px!important}
+html.cl-v10 #page-zalo .cl-community-qr figcaption{font-size:7.5px!important;line-height:1.12!important}
+html.cl-v10 #page-zalo .cl-community-eye{min-height:0!important;align-self:stretch!important}
+}
+@keyframes clMobileCardIn{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open{animation:none!important}}
+</style>
+<style id="cl-v11182-mobile-detail-polish">
+@media(max-width:650px){
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open:first-child>.cl-contact-portrait::after{height:78px!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-tiktok-surface.has-profile{display:grid!important;grid-template-columns:minmax(60px,90px) minmax(0,1fr)!important;grid-template-rows:20px minmax(0,1fr) auto!important;gap:3px 8px!important;padding:6px 10px!important;justify-items:center!important;align-items:center!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-tiktok-profile-top{grid-column:1/-1;grid-row:1;justify-self:start}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-tiktok-surface .cl-deco-avatar{grid-column:1;grid-row:2/4;width:min(100%,85px)!important;max-height:80px!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-tiktok-profile-name{grid-column:2;grid-row:2;max-height:52px!important;width:100%;object-fit:contain}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-tiktok-visit{grid-column:2;grid-row:3;justify-self:center;min-height:18px;font-size:10px!important}
+}
+</style>
+<style id="cl-v11186-eye-edge">
+/* Let only the original eye animation travel through the complete right column.
+   Extend its canvas to the card's inside bottom, keeping QR/content untouched. */
+html.cl-v10 #page-zalo .cl-community-card{--cl-eye-pad:clamp(20px,3.3vw,36px)}
+html.cl-v10 #page-zalo .cl-community-eye>picture{inset:calc(0px - var(--cl-eye-pad)) 0 calc(0px - var(--cl-eye-pad)) 0}
+html.cl-v10 #page-zalo .cl-community-eye>picture>img{object-position:center bottom!important}
+@media(max-width:800px){html.cl-v10 #page-zalo .cl-community-card{--cl-eye-pad:clamp(9px,2.6vw,18px)}}
+@media(max-width:650px){html.cl-v10 #page-zalo .cl-community-card{--cl-eye-pad:9px}}
+</style>
+<style id="cl-v11197-contact-fox">
+/* Exact Codex animated nameplate: full-height, aspect-preserving, right-anchored. */
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-accordion-open{
+ display:flex!important;align-items:center;justify-content:flex-start;gap:0;
+ position:relative;overflow:hidden;min-width:0;isolation:isolate;padding:0 12px 0 18px;
+ height:53px!important;min-height:53px!important;border-radius:11px!important;
+ color:#f8fbff!important;background:linear-gradient(90deg,#242426,#45454a)!important;
+ border:1px solid #a1a5b075;box-shadow:inset 0 1px 0 #ffffff22,0 2px 7px #0b23402a;
+ text-align:left;transition:border-color .2s,box-shadow .2s;
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-accordion-open::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ background:linear-gradient(90deg,#17192177 0%,#15162033 40%,transparent 65%);
+}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-open-label{display:flex;justify-content:flex-start;align-items:center;gap:8px;min-width:0;white-space:nowrap;z-index:2;position:relative;font-size:14px;font-weight:780;letter-spacing:.005em;text-shadow:0 1px 3px #090a10db}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-open-label>span[aria-hidden="true"]{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#10121840;border:1px solid #ffffff29;font-size:12px;line-height:1;transition:transform .2s,background .2s}
+html.cl-v10 #page-contact #clContactRail .cl-contact-mask-v10{display:block;position:absolute!important;top:0;right:0;bottom:0;left:auto!important;width:auto!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:1064/216;object-fit:contain;object-position:right center;pointer-events:none;user-select:none;z-index:0;filter:none!important;mask-image:linear-gradient(90deg,transparent,#000 9%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%)}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-accordion-open:hover{border-color:#b3c9f0c0;box-shadow:0 3px 10px #2077b537}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-accordion-open:hover .cl-accordion-open-label>span[aria-hidden="true"]{transform:translate(2px,-1px);background:#ffffff29}
+@media(max-width:650px){html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-accordion-open{padding-left:12px;height:41px!important;min-height:41px!important;border-radius:9px!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-open-label{gap:6px;font-size:13px}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-open-label>span[aria-hidden="true"]{width:19px;height:19px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open .cl-accordion-open{justify-content:center;padding:0;transition:none}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-open-label{justify-content:center}
+html.cl-v10 #page-contact #clContactRail .cl-contact-mask-v10{display:none!important}}
+</style>
+<style id="cl-v11182-desktop-depth">
+@media(min-width:651px) and (hover:hover) and (pointer:fine){
+html.cl-v10 #page-contact #clContactRail .cl-contact-strip.cl-accordion{perspective:1150px;transform-style:preserve-3d;padding-block:12px!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel{transform:perspective(1150px) rotateX(0) rotateY(0);transform-origin:center;transition:flex-grow .31s cubic-bezier(.22,.75,.22,1),border-color .2s,transform .23s ease-out,box-shadow .23s ease;box-shadow:0 5px 10px #061a3255}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open{transform:perspective(1150px) rotateX(var(--cl-tilt-x,0deg)) rotateY(var(--cl-tilt-y,0deg)) translateY(-2px) scale(1.012);z-index:4;box-shadow:0 12px 27px #06162d56,0 0 0 1px #87b9fc92,0 0 14px #4387ef45;will-change:transform}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(ellipse at var(--cl-light-x,50%) var(--cl-light-y,50%),#e0f1ff30 0%,transparent 38%);pointer-events:none;z-index:8;mix-blend-mode:screen}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open):hover{box-shadow:0 8px 15px #061a3245}
+}
+@media(prefers-reduced-motion:reduce){html.cl-v10 #page-contact #clContactRail .cl-accordion-panel{transform:none!important;transition:none!important;will-change:auto!important}}
+</style>
+<style id="cl-v11188-tiktok2-saiyan">
+/* Exact sixteen source poses; logo stays independent inside the fixed transparent circle. */
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel #clTikTok2 .cl-deco-avatar{width:min(100%,174px)!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open #clTikTok2 .cl-deco-avatar{width:min(98%,156px)!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel #clTikTok2 .cl-deco-avatar>img:not(.cl-avatar-decoration){left:49.84%!important;top:64.54%!important;width:50.5%!important;height:51.3%!important;object-fit:fill!important;box-shadow:none!important}
+@media(min-width:651px){html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) #clTikTok2 .cl-deco-avatar{translate:0 -13%!important}}
+@media(max-width:650px){
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) #clTikTok2 .cl-deco-avatar{width:min(96%,60px)!important;max-height:60px!important}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open #clTikTok2 .cl-tiktok-surface.has-profile{grid-template-columns:minmax(75px,104px) minmax(0,1fr)!important}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open #clTikTok2 .cl-deco-avatar{width:min(100%,100px)!important;max-height:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel #clTikTok2 .cl-deco-avatar>img:not(.cl-avatar-decoration){left:50%!important;top:50%!important;width:60%!important;height:60%!important}
+}
+</style>
+<style id="cl-v11189-tiktok1-luffy">
+/* Authored source animation has native transparent exterior and circular opening. */
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel #clTikTok1 .cl-deco-avatar{width:min(100%,174px)!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open #clTikTok1 .cl-deco-avatar{width:min(98%,156px)!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel #clTikTok1 .cl-deco-avatar>img:not(.cl-avatar-decoration){left:50.25%!important;top:65.9%!important;width:54.5%!important;height:54.5%!important;object-fit:contain!important;box-shadow:none!important}
+@media(min-width:651px){html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) #clTikTok1 .cl-deco-avatar{translate:0 -16%!important}}
+@media(max-width:650px){
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) #clTikTok1 .cl-deco-avatar{width:min(96%,60px)!important;max-height:60px!important}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open #clTikTok1 .cl-tiktok-surface.has-profile{grid-template-columns:minmax(75px,104px) minmax(0,1fr)!important}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open #clTikTok1 .cl-deco-avatar{width:min(100%,100px)!important;max-height:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel #clTikTok1 .cl-deco-avatar>img:not(.cl-avatar-decoration){left:50%!important;top:50%!important;width:60%!important;height:60%!important}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) #clTikTok1 .cl-deco-avatar{translate:none!important}
+}
+</style>
+<style id="cl-v11195-tiktok3-naruto">
+/* Authored source animation has native transparent exterior and circular opening. */
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel #clTikTok3 .cl-deco-avatar{width:min(100%,174px)!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open #clTikTok3 .cl-deco-avatar{width:min(98%,156px)!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel #clTikTok3 .cl-deco-avatar>img:not(.cl-avatar-decoration){left:50%!important;top:71.94%!important;width:51.5%!important;height:51.5%!important;object-fit:contain!important;box-shadow:none!important}
+@media(min-width:651px){html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) #clTikTok3 .cl-deco-avatar{translate:0 -21%!important}}
+@media(max-width:650px){
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) #clTikTok3 .cl-deco-avatar{width:min(96%,60px)!important;max-height:60px!important}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open #clTikTok3 .cl-tiktok-surface.has-profile{grid-template-columns:minmax(75px,104px) minmax(0,1fr)!important}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open #clTikTok3 .cl-deco-avatar{width:min(100%,100px)!important;max-height:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel #clTikTok3 .cl-deco-avatar>img:not(.cl-avatar-decoration){left:50%!important;top:50%!important;width:60%!important;height:60%!important}
+ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:not(.is-open) #clTikTok3 .cl-deco-avatar{translate:none!important}
+}
+</style>
+
+<style id="cl-tabbar-v11190">
+/* User-provided V11 design; one static pill for the selected tab only. */
+html.cl-v10 .cl-v10-dock.clnav{
+ --glass:#f9fafbb8;--rim:#ffffffd9;--pill:#fff;--ink:#15171b;--muted:#68717d;--shadow:#222b3a29;--accent:#306be8;
+ position:fixed;z-index:120;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px) + var(--cl-vv-bottom,0px));transform:translateX(-50%);
+ width:min(480px,calc(100% - 24px));height:54px;padding:5px;box-sizing:border-box;
+ display:grid;grid-template-columns:1.13fr .76fr 1.14fr 1fr;gap:2px;border:1px solid var(--rim);border-radius:40px;background:var(--glass);
+ -webkit-backdrop-filter:blur(24px) saturate(160%)!important;backdrop-filter:blur(24px) saturate(160%)!important;
+ box-shadow:0 6px 24px #252d3a08,inset 0 1px 1px #fff8;isolation:isolate;user-select:none;-webkit-tap-highlight-color:transparent
+}
+html.cl-v10:not(.cl-view-ready) .cl-v10-dock.clnav{display:none}
+html.cl-v10 .clnav,html.cl-v10 .clnav *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+html.cl-v10 .cl-v10-dock.clnav button{
+ -webkit-appearance:none;appearance:none;background:none!important;box-shadow:none!important;border:0;padding:0;
+ font-family:inherit;line-height:normal;cursor:pointer;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:5px;
+ min-width:0;min-height:0;height:100%;border-radius:30px!important;color:var(--muted);text-decoration:none;white-space:nowrap;font-size:12px;font-weight:550;
+ letter-spacing:-.22px;transition:color .2s!important;transform:none!important
+}
+html.cl-v10 .cl-v10-dock.clnav button svg{width:19px;height:19px;flex:none;fill:currentColor;stroke:none;transition:transform .35s cubic-bezier(.2,1.4,.4,1),color .2s!important;overflow:visible}
+html.cl-v10 .clnav .detail{fill:none;stroke:var(--pill);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+/* Rounded state is painted only within the active button, never across tabs. */
+html.cl-v10 .cl-v10-dock.clnav button[aria-current=page]{color:var(--ink);font-weight:700}
+html.cl-v10 .cl-v10-dock.clnav button::before{content:none}
+html.cl-v10 .cl-v10-dock.clnav button[aria-current=page]::before{
+ content:"";position:absolute;inset:1px 1.5px;border-radius:30px;background:var(--pill);
+ box-shadow:0 5px 5px var(--shadow),0 0 6px var(--shadow);pointer-events:none;z-index:-1;transition:none;animation:none
+}
+html.cl-v10 .cl-v10-dock.clnav button[aria-current=page] svg{color:var(--accent);transform:translateY(-.5px) scale(1.06)}
+html.cl-v10 .cl-v10-dock.clnav button:active svg{transform:scale(.83)!important}
+html.cl-v10 .cl-v10-dock.clnav button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(hover:hover){html.cl-v10 .cl-v10-dock.clnav button:hover{color:var(--ink)}}
+html.cl-v10[data-theme=dark] .cl-v10-dock.clnav{--glass:#20242ccc;--rim:#ffffff12;--pill:#3b424e;--ink:#fff;--muted:#aab1bd;--shadow:#0007;--accent:#9ec3ff;background:var(--glass);border-color:var(--rim)}
+@media(max-width:365px){html.cl-v10 .cl-v10-dock.clnav{width:calc(100% - 16px);padding:4px;height:50px;gap:0}html.cl-v10 .cl-v10-dock.clnav button{font-size:11px;gap:3px}html.cl-v10 .cl-v10-dock.clnav button svg{width:17px;height:17px}}
+@media(prefers-reduced-motion:reduce){html.cl-v10 .clnav *{transition:none!important}}
+</style>
+<style id="cl-v11198-round-hero-logo">
+/* Keep the existing animated halo/wings and rosette outside the circular image. */
+html.cl-v10 #clHome>.hero>.avatar-wrap{border-radius:50%!important;overflow:visible!important;aspect-ratio:1/1!important}
+html.cl-v10 #clHome>.hero>.avatar-wrap>img.avatar{border-radius:50%!important;aspect-ratio:1/1!important;object-fit:cover!important}
+html.cl-v10 #clHome>.hero>.avatar-wrap>.cl-avatar-blue-rosette{right:2%!important;bottom:2%!important}
+@media(max-width:520px){html.cl-v10 #clHome>.hero>.avatar-wrap>.cl-avatar-blue-rosette{right:-1%!important;bottom:-1%!important}}
+</style>
+<style id="cl-v11200-feedback-frame">
+/* Responsive CSS-only ornamental rails: the frame is sized by the actual feedback viewport. */
+@property --cl-feedback-orbit{syntax:"<angle>";inherits:false;initial-value:0deg}
+html.cl-v10 #feedback .cl-feedback-viewport{
+ --cl-frame-bg:#eff7ffb8;--cl-frame-rim:#a8c3da;--cl-frame-inner:#ecf9ffbd;--cl-frame-ice:#58a9e7;
+ --cl-frame-violet:#9395d8;--cl-frame-silver:#fff;--cl-frame-shade:#254a6c26;
+ --cl-frame-pad:clamp(9px,1.25vw,16px);--cl-frame-radius:clamp(14px,1.8vw,24px);
+ position:relative;isolation:isolate;display:block;box-sizing:border-box;min-width:0;
+ border:1px solid var(--cl-frame-rim);border-radius:var(--cl-frame-radius);
+ padding:var(--cl-frame-pad);overflow:hidden;contain:none;
+ background:radial-gradient(ellipse at 5% 0%,#aedbff42,transparent 43%),radial-gradient(ellipse at 95% 100%,#c3bbff37,transparent 42%),var(--cl-frame-bg);
+ box-shadow:0 8px 26px var(--cl-frame-shade),inset 0 1px 0 var(--cl-frame-silver),inset 0 -1px 0 #5f8ab022;
+}
+html.cl-v10[data-theme="dark"] #feedback .cl-feedback-viewport{
+ --cl-frame-bg:#122334c7;--cl-frame-rim:#3b607f;--cl-frame-inner:#2b506b8a;--cl-frame-ice:#59c9ff;
+ --cl-frame-violet:#a99cff;--cl-frame-silver:#ccecff;--cl-frame-shade:#030b1766;
+ background:radial-gradient(ellipse at 4% 0%,#166d8c35,transparent 43%),radial-gradient(ellipse at 96% 100%,#7561bb27,transparent 42%),var(--cl-frame-bg);
+}
+html.cl-v10 #feedback .cl-feedback-viewport::before{
+ content:"";pointer-events:none;position:absolute;z-index:3;inset:0;border-radius:inherit;padding:2px;
+ background:conic-gradient(from var(--cl-feedback-orbit),transparent 0deg,var(--cl-frame-rim) 22deg,var(--cl-frame-ice) 40deg,var(--cl-frame-silver) 52deg,var(--cl-frame-violet) 73deg,transparent 100deg,transparent 180deg,var(--cl-frame-ice) 217deg,var(--cl-frame-silver) 230deg,var(--cl-frame-violet) 252deg,transparent 280deg);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+ animation:cl-feedback-orbit-run 9s linear infinite;opacity:.88;
+}
+html.cl-v10 #feedback .cl-feedback-viewport::after{
+ content:"";pointer-events:none;position:absolute;inset:5px;border:1px solid var(--cl-frame-inner);border-radius:calc(var(--cl-frame-radius) - 5px);
+ z-index:2;box-shadow:inset 0 0 6px #76b3dd0e;
+}
+html.cl-v10 #feedback .cl-feedback-ornament{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;border-radius:inherit}
+html.cl-v10 #feedback .cl-feedback-corner{
+ position:absolute;width:clamp(29px,4.2vw,53px);height:clamp(29px,4.2vw,53px);display:block;
+ color:var(--cl-frame-ice);opacity:.93;filter:drop-shadow(0 0 3px #52b6f155);
+}
+html.cl-v10 #feedback .cl-feedback-corner::before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(135deg,var(--cl-frame-silver) 0%,var(--cl-frame-ice) 22%,var(--cl-frame-violet) 62%,var(--cl-frame-rim) 100%);
+ clip-path:polygon(0 100%,0 37%,37% 0,100% 0,76% 11%,42% 11%,11% 43%,11% 76%);
+}
+html.cl-v10 #feedback .cl-feedback-corner::after{
+ content:"";position:absolute;width:6px;height:6px;top:9px;left:9px;border:1px solid var(--cl-frame-silver);border-radius:1px;
+ background:var(--cl-frame-ice);transform:rotate(45deg);box-shadow:0 0 7px var(--cl-frame-ice);animation:cl-feedback-corner-breathe 3.2s ease-in-out infinite;
+}
+html.cl-v10 #feedback .cl-feedback-corner.tl{top:0;left:0}
+html.cl-v10 #feedback .cl-feedback-corner.tr{top:0;right:0;transform:rotate(90deg)}
+html.cl-v10 #feedback .cl-feedback-corner.br{bottom:0;right:0;transform:rotate(180deg)}
+html.cl-v10 #feedback .cl-feedback-corner.bl{bottom:0;left:0;transform:rotate(270deg)}
+html.cl-v10 #feedback .cl-feedback-corner.tr::after,html.cl-v10 #feedback .cl-feedback-corner.bl::after{animation-delay:1.6s}
+html.cl-v10 #feedback .cl-feedback-rail-seal{
+ position:absolute;left:50%;width:clamp(50px,11vw,136px);height:4px;transform:translateX(-50%);border-radius:99px;opacity:.72;
+ background:linear-gradient(90deg,transparent,var(--cl-frame-ice) 27%,var(--cl-frame-silver) 50%,var(--cl-frame-violet) 73%,transparent);
+}
+html.cl-v10 #feedback .cl-feedback-rail-seal.top{top:0}
+html.cl-v10 #feedback .cl-feedback-rail-seal.bottom{bottom:0}
+html.cl-v10 #feedback #cl-feedback-track{position:relative;z-index:1;margin:0!important;padding:1px 0 2px!important;border-radius:calc(var(--cl-frame-radius) - 8px)}
+html.cl-v10 #feedback #cl-feedback-track:focus-visible{outline:2px solid var(--cl-frame-ice);outline-offset:-2px}
+@keyframes cl-feedback-orbit-run{to{--cl-feedback-orbit:360deg}}
+@keyframes cl-feedback-corner-breathe{0%,100%{opacity:.62;box-shadow:0 0 3px var(--cl-frame-ice)}50%{opacity:1;box-shadow:0 0 8px var(--cl-frame-ice)}}
+@media(max-width:650px){
+ html.cl-v10 #feedback .cl-feedback-viewport{--cl-frame-pad:9px;--cl-frame-radius:16px}
+ html.cl-v10 #feedback .cl-feedback-corner::after{top:6px;left:6px;width:4px;height:4px}
+ html.cl-v10 #feedback .cl-feedback-viewport::after{inset:3px}
+}
+@media(prefers-reduced-motion:reduce){html.cl-v10 #feedback .cl-feedback-viewport::before,html.cl-v10 #feedback .cl-feedback-corner::after{animation:none!important}}
+</style>
+<style id="cl-v11202-settings-menu">
+html.cl-v10 #clTop .cl-top-menu[data-legacy-settings-menu]{display:none!important}
+/* Standalone controls stay connected to Settings but are removed from the visible header and tab order. */
+html.cl-v10 #clTop .cl-top-actions :is(#themeToggle,.cl-language,.cl-sound){display:none!important}
+html.cl-v10 #clTop criper-settings.cl-settings-integrated{display:inline-block;position:relative;flex:0 0 auto;z-index:70;vertical-align:middle;width:46px;height:46px}
+@media(max-width:650px){html.cl-v10 #clTop criper-settings.cl-settings-integrated{width:42px;height:42px}}
+</style>
+<style id="cl-v11203-file-compact">html.cl-v10 #clFileShowcase :is(.v10-library-tools,.cl-file-note)[hidden]{display:none!important} html.cl-v10 #clFileShowcase #cl-file-title{margin-bottom:clamp(12px,2vw,22px)!important}</style>
+<style id="cl-v11203-file-individual-frames">
+/* Every file gets a unique two-corner design pair, hue and orbit phase. */
+@property --cl-file-orbit{syntax:"<angle>";inherits:false;initial-value:0deg}
+html.cl-v10 #page-file #cl-file-track .cl-file-decorated{
+ --cl-file-sat:68%;--cl-file-lum:54%;--cl-file-bright:#fff;--cl-file-ice:hsl(var(--cl-file-hue) var(--cl-file-sat) var(--cl-file-lum));
+ --cl-file-accent:hsl(var(--cl-file-hue2) 65% 63%);--cl-file-rim:hsl(var(--cl-file-hue) 44% 77%);
+ position:relative!important;isolation:isolate;border-color:var(--cl-file-rim)!important;border-radius:18px!important;
+ box-shadow:0 5px 14px #253b5c0a!important;
+}
+html.cl-v10[data-theme="dark"] #page-file #cl-file-track .cl-file-decorated{
+ --cl-file-sat:82%;--cl-file-lum:66%;--cl-file-bright:#e4f5ff;--cl-file-accent:hsl(var(--cl-file-hue2) 82% 72%);--cl-file-rim:hsl(var(--cl-file-hue) 30% 38%);
+ box-shadow:0 6px 18px #05090f38!important;
+}
+html.cl-v10 #page-file #cl-file-track .cl-file-decorated .cl-card-frame{
+ pointer-events:none;position:absolute;display:block;inset:0;z-index:3;border-radius:inherit;overflow:hidden;
+}
+html.cl-v10 #page-file #cl-file-track .cl-card-frame-rim{
+ position:absolute;inset:0;border-radius:inherit;padding:1.6px;opacity:.75;
+ background:conic-gradient(from calc(var(--cl-file-phase) + var(--cl-file-orbit)),var(--cl-file-rim),var(--cl-file-rim) 28%,var(--cl-file-ice) 36%,var(--cl-file-bright) 40%,var(--cl-file-accent) 45%,var(--cl-file-rim) 52%,var(--cl-file-rim) 75%,var(--cl-file-ice) 87%,var(--cl-file-rim));
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+}
+html.cl-v10 #page-file #cl-file-track .cl-file-inview .cl-card-frame-rim{animation:cl-file-card-orbit var(--cl-file-speed) linear infinite;animation-delay:var(--cl-file-delay)}
+html.cl-v10 #page-file #cl-file-track .cl-file-decorated:is(:hover,:focus-within) .cl-card-frame-rim{opacity:1}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner{
+ display:block;position:absolute;width:var(--cl-file-corner);height:var(--cl-file-corner);color:var(--cl-file-ice);
+ top:0;left:0;filter:drop-shadow(0 0 2px color-mix(in srgb,var(--cl-file-ice) 42%,transparent));opacity:.92
+}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner.reverse{top:auto;left:auto;bottom:0;right:0;transform:rotate(180deg)}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner::before{
+ content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--cl-file-bright),var(--cl-file-ice) 32%,var(--cl-file-accent) 75%,var(--cl-file-rim));
+ clip-path:polygon(0 100%,0 38%,38% 0,100% 0,79% 9%,41% 9%,9% 41%,9% 79%)
+}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner::after{content:"";position:absolute;width:5px;height:5px;left:7px;top:7px;background:var(--cl-file-ice);border:1px solid var(--cl-file-bright);border-radius:1px;transform:rotate(45deg)}
+/* Eight materially distinct ornaments; use every possible ordered pairing across 64 files. */
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="1"]::before{background:none;clip-path:none;border-top:2px solid var(--cl-file-ice);border-left:2px solid var(--cl-file-accent);border-top-left-radius:17px;inset:3px 7px 7px 3px}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="1"]::after{left:3px;top:16px;border-radius:50%;width:5px;height:5px}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="2"]::before{clip-path:polygon(0 92%,0 30%,28% 0,92% 0,65% 12%,33% 12%,12% 33%,12% 65%)}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="2"]::after{width:10px;height:10px;left:5px;top:5px;background:transparent;box-shadow:inset 0 0 0 2px var(--cl-file-accent);border:1px solid var(--cl-file-ice)}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="3"]::before{clip-path:polygon(0 100%,0 45%,13% 45%,13% 27%,27% 13%,45% 13%,45% 0,100% 0,80% 8%,52% 8%,52% 20%,31% 20%,20% 31%,20% 52%,8% 52%,8% 80%)}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="3"]::after{left:10px;top:10px;width:4px;height:4px;border-radius:50%}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="4"]::before{clip-path:none;background:none;inset:2px 5px 5px 2px;border-left:3px double var(--cl-file-ice);border-top:3px double var(--cl-file-accent);border-top-left-radius:14px}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="4"]::after{top:3px;left:18px;transform:none;height:3px;width:8px;border:none;border-radius:5px}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="5"]::before{clip-path:polygon(0 100%,0 48%,48% 0,100% 0,75% 8%,51% 8%,8% 51%,8% 75%);opacity:.8}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="5"]::after{left:7px;top:7px;width:4px;height:4px;transform:none;border:0;border-radius:50%;box-shadow:6px 0 0 var(--cl-file-accent),0 6px 0 var(--cl-file-accent)}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="6"]::before{clip-path:polygon(0 50%,50% 0,64% 0,0 64%,0 82%,82% 0,91% 0,0 91%)}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="6"]::after{width:3px;height:3px;left:15px;top:15px;border-radius:50%}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="7"]::before{clip-path:none;background:none;inset:1px 6px 6px 1px;border-top-left-radius:22px;border-top:2px solid var(--cl-file-ice);border-left:1px solid var(--cl-file-rim);box-shadow:-2px -2px 0 var(--cl-file-accent)}
+html.cl-v10 #page-file #cl-file-track .cl-file-corner[data-motif="7"]::after{top:5px;left:26%;width:8px;height:3px;transform:rotate(-30deg);border-radius:8px 1px 8px 1px;background:var(--cl-file-accent)}
+@keyframes cl-file-card-orbit{to{--cl-file-orbit:360deg}}
+@media(max-width:650px){html.cl-v10 #page-file #cl-file-track .cl-file-decorated{--cl-file-corner:30px!important}html.cl-v10 #page-file #cl-file-track .cl-file-corner::after{scale:.85}}
+@media(prefers-reduced-motion:reduce){html.cl-v10 #page-file #cl-file-track .cl-card-frame-rim{animation:none!important}}
+</style>
+<style id="cl-v11205-hero-profile-badges">
+html.cl-v10 #clHome>.hero>.cl-hero-profile-badges{grid-column:1;grid-row:5;justify-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:7px;max-width:100%;min-width:0;position:relative;z-index:2;margin-top:4px}
+html.cl-v10 #clHome>.hero>.avatar-wrap{grid-row:1/span 5}
+html.cl-v10 .cl-profile-badge{--badge-color:#1d80b6;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-height:29px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--badge-color) 28%,#b7ccdd);border-radius:999px;background:linear-gradient(143deg,#fffffffa,color-mix(in srgb,var(--badge-color) 10%,#edf6fc));box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px #779db91b,0 3px 7px #184c7220;color:#17364c;font-size:11px;font-weight:750;line-height:1;transition:background .22s,box-shadow .22s,transform .22s;user-select:none;-webkit-user-select:none}
+html.cl-v10 .cl-profile-badge svg{width:13px;height:13px;fill:none;stroke:var(--badge-color);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html.cl-v10 .cl-profile-badge[data-accent=gold]{--badge-color:#b78b31}html.cl-v10 .cl-profile-badge[data-accent=violet]{--badge-color:#6653c6}html.cl-v10 .cl-profile-badge[data-accent=blue]{--badge-color:#087fe2;color:#095a9e}
+html.cl-v10[data-theme=dark] .cl-profile-badge{background:linear-gradient(145deg,#344b60,color-mix(in srgb,var(--badge-color) 20%,#111b27));border-color:color-mix(in srgb,var(--badge-color) 45%,#536579);color:#ecf7ff;box-shadow:inset 0 1px 1px #d1e9ff32,inset 0 -2px 3px #0003,0 3px 8px #0005}
+html.cl-v10[data-theme=dark] .cl-profile-badge svg{stroke:color-mix(in srgb,var(--badge-color) 44%,#fff)}
+@media(hover:hover) and (pointer:fine){html.cl-v10 .cl-profile-badge:hover{transform:translateY(-2px);background:linear-gradient(145deg,#f9fdff,color-mix(in srgb,var(--badge-color) 25%,#e4f4ff));box-shadow:0 0 0 1px var(--badge-color),0 0 16px color-mix(in srgb,var(--badge-color) 54%,transparent),inset 0 1px 1px #fff}html.cl-v10[data-theme=dark] .cl-profile-badge:hover{background:linear-gradient(145deg,#3c5c79,color-mix(in srgb,var(--badge-color) 55%,#1b2737))}}
+@media(max-width:650px){html.cl-v10 #clHome>.hero>.avatar-wrap{grid-row:1/span 4}html.cl-v10 #clHome>.hero>.cl-hero-profile-badges{grid-column:1/-1;gap:5px;margin-top:5px}html.cl-v10 .cl-profile-badge{font-size:10px;padding:5px 7px;min-height:26px}}
+@media(prefers-reduced-motion:reduce){html.cl-v10 .cl-profile-badge{transition:none!important;transform:none!important}}
+</style>
+<style id="cl-v11206-final-polish">
+html.cl-v10 #clHome>.cl-quick-jump[hidden]{display:none!important}
+html.cl-v10 #clHome>.hero>.cl-hero-profile-badges{gap:8px}
+html.cl-v10 #clHome>.hero .cl-profile-badge{--badge-color:#425872;min-height:28px;padding:5px 12px;gap:6px;font-size:.76rem;font-weight:650;letter-spacing:0;border:1px solid #233f551e;background:#27435c07;box-shadow:inset 0 1px 0 #fff9,0 2px 5px #253e4c0d;color:#25374b;border-radius:999px}
+html.cl-v10 #clHome>.hero .cl-profile-badge svg{width:14px;height:14px;stroke:#283d50;stroke-width:2.25}
+html.cl-v10 #clHome>.hero .cl-profile-badge[data-accent=blue]{color:#0775c3}
+html.cl-v10[data-theme=dark] #clHome>.hero .cl-profile-badge{background:#ffffff09;border-color:#ffffff19;color:#cbd5e1;box-shadow:inset 0 1px 0 #ffffff15,0 4px 10px #0003}
+html.cl-v10[data-theme=dark] #clHome>.hero .cl-profile-badge svg{stroke:#f1f5f9;filter:drop-shadow(0 0 3px #ffffff42)}
+html.cl-v10[data-theme=dark] #clHome>.hero .cl-profile-badge[data-accent=blue]{color:#72c5ff}
+@media(hover:hover) and (pointer:fine){html.cl-v10 #clHome>.hero .cl-profile-badge:hover{background:#213c5612;border-color:#274e7455;color:#0b2540;box-shadow:inset 0 1px 0 #fff,0 5px 12px #1b334526;transform:translateY(-2px)}html.cl-v10[data-theme=dark] #clHome>.hero .cl-profile-badge:hover{background:#ffffff17;border-color:#ffffff46;color:#fff;box-shadow:inset 0 1px 0 #ffffff25,0 6px 16px #0006,0 0 9px #ffffff12}}
+@media(max-width:650px){html.cl-v10 #clHome>.hero .cl-profile-badge{padding:5px 9px;font-size:.69rem;min-height:26px;gap:5px}html.cl-v10 #clHome>.hero>.cl-hero-profile-badges{gap:6px}}
+html.cl-v10 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.cl-v10 :is(input,textarea,select,[contenteditable="true"]){-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default}
+html.cl-v10 img{-webkit-user-drag:none}
+</style>
+<style id="cl-v11208-contact-backgrounds">
+/* Restrained editorial color pairing, inspired by Radix Colors' neutral/accent scale approach:
+   https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette
+   Only the five marked backgrounds and the page backdrop change. */
+html.cl-v10[data-theme="light"]{--v10-bg:#f6f6f7}
+html.cl-v10[data-theme="dark"]{--v10-bg:#111214}
+html.cl-v10[data-theme] body,html.cl-v10[data-theme="dark"][data-cl-view="contact"] body{background:var(--v10-bg)!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel{--cl-contact-matte:transparent}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:nth-child(1){--cl-contact-matte:#315b73}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:nth-child(3){--cl-contact-matte:#54473e}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:nth-child(4){--cl-contact-matte:#36534b}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:nth-child(5){--cl-contact-matte:#504256}
+html.cl-v10[data-theme="dark"] #page-contact #clContactRail .cl-accordion-panel:nth-child(1){--cl-contact-matte:#233c4a}
+html.cl-v10[data-theme="dark"] #page-contact #clContactRail .cl-accordion-panel:nth-child(3){--cl-contact-matte:#372f2a}
+html.cl-v10[data-theme="dark"] #page-contact #clContactRail .cl-accordion-panel:nth-child(4){--cl-contact-matte:#263b34}
+html.cl-v10[data-theme="dark"] #page-contact #clContactRail .cl-accordion-panel:nth-child(5){--cl-contact-matte:#382e3e}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:is(:nth-child(1),:nth-child(3),:nth-child(4),:nth-child(5)) .cl-contact-surface{background:var(--cl-contact-matte)!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:is(:nth-child(1),:nth-child(3),:nth-child(4),:nth-child(5)) .cl-contact-surface::before{background:none!important;display:none!important}
+html.cl-v10 #page-zalo .cl-community-card{background:#284049!important}
+html.cl-v10[data-theme="dark"] #page-zalo .cl-community-card{background:#1b2b32!important}
+</style>
+<style id="cl-v11209-player-fb">
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:nth-child(2) .cl-contact-surface{background:#394f78!important}
+html.cl-v10[data-theme="dark"] #page-contact #clContactRail .cl-accordion-panel:nth-child(2) .cl-contact-surface{background:#27364f!important}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel:nth-child(2) .cl-contact-surface::before{background:none!important;display:none!important}
+html.cl-v10 #clNowPlaying{pointer-events:auto!important;top:auto!important;bottom:max(18px,env(safe-area-inset-bottom));right:20px;left:auto;max-width:calc(100vw - 24px);width:344px;min-height:54px;padding:7px 10px;display:flex;align-items:center;gap:8px;border-radius:30px;background:#f8fafbea;color:#25374b;border:1px solid #cbd3dd;box-shadow:0 5px 22px #13243819;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);font:600 11px/1.2 system-ui,sans-serif;z-index:95}
+html.cl-v10[data-theme="dark"] #clNowPlaying{background:#1b1d21eb;color:#f4f4f5;border-color:#ffffff25;box-shadow:0 5px 25px #0005}
+#clNowPlaying .cl-music-disc{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;background:#24334c;color:white;border-radius:50%}
+html[data-theme="dark"] #clNowPlaying .cl-music-disc{background:#f2f2f4;color:#23252a}
+#clNowPlaying .cl-music-disc svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.3}
+#clNowPlaying[data-playing="true"] .cl-music-disc svg{animation:cl-music-spin 5s linear infinite}
+@keyframes cl-music-spin{to{transform:rotate(360deg)}}
+#clNowPlaying .cl-music-info{min-width:0;flex:1;display:grid;gap:3px}
+#clNowPlaying .cl-music-info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;font-size:11px;font-weight:750}
+#clNowPlaying .cl-music-info span{font-size:9px;color:inherit;opacity:.6;white-space:nowrap}
+#clNowPlaying button{border:1px solid #7d8b9e36;display:grid;place-items:center;border-radius:50%;color:inherit;background:#8997af15;width:25px;height:25px;flex:none;padding:0;cursor:pointer}
+#clNowPlaying button:hover{background:#7e9bb84a;border-color:#7598b6}
+#clNowPlaying button svg{width:15px;height:15px}
+#clNowPlaying #clMusicPlay{width:34px;height:34px;background:#24334c;color:#fff}
+html[data-theme="dark"] #clNowPlaying #clMusicPlay{background:#eee;color:#24262a}
+#clMusicPlay svg{width:17px!important;height:17px!important}
+#clNowPlaying[data-playing="false"] .cl-pause-shape,#clNowPlaying[data-playing="true"] .cl-play-shape{display:none}
+#clNowPlaying input[type="range"]{accent-color:#3977b4;height:3px;min-width:0;cursor:pointer;padding:0;margin:0;width:100%}
+html[data-theme="dark"] #clNowPlaying input[type="range"]{accent-color:#d9e7f5}
+#clNowPlaying .cl-music-volume{display:flex;align-items:center;gap:4px;width:52px;flex:none}
+#clNowPlaying .cl-music-volume svg{width:13px;height:13px;flex:none}
+#clNowPlaying .cl-music-volume input{width:35px!important}
+@media(max-width:1340px){html.cl-v10 #clNowPlaying{bottom:calc(var(--cl-dock-h,54px) + env(safe-area-inset-bottom,0px) + 26px)}}
+@media(max-width:650px){html.cl-v10 #clNowPlaying{width:min(320px,calc(100vw - 28px));right:14px;bottom:calc(var(--cl-mobile-dock-height,var(--cl-dock-h,54px)) + env(safe-area-inset-bottom,0px) + 20px);min-height:44px;padding:6px 9px;gap:5px}#clNowPlaying .cl-music-volume{display:none}#clNowPlaying .cl-music-info strong{font-size:10.5px}#clNowPlaying .cl-music-disc{width:27px;height:27px;flex-basis:27px}#clNowPlaying .cl-music-small{width:23px;height:23px}#clNowPlaying #clMusicPlay{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){#clNowPlaying .cl-music-disc svg{animation:none!important}}
+</style>
 </head>
   <body>
     <div class="cl-v11-intro" id="clV11Intro" role="dialog" aria-modal="true" aria-label="Đang chuẩn bị CriperLegend" hidden>
@@ -2839,10 +3684,8 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
   <div class="cl-v11-logo-scene" aria-hidden="true"><div class="cl-v11-logo-mark"><span class="cl-v11-logo-piece navy-leg" style="--dx:30px;--dy:74px;--dz:-56px;--rx:34deg;--ry:-20deg;--rz:9deg;--delay:220ms"><svg viewBox="220 138 265 262" xmlns="http://www.w3.org/2000/svg"><path class="cl-v11-logo-edge" d="M404 366H443L458 394H420Z" fill="#04091c" transform="translate(0 4)"/><path d="M404 366H443L458 394H420Z" fill="#080e33"/></svg></span><span class="cl-v11-logo-piece navy-inner" style="--dx:78px;--dy:-16px;--dz:-56px;--rx:-20deg;--ry:-33deg;--rz:16deg;--delay:380ms"><svg viewBox="220 138 265 262" xmlns="http://www.w3.org/2000/svg"><path class="cl-v11-logo-edge" d="M390 274L423 334H386L370 306Z" fill="#04091c" transform="translate(0 4)"/><path d="M390 274L423 334H386L370 306Z" fill="#080e33"/></svg></span><span class="cl-v11-logo-piece cyan-left" style="--dx:-86px;--dy:-60px;--dz:-24px;--rx:-20deg;--ry:-36deg;--rz:-14deg;--delay:30ms"><svg viewBox="220 138 265 262" xmlns="http://www.w3.org/2000/svg"><path class="cl-v11-logo-edge" d="M226 367L352 144L380 193L360 225L352 211L282 334H330L349 367Z" fill="#067da9" transform="translate(0 4)"/><path d="M226 367L352 144L380 193L360 225L352 211L282 334H330L349 367Z" fill="#03afed"/></svg></span><span class="cl-v11-logo-piece cyan-right" style="--dx:83px;--dy:38px;--dz:-16px;--rx:25deg;--ry:37deg;--rz:13deg;--delay:460ms"><svg viewBox="220 138 265 262" xmlns="http://www.w3.org/2000/svg"><path class="cl-v11-logo-edge" d="M407 241L479 367H404L387 334H423L390 274Z" fill="#067da9" transform="translate(0 4)"/><path d="M407 241L479 367H404L387 334H423L390 274Z" fill="#03afed"/></svg></span><span class="cl-v11-logo-piece navy-chevron" style="--dx:6px;--dy:-96px;--dz:62px;--rx:-44deg;--ry:18deg;--rz:-8deg;--delay:300ms"><svg viewBox="220 138 265 262" xmlns="http://www.w3.org/2000/svg"><path class="cl-v11-logo-edge" d="M395 160L415 194L352 307L385 367H348L314 307Z" fill="#04091c" transform="translate(0 4)"/><path d="M395 160L415 194L352 307L385 367H348L314 307Z" fill="#080e33"/></svg></span></div></div>
   <div class="cl-v11-logo-type"><img class="cl-v11-original-wordmark" src="data:image/png;base64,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" alt="CriperLegend"><img class="cl-v11-original-tag" src="data:image/png;base64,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" alt="DPI / CONFIG NO.1"></div>
   <div class="cl-v11-intro-progress">
-   <div class="cl-v11-progress-label"><span id="clV11IntroStatus">Đang chuẩn bị hình ảnh…</span><span id="clV11IntroPercent">0%</span></div>
    <div class="cl-v11-progress-track" role="progressbar" aria-label="Tiến độ tải hình" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="cl-v11-progress-fill"></div></div>
   </div>
-  <button type="button" class="cl-v11-intro-skip">Vào trang ngay</button>
  </div>
 </div>
 <script>
@@ -2857,18 +3700,14 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
     try{sessionStorage.setItem('cl-v11-intro-seen','1')}catch(e){}
     document.dispatchEvent(new Event('cl-v11-intro-done'));
   },6200);
-  intro.querySelector('button').addEventListener('click',function(){
-    if(typeof window.clV11SkipIntro==='function')window.clV11SkipIntro();
-    else {clearTimeout(window.clV11IntroGuard);root.classList.remove('cl-v11-intro-active');intro.hidden=true;try{sessionStorage.setItem('cl-v11-intro-seen','1')}catch(e){}}
-  });
 })();
 </script>
-    <div class="bg-layer"></div>
+    <div class="bg-layer"></div><audio id="clSiteMusic" preload="none" loop src="uynh-uych-to-quag-remix.mp3"></audio><aside id="clNowPlaying" aria-label="Trình phát nhạc CriperLegend" data-playing="false"><div class="cl-music-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5m0 13A6.5 6.5 0 0 0 18.5 12"/></svg></div><div class="cl-music-info"><strong>Uỳnh Uỵch - Tờ Quag Remix</strong><span id="clMusicMeta">Background Track</span><input id="clMusicSeek" type="range" min="0" max="1000" value="0" aria-label="Tiến độ bài nhạc"></div><button id="clMusicPrev" class="cl-music-small" type="button" aria-label="Lùi 10 giây" title="−10s"><svg viewBox="0 0 24 24"><path d="M7 8h10v8H7z" fill="none" opacity="0"/><path d="m10 5-7 7 7 7V5zm10 0-7 7 7 7V5z" fill="currentColor"/></svg></button><button id="clMusicPlay" type="button" aria-label="Phát nhạc" title="Phát / Tạm dừng"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cl-play-shape" d="m9 5 12 7-12 7z" fill="currentColor"/><path class="cl-pause-shape" d="M8 5h4v14H8zm7 0h4v14h-4z" fill="currentColor"/></svg></button><button id="clMusicNext" class="cl-music-small" type="button" aria-label="Tiến 10 giây" title="+10s"><svg viewBox="0 0 24 24"><path d="m4 5 7 7-7 7V5zm10 0 7 7-7 7V5z" fill="currentColor"/></svg></button><div class="cl-music-volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l4-4v14l-4-4H4zm12-1q4 4 0 8m3-11q7 7 0 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="clMusicVolume" type="range" min="0" max="100" value="100" aria-label="Âm lượng"></div></aside>
     <header class="cl-top" id="clTop" aria-label="Đầu trang">
       <div class="cl-top-inner">
         <a class="cl-top-brand" href="#clHome" aria-label="CriperLegend, về đầu trang"><img src="criperlegend-logo-20261221.webp" width="34" height="34" alt=""><span>CriperLegend</span></a>
         <div class="cl-top-actions">
-          <button type="button" aria-label="Giao diện sáng" class="theme-toggle cl-header-badge" id="themeToggle">
+          <button type="button" aria-label="Giao diện sáng" class="theme-toggle cl-header-badge" id="themeToggle" tabindex="-1" aria-hidden="true">
             <span class="cl-sky-switch" aria-hidden="true">
               <span class="cl-sky-day">
                 <svg viewBox="0 0 60 34" focusable="false">
@@ -2889,14 +3728,14 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
               </span>
             </span>
           </button>
-          <button type="button" class="cl-language cl-header-badge cl-switch-family" aria-label="Switch to English">
+          <button type="button" class="cl-language cl-header-badge cl-switch-family" tabindex="-1" aria-hidden="true" aria-label="Switch to English">
             <span class="cl-family-track cl-language-track" aria-hidden="true">
               <span class="cl-family-scene cl-language-scene-a"></span><span class="cl-family-scene cl-language-scene-b"></span>
               <span class="cl-language-glyph">EN</span>
               <span class="cl-family-thumb cl-language-thumb"></span>
             </span>
           </button>
-          <button type="button" class="cl-sound cl-header-badge cl-sound-round" aria-label="Hiệu ứng âm thanh" aria-pressed="false" hidden>
+          <button type="button" class="cl-sound cl-header-badge cl-sound-round" tabindex="-1" aria-hidden="true" aria-label="Hiệu ứng âm thanh" aria-pressed="false" hidden>
             <span class="cl-sound-pearl" aria-hidden="true">
               <svg class="cl-sound-pearl-icon" viewBox="0 0 24 24" focusable="false">
                 <path d="M4 9h4.2l5-4v14l-5-4H4a1.6 1.6 0 0 1-1.6-1.6v-2.8A1.6 1.6 0 0 1 4 9Z" fill="currentColor"/>
@@ -2906,7 +3745,7 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
             </span>
           </button>
           <a class="cl-top-contact" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer" aria-label="Zalo"><img class="cl-top-zalo-logo" src="criper-zalo-88.webp" alt="" width="22" height="22" decoding="async">Zalo</a>
-          <details class="cl-top-menu">
+          <details class="cl-top-menu" data-legacy-settings-menu hidden aria-hidden="true" inert>
             <summary class="cl-header-badge" aria-label="Menu"><i class="cl-instrument-bezel" aria-hidden="true"></i><svg class="cl-menu-emblem" aria-hidden="true" viewBox="0 0 24 24">
               <g fill="none" stroke="var(--instrument-ink)" stroke-width="2.15" stroke-linecap="round">
                <path class="cl-menu-line cl-menu-line-top" d="M4 7h16"/><path class="cl-menu-line cl-menu-line-mid" d="M4 12h12"/><path class="cl-menu-line cl-menu-line-bottom" d="M4 17h16"/>
@@ -2914,41 +3753,26 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
               </svg><span>Menu</span></summary>
             <nav aria-label="Các mục chính">
               <a href="#clIconShowcase">Hỗ Trợ Kéo Tâm <span aria-hidden="true">↘</span></a>
-              <button class="cl-motion-control" id="cl-showcase-motion" type="button" aria-controls="cl-showcase-track" hidden>Tạm dừng dải ảnh</button>
               <a href="#feedback">Feedback <span aria-hidden="true">↘</span></a>
               <a href="#page-file">File miễn phí <span aria-hidden="true">↘</span></a>
               <a href="#page-zalo">Box Zalo <span aria-hidden="true">↘</span></a>
               <a href="#page-contact">Liên hệ Admin <span aria-hidden="true">↘</span></a>
-              <button class="cl-motion-control" id="cl-feedback-motion" type="button" aria-pressed="false" hidden>Dừng chuyển động feedback</button>
             </nav>
           </details>
+          <criper-settings class="cl-settings-integrated"></criper-settings>
         </div>
       </div>
     </header>
-    <nav class="cl-v10-dock" aria-label="Điều hướng chính"><button type="button" data-href="#clHome" data-view="home">
-      <svg class="cl-dock-emblem" viewBox="0 0 28 28" aria-hidden="true">
-       <path class="cl-dock-line" d="m2.8 13.5 10-9.4a1.8 1.8 0 0 1 2.4 0l10 9.4M5.7 12v11.7a1.7 1.7 0 0 0 1.7 1.7h13.2a1.7 1.7 0 0 0 1.7-1.7V12"/>
-       <path class="cl-dock-accent" d="M11.1 16.9h5.8v8.5h-5.8z"/>
-       <path class="cl-dock-detail" d="M8.5 9.6 14 4.4"/>
-      </svg><span data-vi="Trang đầu" data-en="Home">Trang đầu</span></button><button type="button" data-href="#page-file" data-view="files">
-      <svg class="cl-dock-emblem" viewBox="0 0 28 28" aria-hidden="true">
-       <path class="cl-dock-line" d="M8 2.6h10.7l5.8 5.9v15.1a1.9 1.9 0 0 1-1.9 1.9H8a1.9 1.9 0 0 1-1.9-1.9V4.5A1.9 1.9 0 0 1 8 2.6Zm10.7 .3v5.7h5.4"/>
-       <path class="cl-dock-soft" d="M2.7 7.1v15.4a2.6 2.6 0 0 0 2.6 2.6" fill="none" stroke-width="1.4"/>
-       <path class="cl-dock-accent-line" d="M15.1 12.1v8.3m-3.5-3.6 3.5 3.6 3.6-3.6"/>
-      </svg><span data-vi="Share File" data-en="Share File">Share File</span></button><button type="button" data-href="#feedback" data-view="feedback">
-      <svg class="cl-dock-emblem" viewBox="0 0 28 28" aria-hidden="true">
-       <path class="cl-dock-line" d="M5.7 4.1h14.6a3.4 3.4 0 0 1 3.4 3.4v10.2a3.4 3.4 0 0 1-3.4 3.4h-8.6l-6.5 4.2.9-4.2h-.4a3.4 3.4 0 0 1-3.4-3.4V7.5a3.4 3.4 0 0 1 3.4-3.4Z"/>
-       <path class="cl-dock-soft" d="M26.4 9.5v9.1a5 5 0 0 1-5 5" fill="none" stroke-width="1.4"/>
-       <path class="cl-dock-accent" d="M7.5 10.2h5v4.4H9.2v2.3l-1.7-1.3Zm7.3 0h5v4.4h-3.3v2.3l-1.7-1.3Z"/>
-      </svg><span data-vi="Feedback" data-en="Feedback">Feedback</span></button><button type="button" data-href="#page-contact" data-view="contact">
-      <svg class="cl-dock-emblem" viewBox="0 0 28 28" aria-hidden="true">
-       <path class="cl-dock-line" d="M5 4.5h18A2.5 2.5 0 0 1 25.5 7v14A2.5 2.5 0 0 1 23 23.5H5A2.5 2.5 0 0 1 2.5 21V7A2.5 2.5 0 0 1 5 4.5Z"/>
-       <circle class="cl-dock-accent" cx="9.7" cy="11.2" r="3.4"/>
-       <path class="cl-dock-accent" d="M4.8 20v-.9a4.9 4.9 0 0 1 9.8 0v.9Z"/>
-       <path class="cl-dock-soft" d="M17.3 10.1h5.1m-5.1 4.1h5.1m-5.1 4.1h3.7" fill="none" stroke-width="1.4" stroke-linecap="round"/>
-      </svg><span data-vi="Liên hệ" data-en="Contact">Liên hệ</span></button></nav>
+    <nav class="cl-v10-dock clnav" aria-label="Điều hướng chính">
+<button type="button" data-href="#clHome" data-view="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.8a2.6 2.6 0 0 1 3.4 0l8 6.9a1.45 1.45 0 0 1-1.9 2.2l-.8-.7v7.5a2.3 2.3 0 0 1-2.3 2.3H7.3A2.3 2.3 0 0 1 5 18.7v-7.5l-.8.7a1.45 1.45 0 0 1-1.9-2.2Z"/><path class="detail" d="M10 20v-5a2 2 0 0 1 4 0v5"/></svg><span data-vi="Trang chủ" data-en="Home">Trang chủ</span></button>
+<button type="button" data-href="#page-file" data-view="files"><svg viewBox="0 0 24 24" aria-hidden="true"><path opacity=".6" d="M2 6a2.5 2.5 0 0 1 2.5-2.5h5.2L12.5 6H19a3 3 0 0 1 3 3v8H2Z"/><rect x="2" y="8" width="20" height="13" rx="3.2"/><path class="detail" d="M8 13h8m-8 4h5"/></svg><span data-vi="File" data-en="Files">File</span></button>
+<button type="button" data-href="#feedback" data-view="feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path opacity=".5" d="M15.3 2.5c4.4 0 7.7 3 7.7 6.8 0 1.5-.5 2.9-1.5 4.1l.8 2.8a.7.7 0 0 1-.9.9l-2.7-.9c.2-.8.3-1.6.3-2.4 0-4.7-3.8-8.6-8.7-9.4a8.8 8.8 0 0 1 5-1.9Z"/><path fill-rule="evenodd" d="M9.5 6C4.8 6 1 9.3 1 13.4c0 1.8.7 3.4 1.9 4.7l-.8 3a.8.8 0 0 0 1 .9l3.5-1.4c.9.3 1.9.5 2.9.5 4.7 0 8.5-3.4 8.5-7.7S14.2 6 9.5 6Zm-3.7 8.6a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2Zm3.7 0a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2Zm3.7 0a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2Z"/></svg><span data-vi="Feedback" data-en="Feedback">Feedback</span></button>
+<button type="button" data-href="#page-contact" data-view="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-9.5 9.5v1.5a2.8 2.8 0 0 0-.5 1.6v2a3.4 3.4 0 0 0 3.4 3.4h.8A1.8 1.8 0 0 0 8 18.7v-5.4a1.8 1.8 0 0 0-1.8-1.8H5a7 7 0 0 1 14 0h-1.2a1.8 1.8 0 0 0-1.8 1.8v5.4a1.8 1.8 0 0 0 .5 1.2 5.4 5.4 0 0 1-3.5 1h-1a1 1 0 1 0 0 2h1a7.4 7.4 0 0 0 6-2.5 3.4 3.4 0 0 0 3-3.4v-2a2.8 2.8 0 0 0-.5-1.6V12A9.5 9.5 0 0 0 12 2.5Z"/></svg><span data-vi="Liên hệ" data-en="Contact">Liên hệ</span></button>
+</nav>
     <div class="wrap" id="clHome">
       <div class="hero">
+        <img class="cl-hero-celestial-top" src="admin-effects/hero-celestial-v2.webp" alt="" aria-hidden="true" decoding="async" draggable="false">
+        <img class="cl-hero-celestial-bottom" src="admin-effects/hero-celestial-tail.svg" alt="" aria-hidden="true" decoding="async" draggable="false">
         <div class="avatar-wrap">
           <div class="avatar-glow"></div>
           <img
@@ -2966,6 +3790,7 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
             src="criperlegend-logo-20261221.webp"
           />
           <div class="avatar-ring"></div>
+          <img class="cl-hero-angel-decoration" src="admin-effects/hero-halo-round-aligned-v11199.webp" alt="" aria-hidden="true" draggable="false" decoding="async">
           <picture class="cl-avatar-blue-rosette" aria-hidden="true">
             <source media="(prefers-reduced-motion: reduce)" srcset="criperlegend-blue-rosette.png">
             <img src="criperlegend-blue-rosette.gif" alt="" width="128" height="128" decoding="async" draggable="false">
@@ -2977,9 +3802,15 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
         <p class="tag tag-blue" style="margin-top: 8px; display: inline-flex">
           TuQuang (CriperLegend🧩)
         </p>
+        <div class="cl-hero-profile-badges" aria-label="CriperLegend profile">
+          <span class="cl-profile-badge" data-accent="cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg>Coder</span>
+          <span class="cl-profile-badge" data-accent="gold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 4.8 4.3L12 4l4.2 7.3L21 7l-2 12H5z"/><path d="M5 19h14"/></svg>King DPI</span>
+          <span class="cl-profile-badge" data-accent="violet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8m-4-3v3M8 8l-2 2 2 2m8-4 2 2-2 2"/></svg>Developer</span>
+          <span class="cl-profile-badge" data-accent="blue" title="Verified — badge nhận diện CriperLegend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.6 3 3.8-.2 1 3.7 3 2.6-2 3.5.2 3.8-3.7 1L14 22l-3.5-2-3.8.2-1-3.7L2 14l2-3.5-.2-3.8 3.7-1z"/><path d="m8 12 3 3 5-6"/></svg>Verified</span>
+        </div>
       </div>
 
-      <nav class="cl-quick-jump" aria-label="Đi nhanh đến">
+      <nav class="cl-quick-jump" aria-label="Đi nhanh đến" hidden inert aria-hidden="true">
         <a class="cl-jump-primary" href="#page-file">Mở thư viện <span aria-hidden="true">→</span></a>
         <a href="#feedback">Feedback <span aria-hidden="true">↓</span></a>
         <a href="#page-contact">Liên hệ <span aria-hidden="true">↓</span></a>
@@ -3025,37 +3856,37 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <div class="cl-corner-picture"><img src="corner-art/corner-06.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:1.18"></div>
+                <div class="cl-corner-picture"><img src="corner-art/corner-06.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:1.06"></div>
                 <div><strong>Trợ năng</strong><span>Công cụ iPhone</span></div>
               </div>
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <div class="cl-corner-picture"><img src="corner-art/corner-07.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:2.05"></div>
+                <div class="cl-corner-picture"><img src="corner-art/corner-07.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:1.72"></div>
                 <div><strong>Cài đặt</strong><span>Thiết lập</span></div>
               </div>
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <div class="cl-corner-picture"><img src="corner-art/corner-08-cutout.svg" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:.97"></div>
+                <div class="cl-corner-picture"><img src="corner-art/corner-08-cutout.svg" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:.94"></div>
                 <div><strong>Biểu tượng VoiceOver</strong><span>Công cụ đọc màn hình</span></div>
               </div>
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <div class="cl-corner-picture"><img src="corner-art/corner-09.png" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:1.05"></div>
+                <div class="cl-corner-picture"><img src="corner-art/corner-09.png" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:.98"></div>
                 <div><strong>iOS 27</strong><span>Giao diện iOS</span></div>
               </div>
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <div class="cl-corner-picture"><img src="corner-art/corner-10.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:1.10"></div>
+                <div class="cl-corner-picture"><img src="corner-art/corner-10.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:1.13"></div>
                 <div><strong>Chứng nhận</strong><span>Biểu tượng tệp chứng chỉ</span></div>
               </div>
             </li>
             <li class="cl-slide">
               <div class="cl-slide-face">
-                <div class="cl-corner-picture"><img src="corner-art/corner-11.png" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:1"></div>
+                <div class="cl-corner-picture"><img src="corner-art/corner-11.png" alt="" loading="lazy" decoding="async" draggable="false" style="--subject-scale:1.07"></div>
                 <div><strong>Thư mục</strong><span>Tệp và cấu hình</span></div>
               </div>
             </li>
@@ -3068,7 +3899,7 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
         <div class="cl-scroll-pin">
           <div class="cl-showcase-head"><h2 id="cl-feedback-title" class="cl-chapter" data-chapter="02">Feedback</h2></div>
           <p class="cl-mobile-swipe">Vuốt ngang để xem thêm <span aria-hidden="true">→</span></p>
-          <div class="cl-feedback-viewport">
+          <div class="cl-feedback-viewport"><div class="cl-feedback-ornament" aria-hidden="true"><i class="cl-feedback-corner tl"></i><i class="cl-feedback-corner tr"></i><i class="cl-feedback-corner br"></i><i class="cl-feedback-corner bl"></i><i class="cl-feedback-rail-seal top"></i><i class="cl-feedback-rail-seal bottom"></i></div>
           <ul class="cl-showcase-track" id="cl-feedback-track" tabindex="0" aria-label="Ảnh feedback">
               <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-01.jpg?v=clear1" width="470" height="866" alt="Ảnh phản hồi 1, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
               <li class="cl-slide"><figure class="cl-slide-face cl-portrait"><img src="feedback-portrait/portrait-02.jpg?v=clear1" width="470" height="866" alt="Ảnh phản hồi 2, đã ẩn thông tin nhận dạng" loading="lazy" decoding="async" draggable="false"></figure></li>
@@ -3106,8 +3937,8 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
         <section id="clFileShowcase" class="cl-showcase" aria-labelledby="cl-file-title">
           <div class="cl-scroll-pin">
             <h2 class="sec-head cl-chapter" id="cl-file-title" data-chapter="03">File miễn phí</h2>
-            <p class="cl-file-note"><span lang="vi"><span class="astra-scroll-hint">Cuộn để xem 64 file.</span><span class="astra-swipe-hint">Vuốt ngang để xem 64 file.</span> <a id="cl-archive-jump" href="#file-cu">Đến file cũ →</a></span><span lang="en"><span class="astra-scroll-hint">Scroll to browse 64 files.</span><span class="astra-swipe-hint">Swipe to browse 64 files.</span> <a href="#file-cu">Jump to older files →</a></span></p>
-            <div class="v10-library-tools"><input type="search" id="v10-search" placeholder="Tìm tên file hoặc danh mục…" aria-label="Tìm file" autocomplete="off"><div class="v10-filters" aria-label="Danh mục file"><button type="button" class="v10-filter" data-filter="all" aria-pressed="true">Tất cả</button><button type="button" class="v10-filter" data-filter="new" aria-pressed="false">File mới</button><button type="button" class="v10-filter" data-filter="old" aria-pressed="false">File cũ</button><button type="button" class="v10-filter" data-filter="dpi" aria-pressed="false">DPI</button><button type="button" class="v10-filter" data-filter="config" aria-pressed="false">Cấu hình</button><button type="button" class="v10-filter" data-filter="punct" aria-pressed="false">Dấu câu</button><button type="button" class="v10-filter" data-filter="voice" aria-pressed="false">Khẩu lệnh</button><button type="button" class="v10-filter" data-filter="access" aria-pressed="false">Trợ năng</button></div><p class="v10-library-count" id="v10-count" aria-live="polite"></p></div>
+            <p class="cl-file-note" hidden inert aria-hidden="true"><span lang="vi"><span class="astra-scroll-hint">Cuộn để xem 64 file.</span><span class="astra-swipe-hint">Vuốt ngang để xem 64 file.</span> <a id="cl-archive-jump" href="#file-cu">Đến file cũ →</a></span><span lang="en"><span class="astra-scroll-hint">Scroll to browse 64 files.</span><span class="astra-swipe-hint">Swipe to browse 64 files.</span> <a href="#file-cu">Jump to older files →</a></span></p>
+            <div class="v10-library-tools" hidden inert aria-hidden="true"><input type="search" id="v10-search" placeholder="Tìm tên file hoặc danh mục…" aria-label="Tìm file" autocomplete="off"><div class="v10-filters" aria-label="Danh mục file"><button type="button" class="v10-filter" data-filter="all" aria-pressed="true">Tất cả</button><button type="button" class="v10-filter" data-filter="new" aria-pressed="false">File mới</button><button type="button" class="v10-filter" data-filter="old" aria-pressed="false">File cũ</button><button type="button" class="v10-filter" data-filter="dpi" aria-pressed="false">DPI</button><button type="button" class="v10-filter" data-filter="config" aria-pressed="false">Cấu hình</button><button type="button" class="v10-filter" data-filter="punct" aria-pressed="false">Dấu câu</button><button type="button" class="v10-filter" data-filter="voice" aria-pressed="false">Khẩu lệnh</button><button type="button" class="v10-filter" data-filter="access" aria-pressed="false">Trợ năng</button></div><p class="v10-library-count" id="v10-count" aria-live="polite"></p></div>
             <div class="cl-showcase-track" id="cl-file-track" tabindex="0" role="region" aria-label="Tất cả file">
         <div class="card-full newest-share-card cl-slide">
           <div class="card vip-share-card aimcatalyst-card" id="dpi-go-astra">
@@ -3561,46 +4392,47 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
             <div class="sec-head" style="margin-top: 8px">Liên Hệ Admin 👤</div>
           </div>
           <p class="cl-contact-swipe"><span class="cl-contact-wheel-hint"><span lang="vi">Cuộn xuống để xem các kênh</span><span lang="en">Scroll down to see all channels</span> <span aria-hidden="true">↓</span></span><span class="cl-contact-touch-hint"><span lang="vi">Vuốt ngang hoặc dùng phím mũi tên để xem các kênh</span><span lang="en">Swipe or use the arrow keys to see all channels</span> <span aria-hidden="true">↔</span></span></p>
-          <div class="cl-contact-strip" role="region" aria-label="Zalo, Facebook và TikTok" tabindex="0">
-            <a draggable="false" class="cl-contact-portrait" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer">
-              <span class="cl-contact-surface"><img src="criper-zalo-profile.webp" alt="Hồ sơ Zalo Tự Quang" width="812" height="1473" loading="lazy" draggable="false"></span>
+          <p class="cl-accordion-hint">Chạm để xem từng kênh · Chọn Mở liên hệ để mở trang.</p>
+          <div class="cl-contact-strip cl-accordion" role="region" aria-label="Zalo, Facebook và TikTok" tabindex="0">
+            <article class="cl-accordion-panel is-open"><button class="cl-accordion-select" type="button" aria-label="Xem Zalo" aria-expanded="true"><span class="cl-accordion-name">Zalo</span><span class="cl-accordion-number">01</span></button><a draggable="false" class="cl-contact-portrait" href="https://zalo.me/84349164225" target="_blank" rel="noopener noreferrer">
+              <span class="cl-contact-surface"><img src="criper-zalo-profile-v2.webp" alt="Hồ sơ Zalo Tự Quang" width="865" height="1553" loading="lazy" draggable="false"></span>
               <strong>Zalo · Tự Quang</strong><small>Chạm vào ảnh để mở Zalo</small>
-            </a>
-            <a draggable="false" class="cl-contact-portrait" href="https://www.facebook.com/share/158aTfzxC4n/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+            <span class="cl-accordion-open"><span class="cl-accordion-open-label"><span lang="vi">Mở liên hệ</span><span lang="en">Open profile</span> <span aria-hidden="true">↗</span></span><img class="cl-contact-mask-v10" src="admin-effects/contact-fox-codex-v11197.webp" alt="" aria-hidden="true" width="1064" height="216" loading="lazy" draggable="false"></span></a></article>
+            <article class="cl-accordion-panel"><button class="cl-accordion-select" type="button" aria-label="Xem Facebook" aria-expanded="false"><span class="cl-accordion-name">Facebook</span><span class="cl-accordion-number">02</span></button><a draggable="false" class="cl-contact-portrait" href="https://www.facebook.com/share/1CbHezeG57/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
               <span class="cl-contact-surface cl-contact-fb">
                 <span class="cl-fb-mark" aria-hidden="true">f</span>
-                <img src="facebook-admin-avatar.jpg" alt="" width="114" height="114" loading="lazy" decoding="async" draggable="false">
+                <span class="cl-deco-avatar"><img src="facebook-admin-avatar-v2.webp" alt="" width="114" height="114" loading="eager" decoding="async" draggable="false"><img class="cl-avatar-decoration" src="admin-effects/facebook-spider-crisp-loop-v11182.webp" alt="" aria-hidden="true" draggable="false" decoding="async" loading="lazy"></span>
                 <b>TuQuang · Cờ Ríp Pơ</b>
               </span>
               <strong>Facebook · TuQuang</strong><small>Chạm vào ảnh để mở Facebook</small>
-            </a>
-            <a draggable="false" id="clTikTok1" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegend204" target="_blank" rel="noopener noreferrer">
+            <span class="cl-accordion-open"><span class="cl-accordion-open-label"><span lang="vi">Mở liên hệ</span><span lang="en">Open profile</span> <span aria-hidden="true">↗</span></span><img class="cl-contact-mask-v10" src="admin-effects/contact-fox-codex-v11197.webp" alt="" aria-hidden="true" width="1064" height="216" loading="lazy" draggable="false"></span></a></article>
+            <article class="cl-accordion-panel"><button class="cl-accordion-select" type="button" aria-label="Xem TikTok 1" aria-expanded="false"><span class="cl-accordion-name">TikTok 1</span><span class="cl-accordion-number">03</span></button><a draggable="false" id="clTikTok1" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegend204" target="_blank" rel="noopener noreferrer">
               <span class="cl-contact-surface cl-tiktok-surface has-profile" aria-hidden="true">
                 <span class="cl-tiktok-profile-top"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg><b>TikTok</b></span>
-                <img class="cl-tiktok-avatar" src="criperlegend-logo-20261221.webp" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false">
+                <span class="cl-deco-avatar"><img class="cl-tiktok-avatar" src="criperlegend-logo-20261221.webp" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false"><img class="cl-avatar-decoration" src="admin-effects/tiktok1-luffy-v11190.webp" alt="" aria-hidden="true" draggable="false" decoding="async"></span>
                 <img class="cl-tiktok-profile-name" src="tiktok-profile-1.webp" alt="" width="465" height="108" loading="lazy" decoding="async" draggable="false">
                 <span class="cl-tiktok-visit"><span lang="vi">Mở TikTok</span><span lang="en">Open TikTok</span> ↗</span>
               </span>
               <strong>TikTok Kênh 1</strong><small>@criperlegend204</small>
-            </a>
-            <a draggable="false" id="clTikTok2" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendios" target="_blank" rel="noopener noreferrer">
+            <span class="cl-accordion-open"><span class="cl-accordion-open-label"><span lang="vi">Mở liên hệ</span><span lang="en">Open profile</span> <span aria-hidden="true">↗</span></span><img class="cl-contact-mask-v10" src="admin-effects/contact-fox-codex-v11197.webp" alt="" aria-hidden="true" width="1064" height="216" loading="lazy" draggable="false"></span></a></article>
+            <article class="cl-accordion-panel"><button class="cl-accordion-select" type="button" aria-label="Xem TikTok 2" aria-expanded="false"><span class="cl-accordion-name">TikTok 2</span><span class="cl-accordion-number">04</span></button><a draggable="false" id="clTikTok2" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendios" target="_blank" rel="noopener noreferrer">
               <span class="cl-contact-surface cl-tiktok-surface has-profile" aria-hidden="true">
                 <span class="cl-tiktok-profile-top"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg><b>TikTok</b></span>
-                <img class="cl-tiktok-avatar" src="criperlegend-logo-20261221.webp" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false">
+                <span class="cl-deco-avatar"><img class="cl-tiktok-avatar" src="criperlegend-logo-20261221.webp" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false"><img class="cl-avatar-decoration" src="admin-effects/tiktok2-saiyan-v11188.webp" alt="" aria-hidden="true" draggable="false" decoding="async"></span>
                 <img class="cl-tiktok-profile-name" src="tiktok-profile-2.webp" alt="" width="465" height="108" loading="lazy" decoding="async" draggable="false">
                 <span class="cl-tiktok-visit"><span lang="vi">Mở TikTok</span><span lang="en">Open TikTok</span> ↗</span>
               </span>
               <strong>TikTok Kênh 2</strong><small>@criperlegendios</small>
-            </a>
-            <a draggable="false" id="clTikTok3" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendver2.0" target="_blank" rel="noopener noreferrer">
+            <span class="cl-accordion-open"><span class="cl-accordion-open-label"><span lang="vi">Mở liên hệ</span><span lang="en">Open profile</span> <span aria-hidden="true">↗</span></span><img class="cl-contact-mask-v10" src="admin-effects/contact-fox-codex-v11197.webp" alt="" aria-hidden="true" width="1064" height="216" loading="lazy" draggable="false"></span></a></article>
+            <article class="cl-accordion-panel"><button class="cl-accordion-select" type="button" aria-label="Xem TikTok 3" aria-expanded="false"><span class="cl-accordion-name">TikTok 3</span><span class="cl-accordion-number">05</span></button><a draggable="false" id="clTikTok3" class="cl-contact-portrait cl-tiktok-portrait" href="https://www.tiktok.com/@criperlegendver2.0" target="_blank" rel="noopener noreferrer">
               <span class="cl-contact-surface cl-tiktok-surface has-profile" aria-hidden="true">
                 <span class="cl-tiktok-profile-top"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg><b>TikTok</b></span>
-                <img class="cl-tiktok-avatar" src="criperlegend-logo-20261221.webp" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false">
+                <span class="cl-deco-avatar"><img class="cl-tiktok-avatar" src="criperlegend-logo-20261221.webp" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false"><img class="cl-avatar-decoration" src="admin-effects/tiktok3-naruto-original-v11195.webp" alt="" aria-hidden="true" draggable="false" decoding="async"></span>
                 <img class="cl-tiktok-profile-name" src="tiktok-profile-3.webp" alt="" width="465" height="108" loading="lazy" decoding="async" draggable="false">
                 <span class="cl-tiktok-visit"><span lang="vi">Mở TikTok</span><span lang="en">Open TikTok</span> ↗</span>
               </span>
               <strong>TikTok Kênh 3</strong><small>@criperlegendver2.0</small>
-            </a>
+            <span class="cl-accordion-open"><span class="cl-accordion-open-label"><span lang="vi">Mở liên hệ</span><span lang="en">Open profile</span> <span aria-hidden="true">↗</span></span><img class="cl-contact-mask-v10" src="admin-effects/contact-fox-codex-v11197.webp" alt="" aria-hidden="true" width="1064" height="216" loading="lazy" draggable="false"></span></a></article>
           </div>
           </div>
         </section>
@@ -3610,41 +4442,35 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
           Box Chat 𝐂𝐫𝐢𝐩𝐞𝐫𝐋𝐞𝐠𝐞𝐧𝐝🧩 💬
         </div>
         <div class="zalo-list">
-          <a
-            class="zalo-row reveal"
-            href="https://zalo.me/g/mutewvweflzc24ajneph"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <div class="zalo-ico" style="overflow: hidden; padding: 0">
-              <img
-                alt="Zalo"
-                onerror="
-                  this.parentElement.style.background =
-                    'linear-gradient(135deg,#0068ff,#00a8ff)';
-                  this.parentElement.innerHTML =
-                    '&lt;span style=font-size:1.4rem&gt;💬&lt;/span&gt;';
-                "
-                loading="lazy" decoding="async"
-                src="https://i.ibb.co/kVZ2pskY/H-nh-nh-PNG.png"
-                style="width: 100%; height: 100%; object-fit: cover"
-              />
+          <a class="cl-community-card" href="https://zalo.me/g/mutewvweflzc24ajneph" rel="noopener noreferrer" target="_blank" aria-label="CriperLegend Inc. — mở trang tham gia cộng đồng Zalo">
+            <div class="cl-community-main">
+              <div class="cl-community-header">
+                <img src="zalo-community-avatar.webp" width="82" height="82" alt="Avatar cộng đồng CriperLegend" decoding="async">
+                <div class="cl-community-identity">
+                  <strong>CriperLegend Inc. &lt;/&gt;</strong>
+                  <span class="cl-community-type"><span lang="vi">Cộng đồng</span><span lang="en">Community</span></span>
+                  <span class="cl-community-join"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5H5l1.4-3.4A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M9 10.5h6M9 14h4" stroke-linecap="round"/></svg><span lang="vi">Tham gia cộng đồng</span><span lang="en">Join community</span><span aria-hidden="true">↗</span></span>
+                </div>
+              </div>
+              <div class="cl-community-rules">
+                <h3><span aria-hidden="true">🚫</span> <span lang="vi">Nguyên tắc cộng đồng</span><span lang="en">Community rules</span></h3>
+                <ul lang="vi">
+                  <li><span aria-hidden="true">💥</span> Không rải link, file hoặc hack trong box.</li>
+                  <li><span aria-hidden="true">💥</span> Vui vẻ, hòa đồng và tôn trọng nhau.</li>
+                  <li><span aria-hidden="true">❇️</span> Mua file: inbox trực tiếp Tự Quang.</li>
+                </ul>
+                <ul lang="en">
+                  <li><span aria-hidden="true">💥</span> No link spam, files or hacks in the group.</li>
+                  <li><span aria-hidden="true">💥</span> Be friendly and respect each other.</li>
+                  <li><span aria-hidden="true">❇️</span> To buy files, message Tự Quang directly.</li>
+                </ul>
+              </div>
             </div>
-            <div class="zalo-info">
-              <div class="zalo-name">Box Zalo CriperLegend</div>
-              <div class="zalo-desc">Nhóm chia sẻ file · Hỗ trợ 24/7</div>
-            </div>
-            <svg
-              class="zalo-arrow"
-              fill="none"
-              height="16"
-              stroke="currentColor"
-              stroke-width="2.5"
-              viewbox="0 0 24 24"
-              width="16"
-            >
-              <path d="M9 18l6-6-6-6"></path>
-            </svg>
+            <figure class="cl-community-qr">
+              <img src="zalo-community-qr.svg" width="185" height="185" decoding="async" alt="QR mở nhóm CriperLegend Inc. trên Zalo">
+              <figcaption><span lang="vi">Mở Zalo, quét QR để<br>yêu cầu tham gia nhóm.</span><span lang="en">Scan in Zalo to<br>request to join.</span></figcaption>
+            </figure>
+            <span class="cl-community-eye" aria-hidden="true"><picture><source media="(max-width:800px)" srcset="admin-effects/community-eye-edge-mobile-v11186.webp"><img src="admin-effects/community-eye-edge-pc-v11186.webp" alt="" loading="lazy" decoding="async" draggable="false"></picture></span>
           </a>
         </div>
       </div>
@@ -3842,7 +4668,8 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
   }, true);
 })();
 </script>
-<script charset="UTF-8" defer src="script.js?v=sharefile11.12-avatar"></script>
+<script charset="UTF-8" defer src="script.js?v=sharefile11.18.4"></script>
+<script defer src="criper-settings-menu-integrated-v11202.js"></script>
   <script>
 (() => {
   if(document.documentElement.classList.contains('cl-v10'))return;
@@ -3905,5 +4732,6 @@ html.cl-v10 #clHome>.hero .avatar-wrap .cl-avatar-blue-rosette img{display:block
   paint();
 })();
 </script>
+<script defer src="./tia/tia.js"></script>
 </body>
 </html>
