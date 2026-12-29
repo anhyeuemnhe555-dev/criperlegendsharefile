@@ -17,11 +17,15 @@
 
     <script>
       (function () {
-        // A native Reload always opens at the top. A first visit with a
-        // shared section link, and native Back/Forward, keep their position.
+        // V11.20.15: opening the site (including a copied main-tab URL)
+        // starts at Home. Keep specific file/section deep links and native
+        // Back/Forward; in-page tab switches are handled by the existing router.
         const nav = performance.getEntriesByType?.("navigation")[0];
         const isReload = nav?.type === "reload" || (!nav && performance.navigation?.type === 1);
-        if (isReload) {
+        const isHistory = nav?.type === "back_forward" || (!nav && performance.navigation?.type === 2);
+        const mainTabHash = new Set(["", "#clHome", "#page-file", "#feedback", "#page-contact"]);
+        const startsHome = isReload || (!isHistory && mainTabHash.has(location.hash));
+        if (startsHome) {
           const canRestore = "scrollRestoration" in history;
           const priorRestore = canRestore ? history.scrollRestoration : null;
           if (canRestore) history.scrollRestoration = "manual";
@@ -2155,6 +2159,8 @@ html.cl-v10 .cl-v10-dock button[aria-current="page"]{color:var(--v10-blue);backg
 html.cl-v10 .cl-v10-dock button:active{transform:scale(.95)}
 html.cl-v10 .cl-v10-dock button:focus-visible{outline:2px solid var(--v10-blue);outline-offset:2px}
 html.cl-v10:not(.cl-view-ready) .cl-v10-dock{display:none}
+/* First paint is Home, never a flash of the other tab before routing. */
+html.cl-v10:not(.cl-view-ready) #clHome>:is(#page-file,#feedback,#page-contact,#page-zalo){display:none!important}
 html.cl-view-ready #clHome>[data-v10-page][hidden]{display:none!important}
 html.cl-v10 .cl-signoff{margin-top:12px;min-height:0;padding:18px;border-radius:20px;box-shadow:none}
 html.cl-v10 .cl-signoff strong{font-size:clamp(1.25rem,5vw,2.4rem);letter-spacing:-.03em}
