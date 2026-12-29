@@ -3689,6 +3689,22 @@ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open #clTikTok2 
 @media(max-width:650px){html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open #clTikTok2 .cl-saiyan-nameplate{grid-column:2;grid-row:2;max-width:100%;}}
 @media(prefers-reduced-motion:reduce){#clTikTok2 .cl-saiyan-edge-flow,#clTikTok2 .cl-saiyan-spark{animation:none;opacity:.65}}
 </style>
+<style id="cl-v11213-channel-nameplates">
+/* Preserve TikTok 2's approved Saiyan frame; add distinct Luffy and Naruto frames. */
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open :is(#clTikTok1,#clTikTok3) .cl-channel-nameplate{position:relative;display:block;width:100%;max-width:98%;min-width:0;align-self:center;justify-self:center;border-radius:7px;isolation:isolate;line-height:0}
+html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open :is(#clTikTok1,#clTikTok3) .cl-channel-nameplate>.cl-tiktok-profile-name{display:block;width:100%;max-width:100%!important;margin:0;border-color:transparent}
+#clTikTok1 .cl-channel-nameplate{box-shadow:0 0 7px #e2656840}
+#clTikTok3 .cl-channel-nameplate{box-shadow:0 0 7px #f18b4050}
+.cl-channel-nameplate-energy{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.cl-channel-edge-flow{stroke-dasharray:10 90;animation:clChannelEdgeFlow 4.1s linear infinite}
+#clTikTok3 .cl-channel-edge-flow{stroke-dasharray:6 94;animation-duration:3.4s}
+.cl-channel-flare{opacity:.35;animation:clChannelFlare 3.2s ease-in-out infinite}
+#clTikTok3 .cl-channel-flare{animation-delay:-.8s}
+@keyframes clChannelEdgeFlow{to{stroke-dashoffset:-100}}
+@keyframes clChannelFlare{0%,100%{opacity:.3}45%{opacity:.85}65%{opacity:.48}}
+@media(max-width:650px){html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open :is(#clTikTok1,#clTikTok3) .cl-channel-nameplate{grid-column:2;grid-row:2;max-width:100%}}
+@media(prefers-reduced-motion:reduce){.cl-channel-edge-flow,.cl-channel-flare{animation:none;opacity:.65}}
+</style>
 </head>
   <body>
     <div class="cl-v11-intro" id="clV11Intro" role="dialog" aria-modal="true" aria-label="Đang chuẩn bị CriperLegend" hidden>
@@ -4423,7 +4439,7 @@ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open #clTikTok2 
               <span class="cl-contact-surface cl-tiktok-surface has-profile" aria-hidden="true">
                 <span class="cl-tiktok-profile-top"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg><b>TikTok</b></span>
                 <span class="cl-deco-avatar"><img class="cl-tiktok-avatar" src="criperlegend-logo-20261221.webp" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false"><img class="cl-avatar-decoration" src="admin-effects/tiktok1-luffy-v11190.webp" alt="" aria-hidden="true" draggable="false" decoding="async"></span>
-                <img class="cl-tiktok-profile-name" src="tiktok-profile-1.webp" alt="" width="465" height="108" loading="lazy" decoding="async" draggable="false">
+                <span class="cl-channel-nameplate cl-luffy-nameplate"><img class="cl-tiktok-profile-name" src="tiktok-profile-1.webp" alt="" width="465" height="108" loading="lazy" decoding="async" draggable="false"><svg class="cl-channel-nameplate-energy" viewBox="0 0 465 108" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="clLuffyEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e26568"/><stop offset=".46" stop-color="#ffefe8"/><stop offset=".68" stop-color="#773439"/><stop offset="1" stop-color="#d44f54"/></linearGradient></defs><rect x="2" y="2" width="461" height="104" rx="12" fill="none" stroke="url(#clLuffyEdge)" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".9"/><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 31V18Q4 4 18 4H65M400 104H447Q461 104 461 90V77" stroke="#ffd4c6" stroke-width="2.3" vector-effect="non-scaling-stroke"/><path d="M4 77V90Q4 104 18 104H65M400 4H447Q461 4 461 18V31" stroke="#a74349" stroke-width="1.6" vector-effect="non-scaling-stroke"/><g class="cl-channel-flare" stroke="#f6ddd9" stroke-width="1.5"><path d="M12 99c10-1 19-7 17-13-1-4-7-5-10-2-3 4 3 8 8 5l18-11M452 9c-10 1-19 7-17 13 1 4 7 5 10 2 3-4-3-8-8-5l-18 11"/></g><path class="cl-channel-edge-flow" d="M16 3H450Q462 3 462 15V93Q462 105 450 105H15Q3 105 3 93V15Q3 3 16 3Z" pathLength="100" stroke="#ffefe8" stroke-width="2" vector-effect="non-scaling-stroke"/></g></svg></span>
                 <span class="cl-tiktok-visit"><span lang="vi">Mở TikTok</span><span lang="en">Open TikTok</span> ↗</span>
               </span>
               <strong>TikTok Kênh 1</strong><small>@criperlegend204</small>
@@ -4441,7 +4457,7 @@ html.cl-v10 #page-contact #clContactRail .cl-accordion-panel.is-open #clTikTok2 
               <span class="cl-contact-surface cl-tiktok-surface has-profile" aria-hidden="true">
                 <span class="cl-tiktok-profile-top"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg><b>TikTok</b></span>
                 <span class="cl-deco-avatar"><img class="cl-tiktok-avatar" src="criperlegend-logo-20261221.webp" alt="" width="235" height="235" loading="lazy" decoding="async" draggable="false"><img class="cl-avatar-decoration" src="admin-effects/tiktok3-naruto-original-v11195.webp" alt="" aria-hidden="true" draggable="false" decoding="async"></span>
-                <img class="cl-tiktok-profile-name" src="tiktok-profile-3.webp" alt="" width="465" height="108" loading="lazy" decoding="async" draggable="false">
+                <span class="cl-channel-nameplate cl-naruto-nameplate"><img class="cl-tiktok-profile-name" src="tiktok-profile-3.webp" alt="" width="465" height="108" loading="lazy" decoding="async" draggable="false"><svg class="cl-channel-nameplate-energy" viewBox="0 0 465 108" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="clNarutoEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a65e31"/><stop offset=".46" stop-color="#f6c485"/><stop offset=".68" stop-color="#e66e35"/><stop offset="1" stop-color="#ffb064"/></linearGradient></defs><rect x="2" y="2" width="461" height="104" rx="12" fill="none" stroke="url(#clNarutoEdge)" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".9"/><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M5 33V16L17 4H62L73 9M392 99L403 104H448L460 92V75" stroke="#ffb46b" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M5 76V92L17 104H52M413 4H448L460 16V32" stroke="#c46f35" stroke-width="1.5" vector-effect="non-scaling-stroke"/><g class="cl-channel-flare" stroke="#ffc17b" stroke-width="1.6"><path d="M13 96l6-12 8 3 5-12M23 98l8-9 9-2M452 12l-6 12-8-3-5 12M442 10l-8 9-9 2"/></g><path class="cl-channel-edge-flow" d="M16 3H450Q462 3 462 15V93Q462 105 450 105H15Q3 105 3 93V15Q3 3 16 3Z" pathLength="100" stroke="#f6c485" stroke-width="2" vector-effect="non-scaling-stroke"/></g></svg></span>
                 <span class="cl-tiktok-visit"><span lang="vi">Mở TikTok</span><span lang="en">Open TikTok</span> ↗</span>
               </span>
               <strong>TikTok Kênh 3</strong><small>@criperlegendver2.0</small>
