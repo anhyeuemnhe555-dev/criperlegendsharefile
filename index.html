@@ -3703,7 +3703,7 @@ html[data-theme="dark"] #clNowPlaying input[type="range"]{accent-color:#d9e7f5}
   },6200);
 })();
 </script>
-    <div class="bg-layer"></div><audio id="clSiteMusic" preload="none" loop src="uynh-uych-to-quag-remix.mp3"></audio><aside id="clNowPlaying" aria-label="Trình phát nhạc CriperLegend" data-playing="false"><div class="cl-music-disc" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M5.5 12A6.5 6.5 0 0 1 12 5.5m0 13A6.5 6.5 0 0 0 18.5 12"/></svg></div><div class="cl-music-info"><strong>Uỳnh Uỵch - Tờ Quag Remix</strong><span id="clMusicMeta">Background Track</span><input id="clMusicSeek" type="range" min="0" max="1000" value="0" aria-label="Tiến độ bài nhạc"></div><button id="clMusicPrev" class="cl-music-small" type="button" aria-label="Lùi 10 giây" title="−10s"><svg viewBox="0 0 24 24"><path d="M7 8h10v8H7z" fill="none" opacity="0"/><path d="m10 5-7 7 7 7V5zm10 0-7 7 7 7V5z" fill="currentColor"/></svg></button><button id="clMusicPlay" type="button" aria-label="Phát nhạc" title="Phát / Tạm dừng"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cl-play-shape" d="m9 5 12 7-12 7z" fill="currentColor"/><path class="cl-pause-shape" d="M8 5h4v14H8zm7 0h4v14h-4z" fill="currentColor"/></svg></button><button id="clMusicNext" class="cl-music-small" type="button" aria-label="Tiến 10 giây" title="+10s"><svg viewBox="0 0 24 24"><path d="m4 5 7 7-7 7V5zm10 0 7 7-7 7V5z" fill="currentColor"/></svg></button><div class="cl-music-volume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l4-4v14l-4-4H4zm12-1q4 4 0 8m3-11q7 7 0 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="clMusicVolume" type="range" min="0" max="100" value="100" aria-label="Âm lượng"></div></aside>
+    <div class="bg-layer"></div><audio id="clSiteMusic" preload="none" loop src="uynh-uych-to-quag-remix.mp3"></audio>
     <header class="cl-top" id="clTop" aria-label="Đầu trang">
       <div class="cl-top-inner">
         <a class="cl-top-brand" href="#clHome" aria-label="CriperLegend, về đầu trang"><img src="criperlegend-logo-20261221.webp" width="34" height="34" alt=""><span>CriperLegend</span></a>
@@ -4670,7 +4670,7 @@ html[data-theme="dark"] #clNowPlaying input[type="range"]{accent-color:#d9e7f5}
 })();
 </script>
 <script charset="UTF-8" defer src="script.js?v=sharefile11.18.4"></script>
-<script defer src="criper-settings-menu-integrated-v11202.js"></script>
+<script defer src="criper-settings-menu-integrated-v11202.js?v=11.20.11"></script>
   <script>
 (() => {
   if(document.documentElement.classList.contains('cl-v10'))return;
@@ -4734,72 +4734,5 @@ html[data-theme="dark"] #clNowPlaying input[type="range"]{accent-color:#d9e7f5}
 })();
 </script>
 <script defer src="./tia/tia.js"></script>
-<script id="cl-v11210-mobile-player">window.addEventListener("DOMContentLoaded",()=>{
-
-/* V11.20.10: compact mobile music player. Desktop layout stays unchanged. */
-(()=>{
-  const player=document.getElementById('clNowPlaying'),music=document.getElementById('clSiteMusic');
-  if(!player||!music||player.querySelector('#clMusicCompact'))return;
-  const root=document.documentElement,mobile=matchMedia('(max-width:650px)');
-  const play=player.querySelector('#clMusicPlay');
-  const seek=player.querySelector('#clMusicSeek');
-  const expand=document.createElement('button');
-  expand.type='button';expand.id='clMusicCompact';expand.setAttribute('aria-controls','clNowPlaying');
-  expand.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  player.append(expand);
-  const style=document.createElement('style');style.id='cl-v11210-player-mobile';
-  style.textContent = '#clNowPlaying #clMusicCompact{display:none}'+
-  '@media(max-width:650px){'+
-  'html.cl-v10 #clNowPlaying{width:min(354px,calc(100vw - 24px));right:12px;bottom:calc(var(--cl-mobile-dock-height,var(--cl-dock-h,54px)) + max(10px,env(safe-area-inset-bottom,0px)) + var(--cl-vv-bottom,0px) + 12px);min-height:44px;padding:5px 8px;gap:5px;transition:width .23s ease,border-radius .23s ease;}'+
-  '#clNowPlaying #clMusicCompact{display:grid;width:29px;height:29px;flex:0 0 29px;place-items:center;touch-action:manipulation}'+
-  '#clNowPlaying #clMusicCompact svg{width:16px;height:16px;transition:transform .2s}'+
-  '#clNowPlaying[data-compact="false"] #clMusicCompact svg{transform:rotate(180deg)}'+
-  '#clNowPlaying #clMusicPlay{width:32px;height:32px;flex:0 0 32px}'+
-  '#clNowPlaying[data-compact="true"]{width:82px!important;min-height:43px;padding:5px 7px;justify-content:center;gap:5px;border-radius:999px}'+
-  '#clNowPlaying[data-compact="true"] :is(.cl-music-disc,.cl-music-info,.cl-music-small,.cl-music-volume){display:none!important}'+
-  '#clNowPlaying .cl-music-info{overflow:hidden;min-width:0;flex:1 1 auto;gap:1px}'+
-  '#clNowPlaying .cl-music-info strong{font-size:10.5px;line-height:1.2}'+
-  '#clNowPlaying #clMusicSeek{-webkit-appearance:none;appearance:none;display:block;height:16px;width:100%;max-width:100%;min-width:0;margin:0;padding:0;border:0;border-radius:999px;background:transparent;touch-action:pan-x}'+
-  '#clNowPlaying #clMusicSeek::-webkit-slider-runnable-track{height:3px;background:#a1a8b45c;border-radius:999px}'+
-  '#clNowPlaying #clMusicSeek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:11px;height:11px;border:0;border-radius:50%;margin-top:-4px;background:#4d7396;box-shadow:0 0 0 1px #fff8}'+
-  'html[data-theme="dark"] #clNowPlaying #clMusicSeek::-webkit-slider-thumb{background:#dce4ef}'+
-  '#clNowPlaying #clMusicSeek::-moz-range-track{height:3px;background:#a1a8b45c;border-radius:999px}'+
-  '#clNowPlaying #clMusicSeek::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:#4d7396}'+
-  'html.cl-v10[data-music-expanded="true"] body{padding-bottom:calc(var(--cl-mobile-dock-height,var(--cl-dock-h,54px)) + max(10px,env(safe-area-inset-bottom,0px)) + var(--cl-vv-bottom,0px) + 88px)!important}'+
-  '}'+
-  '@media(max-width:355px){#clNowPlaying[data-compact="false"] .cl-music-small{display:none!important}}'+
-  '@media(prefers-reduced-motion:reduce){#clNowPlaying,#clNowPlaying #clMusicCompact svg{transition:none!important}}';
-  document.head.append(style);
-  let compact=true,timer=0,dragging=false;
-  const labels=()=>root.lang==='en'?['Expand music player','Collapse music player']:['Mở rộng trình phát nhạc','Thu gọn trình phát nhạc'];
-  function setCompact(value){
-    compact=!!value;
-    player.dataset.compact=String(compact);
-    root.dataset.musicExpanded=String(mobile.matches&&!compact);
-    expand.setAttribute('aria-expanded',String(!compact));
-    expand.setAttribute('aria-label',labels()[compact?0:1]);expand.title=labels()[compact?0:1];
-    clearTimeout(timer);
-    if(!compact&&mobile.matches)arm();
-  }
-  function arm(){clearTimeout(timer);if(mobile.matches&&!compact&&!dragging)timer=setTimeout(()=>{if(!dragging)setCompact(true)},5000)}
-  expand.addEventListener('click',()=>setCompact(!compact));
-  player.addEventListener('pointerdown',()=>clearTimeout(timer),{passive:true});
-  if(seek){
-    seek.addEventListener('pointerdown',()=>{dragging=true;clearTimeout(timer)},{passive:true});
-    seek.addEventListener('input',()=>{if(!dragging)arm()});
-    seek.addEventListener('change',()=>{dragging=false;arm()});
-  }
-  window.addEventListener('pointerup',()=>{dragging=false;arm()},{passive:true});
-  window.addEventListener('pointercancel',()=>{dragging=false;arm()},{passive:true});
-  player.addEventListener('focusin',arm);
-  document.addEventListener('pointerdown',e=>{if(mobile.matches&&!compact&&!dragging&&!player.contains(e.target))setCompact(true)},{passive:true});
-  window.addEventListener('scroll',()=>{if(mobile.matches&&!compact&&!dragging)setCompact(true)},{passive:true});
-  const mode=()=>{setCompact(mobile.matches);if(!mobile.matches)delete root.dataset.musicExpanded};
-  if(mobile.addEventListener)mobile.addEventListener('change',mode);else mobile.addListener(mode);
-  new MutationObserver(()=>{expand.setAttribute('aria-label',labels()[compact?0:1]);expand.title=labels()[compact?0:1]}).observe(root,{attributes:true,attributeFilter:['lang']});
-  mode();
-})();
-});
-</script>
 </body>
 </html>
